@@ -2,6 +2,7 @@
 link: 'claude-code-codex-agent-harness-context-compaction'
 title: '拆解 Claude Code 与 Codex 的上下文压缩：自研 Agent Harness 该如何抄作业？'
 date: '2026-12-03 12:00:00'
+description: '梳理 Coding Agent 长对话中的实体、失败经验与全局约束丢失问题，结合 Claude Code 与 Codex CLI 的上下文压缩思路，整理工具输出治理、状态提取、外置记忆和一致性校验等 Agent Harness 实践。'
 tags:
   - Claude Code
   - Codex
@@ -9,7 +10,16 @@ tags:
   - 上下文工程
 categories:
   - 技术笔记
-draft: true
+keywords:
+  - Coding Agent
+  - Agent Harness
+  - 上下文压缩
+  - 上下文工程
+  - Claude Code
+  - Codex CLI
+  - 工具输出治理
+  - 外置记忆
+draft: false
 ---
 
 # 拆解 Claude Code 与 Codex 的上下文压缩：自研 Agent Harness 该如何抄作业？
