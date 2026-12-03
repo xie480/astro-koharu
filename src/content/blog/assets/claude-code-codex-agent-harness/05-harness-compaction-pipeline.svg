@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" role="img" aria-labelledby="title-05 desc-05">
+  <title id="title-05">自研 Agent Harness 的四步上下文压缩闭环</title>
+  <desc id="desc-05">工具输出先经过拦截器，再由状态提取器生成快照，补入外置记忆与环境信息，最后用确定性检查核对路径、错误码和工作区文件。</desc>
+  <style>
+    :root { --paper:#fcfbf8; --ink:#1d2a35; --muted:#61717d; --line:#d7dee2; --blue:#3a6989; --blue-fill:#e8f0f6; --teal:#347563; --teal-fill:#e5f2ed; --amber:#a86d23; --amber-fill:#f8efdc; --violet:#6b5a9e; --violet-fill:#eee9f8; --coral:#a9513b; --coral-fill:#f8e9df; }
+    text { font-family:"Microsoft YaHei","PingFang SC",sans-serif; fill:var(--ink); }
+    .muted { fill:var(--muted); }
+    .small { font-size:13px; }
+  </style>
+  <defs>
+    <marker id="arrow-05" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0 0 L10 4 L0 8 Z" fill="#61717d"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="620" rx="20" fill="#fcfbf8"/>
+  <text x="56" y="48" font-size="13" font-weight="700" letter-spacing="2" fill="#347563">A PRACTICAL HARNESS</text>
+  <text x="56" y="91" font-size="29" font-weight="700">自研 Harness：先降噪，再提取，最后校验</text>
+  <text x="56" y="121" class="muted" font-size="16">压缩不是一次摘要调用，而是一条从工具输出到恢复现场的工程链路。</text>
+
+  <rect x="56" y="158" width="226" height="356" rx="18" fill="#fff" stroke="#c8d9e4" stroke-width="1.6"/>
+  <circle cx="84" cy="190" r="17" fill="#e8f0f6"/>
+  <text x="84" y="195" text-anchor="middle" font-size="13" font-weight="700" fill="#3a6989">01</text>
+  <text x="112" y="196" font-size="17" font-weight="700">工具输出拦截</text>
+  <text x="80" y="229" class="muted small">先在源头控制体积</text>
+  <rect x="80" y="250" width="178" height="44" rx="9" fill="#e8f0f6" stroke="#c8d9e4"/>
+  <text x="169" y="278" text-anchor="middle" font-size="14" font-weight="700">Shell / Read / Search</text>
+  <path d="M169 299 V318" stroke="#61717d" stroke-width="2"/>
+  <path d="M162 311 L169 318 L176 311" fill="none" stroke="#61717d" stroke-width="2"/>
+  <rect x="80" y="324" width="178" height="58" rx="9" fill="#fff" stroke="#d7dee2"/>
+  <text x="169" y="348" text-anchor="middle" font-size="14" font-weight="700">截取头尾</text>
+  <text x="169" y="370" text-anchor="middle" class="muted small">完整日志落盘</text>
+  <rect x="80" y="402" width="178" height="74" rx="9" fill="#f8efdc" stroke="#ead5aa"/>
+  <text x="169" y="430" text-anchor="middle" font-size="14" font-weight="700" fill="#a86d23">历史结果渐进脱水</text>
+  <text x="169" y="454" text-anchor="middle" class="muted small">保留读取线索与路径</text>
+
+  <path d="M286 335 H318" stroke="#61717d" stroke-width="2.2" marker-end="url(#arrow-05)"/>
+  <rect x="326" y="158" width="226" height="356" rx="18" fill="#fff" stroke="#c9bfe4" stroke-width="1.6"/>
+  <circle cx="354" cy="190" r="17" fill="#eee9f8"/>
+  <text x="354" y="195" text-anchor="middle" font-size="13" font-weight="700" fill="#6b5a9e">02</text>
+  <text x="382" y="196" font-size="17" font-weight="700">状态提取器</text>
+  <text x="350" y="229" class="muted small">达到阈值后整理全局状态</text>
+  <rect x="350" y="250" width="178" height="44" rx="9" fill="#eef0f2"/>
+  <text x="439" y="278" text-anchor="middle" font-size="14" font-weight="700">消息历史 messages</text>
+  <path d="M439 299 V318" stroke="#61717d" stroke-width="2"/>
+  <path d="M432 311 L439 318 L446 311" fill="none" stroke="#61717d" stroke-width="2"/>
+  <rect x="350" y="324" width="178" height="58" rx="9" fill="#eee9f8" stroke="#c9bfe4"/>
+  <text x="439" y="348" text-anchor="middle" font-size="14" font-weight="700" fill="#6b5a9e">结构化状态快照</text>
+  <text x="439" y="370" text-anchor="middle" class="muted small">目标 · 约束 · 文件 · 事实</text>
+  <rect x="350" y="402" width="178" height="74" rx="9" fill="#f8e9df" stroke="#e8c6b6"/>
+  <text x="439" y="430" text-anchor="middle" font-size="14" font-weight="700" fill="#a9513b">单列失败尝试</text>
+  <text x="439" y="454" text-anchor="middle" class="muted small">明确压缩后的下一步</text>
+
+  <path d="M556 335 H588" stroke="#61717d" stroke-width="2.2" marker-end="url(#arrow-05)"/>
+  <rect x="596" y="158" width="226" height="356" rx="18" fill="#fff" stroke="#b8d7cb" stroke-width="1.6"/>
+  <circle cx="624" cy="190" r="17" fill="#e5f2ed"/>
+  <text x="624" y="195" text-anchor="middle" font-size="13" font-weight="700" fill="#347563">03</text>
+  <text x="652" y="196" font-size="17" font-weight="700">双层外置记忆</text>
+  <text x="620" y="229" class="muted small">把稳定规则和现场分开放</text>
+  <rect x="620" y="250" width="178" height="82" rx="10" fill="#e5f2ed" stroke="#b8d7cb"/>
+  <text x="709" y="280" text-anchor="middle" font-size="14" font-weight="700" fill="#347563">静态规则层</text>
+  <text x="709" y="304" text-anchor="middle" class="muted small">项目约定 · 构建测试</text>
+  <rect x="620" y="346" width="178" height="82" rx="10" fill="#e8f0f6" stroke="#c8d9e4"/>
+  <text x="709" y="376" text-anchor="middle" font-size="14" font-weight="700" fill="#3a6989">动态环境探针</text>
+  <text x="709" y="400" text-anchor="middle" font-family="monospace" font-size="12">git status --short</text>
+  <rect x="620" y="442" width="178" height="34" rx="9" fill="#fff" stroke="#d7dee2"/>
+  <text x="709" y="464" text-anchor="middle" class="muted small">压缩后重新注入</text>
+
+  <path d="M826 335 H858" stroke="#61717d" stroke-width="2.2" marker-end="url(#arrow-05)"/>
+  <rect x="866" y="158" width="226" height="356" rx="18" fill="#fff" stroke="#e8c6b6" stroke-width="1.6"/>
+  <circle cx="894" cy="190" r="17" fill="#f8e9df"/>
+  <text x="894" y="195" text-anchor="middle" font-size="13" font-weight="700" fill="#a9513b">04</text>
+  <text x="922" y="196" font-size="17" font-weight="700">确定性一致性校验</text>
+  <text x="890" y="229" class="muted small">压缩后用代码核对关键锚点</text>
+  <rect x="890" y="250" width="178" height="58" rx="9" fill="#f8e9df" stroke="#e8c6b6"/>
+  <text x="979" y="274" text-anchor="middle" font-size="14" font-weight="700" fill="#a9513b">最近对话中的实体</text>
+  <text x="979" y="296" text-anchor="middle" class="muted small">路径 · 错误码 · 符号</text>
+  <path d="M979 313 V330" stroke="#61717d" stroke-width="2"/>
+  <path d="M972 323 L979 330 L986 323" fill="none" stroke="#61717d" stroke-width="2"/>
+  <rect x="890" y="336" width="178" height="58" rx="9" fill="#f8efdc" stroke="#ead5aa"/>
+  <text x="979" y="360" text-anchor="middle" font-size="14" font-weight="700">工作区已改文件</text>
+  <text x="979" y="382" text-anchor="middle" class="muted small">与快照逐项比对</text>
+  <rect x="890" y="410" width="178" height="66" rx="9" fill="#e5f2ed" stroke="#b8d7cb"/>
+  <text x="979" y="437" text-anchor="middle" font-size="14" font-weight="700" fill="#347563">发现缺项</text>
+  <text x="979" y="459" text-anchor="middle" class="muted small">补回已验证锚点</text>
+
+  <rect x="56" y="542" width="1036" height="42" rx="11" fill="#eef0f2"/>
+  <text x="574" y="568" text-anchor="middle" font-size="14" font-weight="700">工具输出先降噪；状态压缩后，再用文件与探针把模型带回真实现场。</text>
+</svg>
