@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" role="img" aria-labelledby="title-04 desc-04">
+  <title id="title-04">Codex CLI 路线：完整交互回合与现场状态快照</title>
+  <desc id="desc-04">文章归纳的思路：以完整逻辑回合为裁剪边界，任务完成后保留增量 Diff、执行事实，并通过环境探针读取工作区现场。</desc>
+  <style>
+    :root { --paper:#fcfbf8; --ink:#1d2a35; --muted:#61717d; --line:#d7dee2; --blue:#3a6989; --blue-fill:#e8f0f6; --teal:#347563; --teal-fill:#e5f2ed; --amber:#a86d23; --amber-fill:#f8efdc; --violet:#6b5a9e; --violet-fill:#eee9f8; --coral:#a9513b; --coral-fill:#f8e9df; }
+    text { font-family:"Microsoft YaHei","PingFang SC",sans-serif; fill:var(--ink); }
+    .muted { fill:var(--muted); }
+    .small { font-size:13px; }
+  </style>
+  <defs>
+    <marker id="arrow-04" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0 0 L10 4 L0 8 Z" fill="#61717d"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="620" rx="20" fill="#fcfbf8"/>
+  <text x="56" y="48" font-size="13" font-weight="700" letter-spacing="2" fill="#3a6989">CODEX CLI · 文章归纳</text>
+  <text x="56" y="91" font-size="29" font-weight="700">按完整回合裁剪，用现场状态减少回忆</text>
+  <text x="56" y="121" class="muted" font-size="16">先守住消息协议边界，再折叠已完成任务的过程。</text>
+
+  <rect x="56" y="151" width="1008" height="220" rx="18" fill="#fff" stroke="#c8d9e4" stroke-width="1.6"/>
+  <text x="80" y="185" font-size="17" font-weight="700">裁剪单位：完整逻辑回合</text>
+  <text x="1040" y="185" text-anchor="end" class="muted small">不要切断工具调用闭环</text>
+
+  <rect x="80" y="214" width="155" height="74" rx="12" fill="#e8f0f6" stroke="#c8d9e4"/>
+  <text x="157" y="243" text-anchor="middle" font-size="15" font-weight="700">User Message</text>
+  <text x="157" y="266" text-anchor="middle" class="muted small">用户输入</text>
+  <path d="M239 251 H271" stroke="#61717d" stroke-width="2.2" marker-end="url(#arrow-04)"/>
+  <rect x="280" y="214" width="246" height="74" rx="12" fill="#eee9f8" stroke="#c9bfe4"/>
+  <text x="403" y="243" text-anchor="middle" font-size="15" font-weight="700">Assistant</text>
+  <text x="403" y="266" text-anchor="middle" class="muted small">Reasoning + Tool Call</text>
+  <path d="M530 251 H562" stroke="#61717d" stroke-width="2.2" marker-end="url(#arrow-04)"/>
+  <rect x="571" y="214" width="190" height="74" rx="12" fill="#f8efdc" stroke="#ead5aa"/>
+  <text x="666" y="243" text-anchor="middle" font-size="15" font-weight="700">Tool Output</text>
+  <text x="666" y="266" text-anchor="middle" class="muted small">完整工具返回</text>
+  <path d="M765 251 H797" stroke="#61717d" stroke-width="2.2" marker-end="url(#arrow-04)"/>
+  <rect x="806" y="214" width="234" height="74" rx="12" fill="#e5f2ed" stroke="#b8d7cb"/>
+  <text x="923" y="243" text-anchor="middle" font-size="15" font-weight="700">Assistant Response</text>
+  <text x="923" y="266" text-anchor="middle" class="muted small">回合闭合</text>
+  <path d="M80 314 V326 H1040 V314" fill="none" stroke="#3a6989" stroke-width="1.8"/>
+  <text x="560" y="351" text-anchor="middle" font-size="14" font-weight="700" fill="#3a6989">只沿闭环边界滑动窗口</text>
+
+  <rect x="56" y="397" width="482" height="166" rx="16" fill="#fff" stroke="#d7dee2" stroke-width="1.5"/>
+  <text x="80" y="430" font-size="17" font-weight="700">任务闭环后：折叠过程，保留结果</text>
+  <rect x="80" y="450" width="170" height="72" rx="10" fill="#eef0f2"/>
+  <text x="165" y="477" text-anchor="middle" font-size="14" font-weight="700">多轮修改记录</text>
+  <text x="165" y="500" text-anchor="middle" class="muted small">中间过程逐步收起</text>
+  <path d="M256 486 H288" stroke="#61717d" stroke-width="2.2" marker-end="url(#arrow-04)"/>
+  <rect x="298" y="450" width="214" height="72" rx="10" fill="#e5f2ed" stroke="#b8d7cb"/>
+  <text x="405" y="477" text-anchor="middle" font-size="14" font-weight="700" fill="#347563">当前代码 Diff</text>
+  <text x="405" y="500" text-anchor="middle" class="muted small">相对基线的变更状态</text>
+
+  <rect x="562" y="397" width="502" height="166" rx="16" fill="#fff" stroke="#ead5aa" stroke-width="1.5"/>
+  <text x="586" y="430" font-size="17" font-weight="700">压缩后：探测此刻的工作区</text>
+  <rect x="586" y="450" width="206" height="72" rx="10" fill="#f8efdc" stroke="#ead5aa"/>
+  <text x="689" y="477" text-anchor="middle" font-family="monospace" font-size="13" font-weight="700">git status --short</text>
+  <text x="689" y="500" text-anchor="middle" class="muted small">分支 · 活跃报错 · 文件</text>
+  <path d="M798 486 H829" stroke="#61717d" stroke-width="2.2" marker-end="url(#arrow-04)"/>
+  <rect x="839" y="450" width="201" height="72" rx="10" fill="#e8f0f6" stroke="#c8d9e4"/>
+  <text x="939" y="477" text-anchor="middle" font-size="14" font-weight="700" fill="#3a6989">Environment Snapshot</text>
+  <text x="939" y="500" text-anchor="middle" class="muted small">当前现场，而非模糊回忆</text>
+
+  <text x="56" y="596" class="muted" font-size="14">保留执行命令、退出码与测试结果，减少对冗长推理过程的依赖。</text>
+</svg>
