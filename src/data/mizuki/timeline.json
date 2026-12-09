@@ -59,7 +59,7 @@
   {
     "id": "13",
     "title": "Werewolf AI 多智能体狼人杀系统",
-    "description": "实时多智能体狼人杀博弈平台，本质上是Harmes Agent的实现",
+    "description": "实时多智能体狼人杀博弈平台",
     "type": "project",
     "startDate": "2026-05-01",
     "endDate": "2026-05-15",
