@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="590" viewBox="0 0 1200 590" role="img" aria-labelledby="title desc">
+  <title id="title">Agent 召回的目录宽度与导航深度取舍</title>
+  <desc id="desc">对比扁平目录中 500 个文件造成的长索引与 Token 成本、推荐的两到三层路由目录，以及八到九层嵌套造成的串行调用和十几秒响应时间。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#87939b"/></marker>
+  </defs>
+  <rect width="1200" height="590" fill="#f8f7f2"/>
+  <g font-family="Arial, 'Microsoft YaHei', sans-serif">
+    <text x="60" y="55" fill="#1d2a35" font-size="30" font-weight="700">Agent 召回要在索引宽度与导航深度之间找平衡</text>
+    <text x="60" y="86" fill="#61717d" font-size="17">目录设计决定起步要读多少内容，也决定 Agent 为到达目标需要走几步。</text>
+    <rect x="50" y="120" width="350" height="410" rx="20" fill="#fff" stroke="#e6cbb9" stroke-width="2"/>
+    <rect x="425" y="120" width="350" height="410" rx="20" fill="#fff" stroke="#b8d7cb" stroke-width="2"/>
+    <rect x="800" y="120" width="350" height="410" rx="20" fill="#fff" stroke="#e6cbb9" stroke-width="2"/>
+    <rect x="76" y="145" width="164" height="32" rx="16" fill="#f6e2d7"/>
+    <text x="158" y="167" text-anchor="middle" fill="#9a4d2c" font-size="16" font-weight="700">太扁平：宽度过大</text>
+    <text x="76" y="210" fill="#1d2a35" font-size="22" font-weight="700">500 个文件平铺</text>
+    <text x="76" y="238" fill="#61717d" font-size="15">目录或总索引本身就很长</text>
+    <g fill="#fff7f1" stroke="#eed8ca">
+      <rect x="76" y="262" width="82" height="38" rx="7"/><rect x="166" y="262" width="82" height="38" rx="7"/><rect x="256" y="262" width="82" height="38" rx="7"/>
+      <rect x="76" y="308" width="82" height="38" rx="7"/><rect x="166" y="308" width="82" height="38" rx="7"/><rect x="256" y="308" width="82" height="38" rx="7"/>
+      <rect x="76" y="354" width="82" height="38" rx="7"/><rect x="166" y="354" width="82" height="38" rx="7"/><rect x="256" y="354" width="82" height="38" rx="7"/>
+    </g>
+    <g fill="#9a4d2c" font-size="13" text-anchor="middle">
+      <text x="117" y="286">file.md</text><text x="207" y="286">file.md</text><text x="297" y="286">file.md</text>
+      <text x="117" y="332">file.md</text><text x="207" y="332">file.md</text><text x="297" y="332">file.md</text>
+      <text x="117" y="378">file.md</text><text x="207" y="378">file.md</text><text x="297" y="378">file.md</text>
+    </g>
+    <text x="76" y="431" fill="#9a4d2c" font-size="16" font-weight="700">上万 Token 的索引负担</text>
+    <text x="76" y="458" fill="#61717d" font-size="14">列表过长，关键文件可能被淹没。</text>
+    <text x="76" y="484" fill="#61717d" font-size="14">上下文和首字延迟随之上升。</text>
+    <rect x="451" y="145" width="176" height="32" rx="16" fill="#dceee6"/>
+    <text x="539" y="167" text-anchor="middle" fill="#276654" font-size="16" font-weight="700">推荐：递进式披露</text>
+    <text x="451" y="210" fill="#1d2a35" font-size="22" font-weight="700">控制在 2 到 3 层</text>
+    <text x="451" y="238" fill="#61717d" font-size="15">索引描述说明何时进入下一层</text>
+    <rect x="465" y="270" width="270" height="58" rx="11" fill="#f1f8f4" stroke="#cfe3d9"/>
+    <text x="600" y="294" text-anchor="middle" fill="#1d2a35" font-size="16" font-weight="700">index.md · 全局路由</text>
+    <text x="600" y="315" text-anchor="middle" fill="#61717d" font-size="13">指向数据、研发等子域</text>
+    <path d="M600 330V348" stroke="#6e9e89" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="465" y="354" width="270" height="58" rx="11" fill="#f1f8f4" stroke="#cfe3d9"/>
+    <text x="600" y="378" text-anchor="middle" fill="#1d2a35" font-size="16" font-weight="700">analytics/index.md</text>
+    <text x="600" y="399" text-anchor="middle" fill="#61717d" font-size="13">指向指标与底表定义</text>
+    <path d="M600 414V432" stroke="#6e9e89" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="465" y="438" width="270" height="58" rx="11" fill="#e5f2ec" stroke="#b8d7cb"/>
+    <text x="600" y="462" text-anchor="middle" fill="#276654" font-size="16" font-weight="700">metrics/churn_rate.md</text>
+    <text x="600" y="483" text-anchor="middle" fill="#61717d" font-size="13">读取完整概念文件</text>
+    <rect x="826" y="145" width="164" height="32" rx="16" fill="#f6e2d7"/>
+    <text x="908" y="167" text-anchor="middle" fill="#9a4d2c" font-size="16" font-weight="700">太深：调用层级过多</text>
+    <text x="826" y="210" fill="#1d2a35" font-size="22" font-weight="700">8 到 9 层嵌套</text>
+    <text x="826" y="238" fill="#61717d" font-size="15">每下一层，都要等待一次决策</text>
+    <g fill="#fff7f1" stroke="#eed8ca">
+      <rect x="826" y="264" width="298" height="34" rx="8"/><rect x="826" y="305" width="298" height="34" rx="8"/>
+      <rect x="826" y="346" width="298" height="34" rx="8"/><rect x="826" y="387" width="298" height="34" rx="8"/>
+    </g>
+    <g fill="#61717d" font-size="14">
+      <text x="844" y="286">公司 / 研发部</text><text x="844" y="327">后端 / 基础架构</text>
+      <text x="844" y="368">中间件 / 消息队列</text><text x="844" y="409">Kafka / 运维手册</text>
+    </g>
+    <path d="M975 423V438" stroke="#c28a69" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="826" y="465" fill="#9a4d2c" font-size="16" font-weight="700">8 轮 × 1.5 秒：约 12 到 15 秒</text>
+    <text x="826" y="490" fill="#61717d" font-size="14">还没开始生成答案，RT 已明显增加。</text>
+  </g>
+</svg>

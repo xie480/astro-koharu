@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="650" viewBox="0 0 1200 650" role="img" aria-labelledby="title desc">
+  <title id="title">OKF 知识的信任、溯源与时效维护闭环</title>
+  <desc id="desc">代码或文档变更触发 okf-generate 起草更新，经 Git PR 人工审核和 CI 校验后由 okf-consume 使用；来源、审核者、更新时间与过期阈值随答案一同核验，过期告警回到更新流程。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#87939b"/></marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#6e9e89"/></marker>
+  </defs>
+  <rect width="1200" height="650" fill="#f8f7f2"/>
+  <g font-family="Arial, 'Microsoft YaHei', sans-serif">
+    <text x="60" y="55" fill="#1d2a35" font-size="30" font-weight="700">OKF 把知识维护做成可审计、可校验的闭环</text>
+    <text x="60" y="86" fill="#61717d" font-size="17">生成 Agent 可以起草和更新；可信标识仍要经过人类审核与流水线校验。</text>
+    <g>
+      <rect x="48" y="156" width="190" height="148" rx="16" fill="#fff" stroke="#d9dfdc" stroke-width="2"/>
+      <circle cx="78" cy="185" r="17" fill="#e8edf6"/><text x="78" y="191" text-anchor="middle" fill="#536b91" font-size="15" font-weight="700">1</text>
+      <text x="102" y="190" fill="#1d2a35" font-size="17" font-weight="700">源代码 / 文档</text>
+      <text x="68" y="231" fill="#61717d" font-size="14">SQL、Schema、API</text>
+      <text x="68" y="254" fill="#61717d" font-size="14">发生实质性变更</text>
+      <text x="68" y="282" fill="#536b91" font-size="13">保留一手 source 引用</text>
+      <path d="M240 230H265" fill="none" stroke="#87939b" stroke-width="2" marker-end="url(#arrow)"/>
+      <rect x="274" y="156" width="190" height="148" rx="16" fill="#fff" stroke="#cfe3d9" stroke-width="2"/>
+      <circle cx="304" cy="185" r="17" fill="#dceee6"/><text x="304" y="191" text-anchor="middle" fill="#276654" font-size="15" font-weight="700">2</text>
+      <text x="328" y="190" fill="#1d2a35" font-size="17" font-weight="700">okf-generate</text>
+      <text x="294" y="231" fill="#61717d" font-size="14">定位受影响概念</text>
+      <text x="294" y="254" fill="#61717d" font-size="14">草拟内容与索引更新</text>
+      <text x="294" y="282" fill="#276654" font-size="13">Agent 生成，不代签</text>
+      <path d="M466 230H491" fill="none" stroke="#87939b" stroke-width="2" marker-end="url(#arrow)"/>
+      <rect x="500" y="156" width="190" height="148" rx="16" fill="#fff" stroke="#e6cbb9" stroke-width="2"/>
+      <circle cx="530" cy="185" r="17" fill="#f6e2d7"/><text x="530" y="191" text-anchor="middle" fill="#9a4d2c" font-size="15" font-weight="700">3</text>
+      <text x="554" y="190" fill="#1d2a35" font-size="17" font-weight="700">Git PR 人工审核</text>
+      <text x="520" y="231" fill="#61717d" font-size="14">检查业务含义与证据</text>
+      <text x="520" y="254" fill="#61717d" font-size="14">确认后记录 human 身份</text>
+      <text x="520" y="282" fill="#9a4d2c" font-size="13">权威口径由人背书</text>
+      <path d="M692 230H717" fill="none" stroke="#87939b" stroke-width="2" marker-end="url(#arrow)"/>
+      <rect x="726" y="156" width="190" height="148" rx="16" fill="#fff" stroke="#cfe3d9" stroke-width="2"/>
+      <circle cx="756" cy="185" r="17" fill="#dceee6"/><text x="756" y="191" text-anchor="middle" fill="#276654" font-size="15" font-weight="700">4</text>
+      <text x="780" y="190" fill="#1d2a35" font-size="17" font-weight="700">CI 校验</text>
+      <text x="746" y="231" fill="#61717d" font-size="14">YAML、链接、必填字段</text>
+      <text x="746" y="254" fill="#61717d" font-size="14">更新日期与过期阈值</text>
+      <text x="746" y="282" fill="#276654" font-size="13">异常告警，消费端容错</text>
+      <path d="M918 230H943" fill="none" stroke="#87939b" stroke-width="2" marker-end="url(#arrow)"/>
+      <rect x="952" y="156" width="200" height="148" rx="16" fill="#fff" stroke="#cfe3d9" stroke-width="2"/>
+      <circle cx="982" cy="185" r="17" fill="#dceee6"/><text x="982" y="191" text-anchor="middle" fill="#276654" font-size="15" font-weight="700">5</text>
+      <text x="1006" y="190" fill="#1d2a35" font-size="17" font-weight="700">okf-consume</text>
+      <text x="972" y="231" fill="#61717d" font-size="14">按索引精确导航</text>
+      <text x="972" y="254" fill="#61717d" font-size="14">回答附带可信与新鲜度</text>
+      <text x="972" y="282" fill="#276654" font-size="13">来源可回到生产证据</text>
+    </g>
+    <text x="60" y="362" fill="#1d2a35" font-size="19" font-weight="700">消费端读取的信任信号</text>
+    <rect x="60" y="382" width="250" height="86" rx="13" fill="#fff"/>
+    <text x="82" y="413" fill="#1d2a35" font-size="16" font-weight="700">sources</text>
+    <text x="82" y="440" fill="#61717d" font-size="14">每条定义能追溯到权威来源</text>
+    <rect x="330" y="382" width="250" height="86" rx="13" fill="#fff"/>
+    <text x="352" y="413" fill="#1d2a35" font-size="16" font-weight="700">owner</text>
+    <text x="352" y="440" fill="#61717d" font-size="14">区分人类核准与机器草稿</text>
+    <rect x="600" y="382" width="250" height="86" rx="13" fill="#fff"/>
+    <text x="622" y="413" fill="#1d2a35" font-size="16" font-weight="700">updated_at</text>
+    <text x="622" y="440" fill="#61717d" font-size="14">记录最后更新时间</text>
+    <rect x="870" y="382" width="270" height="86" rx="13" fill="#fff"/>
+    <text x="892" y="413" fill="#1d2a35" font-size="16" font-weight="700">stale_after</text>
+    <text x="892" y="440" fill="#61717d" font-size="14">超期时提示复核或触发更新</text>
+    <path d="M1005 468V486H1170V132H369V154" fill="none" stroke="#6e9e89" stroke-width="2" stroke-dasharray="7 6" marker-end="url(#arrowGreen)"/>
+    <rect x="612" y="107" width="304" height="34" rx="17" fill="#e5f2ec"/>
+    <text x="764" y="130" text-anchor="middle" fill="#276654" font-size="14" font-weight="700">源码变化 / 过期告警 → 重新起草</text>
+    <rect x="380" y="500" width="440" height="49" rx="24" fill="#e5f2ec"/>
+    <text x="600" y="531" text-anchor="middle" fill="#276654" font-size="15" font-weight="700">过期告警或代码变化 → 创建新 PR，再次由人确认</text>
+    <text x="60" y="598" fill="#61717d" font-size="14">消费端遇到可选字段异常时记录警告并继续读取，避免单个文件拖垮整个知识库。</text>
+  </g>
+</svg>

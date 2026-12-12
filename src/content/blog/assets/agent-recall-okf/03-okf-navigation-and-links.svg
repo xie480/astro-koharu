@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="650" viewBox="0 0 1200 650" role="img" aria-labelledby="title desc">
+  <title id="title">OKF 用目录导航、标签和标准 Markdown 链接组织知识</title>
+  <desc id="desc">根索引沿目录路径路由到分析子域和流失率指标；指标文件通过标准 Markdown 根路径链接关联客户表与账单表，tags 提供跨目录视图，弃用存根指向迁移后的有效文件。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#87939b"/></marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#6e9e89"/></marker>
+  </defs>
+  <rect width="1200" height="650" fill="#f8f7f2"/>
+  <g font-family="Arial, 'Microsoft YaHei', sans-serif">
+    <text x="60" y="55" fill="#1d2a35" font-size="30" font-weight="700">OKF 把文件树变成路由表，再用链接补成知识网</text>
+    <text x="60" y="86" fill="#61717d" font-size="17">目录回答“先去哪”；description、tags 与 Markdown 链接回答“何时读、还能关联什么”。</text>
+    <text x="70" y="136" fill="#61717d" font-size="14" font-weight="700">目录主路径</text>
+    <rect x="70" y="154" width="265" height="66" rx="12" fill="#fff" stroke="#d9dfdc" stroke-width="2"/>
+    <text x="90" y="181" fill="#1d2a35" font-size="17" font-weight="700">index.md</text>
+    <text x="90" y="203" fill="#61717d" font-size="14">全局路由：核心指标、Schema、架构</text>
+    <path d="M202 222V246" fill="none" stroke="#6e9e89" stroke-width="2" marker-end="url(#arrowGreen)"/>
+    <rect x="70" y="252" width="265" height="66" rx="12" fill="#f1f8f4" stroke="#cfe3d9" stroke-width="2"/>
+    <text x="90" y="279" fill="#1d2a35" font-size="17" font-weight="700">analytics/index.md</text>
+    <text x="90" y="301" fill="#61717d" font-size="14">路由说明：写业务 SQL 前先查指标</text>
+    <path d="M337 285H374" fill="none" stroke="#6e9e89" stroke-width="2" marker-end="url(#arrowGreen)"/>
+    <rect x="382" y="225" width="356" height="134" rx="15" fill="#fff" stroke="#b8d7cb" stroke-width="2"/>
+    <rect x="401" y="243" width="101" height="27" rx="13" fill="#dceee6"/>
+    <text x="451" y="262" text-anchor="middle" fill="#276654" font-size="13" font-weight="700">type: metric</text>
+    <text x="401" y="296" fill="#1d2a35" font-size="18" font-weight="700">metrics/churn_rate.md</text>
+    <text x="401" y="322" fill="#61717d" font-size="14">description：官方流失率口径与关联表依赖</text>
+    <text x="401" y="344" fill="#61717d" font-size="13">完整概念只维护一份权威文件</text>
+    <text x="773" y="136" fill="#61717d" font-size="14" font-weight="700">标准 Markdown 根路径链接</text>
+    <rect x="790" y="173" width="325" height="72" rx="12" fill="#fff" stroke="#d9dfdc" stroke-width="2"/>
+    <text x="814" y="202" fill="#1d2a35" font-size="16" font-weight="700">/analytics/tables/customers.md</text>
+    <text x="814" y="226" fill="#61717d" font-size="14">客户主表与用户状态字段</text>
+    <rect x="790" y="274" width="325" height="72" rx="12" fill="#fff" stroke="#d9dfdc" stroke-width="2"/>
+    <text x="814" y="303" fill="#1d2a35" font-size="16" font-weight="700">/analytics/tables/billing.md</text>
+    <text x="814" y="327" fill="#61717d" font-size="14">订阅周期与账单状态</text>
+    <path d="M740 262C765 247 765 210 788 210" fill="none" stroke="#87939b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M740 322C765 322 765 310 788 310" fill="none" stroke="#87939b" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="70" y="382" width="668" height="113" rx="14" fill="#fff"/>
+    <text x="94" y="412" fill="#1d2a35" font-size="17" font-weight="700">tags 提供跨目录的横向视图</text>
+    <rect x="94" y="430" width="121" height="34" rx="17" fill="#f6e2d7"/><text x="154" y="452" text-anchor="middle" fill="#9a4d2c" font-size="14">finance</text>
+    <rect x="229" y="430" width="135" height="34" rx="17" fill="#e8edf6"/><text x="296" y="452" text-anchor="middle" fill="#536b91" font-size="14">retention</text>
+    <rect x="378" y="430" width="117" height="34" rx="17" fill="#f6e2d7"/><text x="436" y="452" text-anchor="middle" fill="#9a4d2c" font-size="14">billing</text>
+    <rect x="509" y="430" width="111" height="34" rx="17" fill="#e8edf6"/><text x="564" y="452" text-anchor="middle" fill="#536b91" font-size="14">q2-kpi</text>
+    <text x="94" y="482" fill="#61717d" font-size="13">同一概念可被多个业务视角发现，无需复制文件。</text>
+    <rect x="773" y="382" width="342" height="113" rx="14" fill="#fff7f1"/>
+    <text x="797" y="412" fill="#9a4d2c" font-size="16" font-weight="700">文件迁移时保留弃用指针</text>
+    <rect x="797" y="430" width="115" height="36" rx="8" fill="#fff" stroke="#eed8ca"/>
+    <text x="854" y="454" text-anchor="middle" fill="#61717d" font-size="13">旧路径</text>
+    <path d="M920 448H951" fill="none" stroke="#c28a69" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="958" y="430" width="132" height="36" rx="8" fill="#fff" stroke="#eed8ca"/>
+    <text x="1024" y="454" text-anchor="middle" fill="#1d2a35" font-size="13">替代文件</text>
+    <text x="797" y="484" fill="#61717d" font-size="13">deprecated 状态指向新位置，避免路径失效。</text>
+    <rect x="70" y="523" width="1045" height="62" rx="12" fill="#e5f2ec"/>
+    <text x="92" y="551" fill="#276654" font-size="16" font-weight="700">目录树负责低跳数导航</text>
+    <text x="365" y="551" fill="#61717d" font-size="15">tags 负责跨域发现</text>
+    <text x="591" y="551" fill="#61717d" font-size="15">根路径链接负责显式依赖</text>
+    <text x="858" y="551" fill="#61717d" font-size="15">弃用指针负责迁移兼容</text>
+  </g>
+</svg>
