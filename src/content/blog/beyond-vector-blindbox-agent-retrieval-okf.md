@@ -2,6 +2,7 @@
 link: 'beyond-vector-blindbox-agent-retrieval-okf'
 title: '超越向量盲盒：当 Agent 召回遇上谷歌 OKF，企业知识库该如何重构？'
 date: '2026-12-12 00:00:00'
+description: '从传统向量 RAG 与 Agent 主动召回的差异出发，分析企业知识库的目录和索引难题，梳理 OKF 的路由、链接与信任治理，并给出三层混合检索的落地路径。'
 tags:
   - Agent
   - RAG
@@ -10,7 +11,16 @@ tags:
   - 架构设计
 categories:
   - 技术笔记
-draft: true
+keywords:
+  - Agent 主动召回
+  - RAG
+  - Open Knowledge Format
+  - OKF
+  - 企业知识库
+  - 知识检索
+  - 混合检索
+  - 信息架构
+draft: false
 ---
 
 # 超越向量盲盒：当 Agent 召回遇上谷歌 OKF，企业知识库该如何重构？
