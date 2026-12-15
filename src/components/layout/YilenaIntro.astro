@@ -1,0 +1,196 @@
+---
+/** 首次访问的绘画动画。两层共用同一画框，彩稿自带字标。 */
+---
+
+<button id="yilena-intro" type="button" hidden aria-label="跳过 Yilena 启动画面">
+  <span>
+    <img alt="" draggable="false" />
+    <img alt="" draggable="false" />
+  </span>
+</button>
+
+<script is:inline>
+  // 在正文解析之前决定是否展示，避免等待 React 或页面所有资源。
+  (function startIntro() {
+    const intro = document.getElementById('yilena-intro');
+    const root = document.documentElement;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const orientation = matchMedia('(orientation: portrait)');
+    const sessionKey = 'yilena-intro-seen';
+    if (root.dataset.motion !== 'lively' || reduced.matches || root.classList.contains('motion-off')) return;
+
+    try {
+      if (sessionStorage.getItem(sessionKey)) return;
+      sessionStorage.setItem(sessionKey, '1');
+    } catch {
+      // 禁用存储时无法保证只播一次，直接进入博客。
+      return;
+    }
+
+    const [sketch, color] = intro.querySelectorAll('img');
+    const assets = orientation.matches ? '/intro/portrait' : '/intro/landscape';
+    const controller = new AbortController();
+    const options = { signal: controller.signal };
+    const paperLimit = 650;
+    const playbackLimit = 2400;
+    let timeout;
+    // 首次启动浏览器时，渲染线程可能晚于图片下载就绪。SVG 的时钟随加载启动，
+    // 因此在首个绘制帧才请求线稿，避免还未绘制就耗尽播放时间。
+    const frame = requestAnimationFrame(function prepareSketch() {
+      timeout = setTimeout(dismiss, paperLimit);
+      sketch.src = assets + '.svg';
+    });
+
+    /** 结束本次播放并释放监听，不修改页面焦点、滚动或路由状态。 */
+    function dismiss() {
+      clearTimeout(timeout);
+      cancelAnimationFrame(frame);
+      controller.abort();
+      intro.remove();
+    }
+
+    /** 收到键盘事件时，让 Esc 和键盘导航立即回到正文。 */
+    function skip(event) {
+      if (event.key === 'Escape' || event.key === 'Tab') dismiss();
+    }
+
+    /** 从线稿就绪开始计时，彩稿在勾线期间继续并行加载。 */
+    function draw() {
+      clearTimeout(timeout);
+      timeout = setTimeout(dismiss, playbackLimit);
+      intro.classList.add('drawing');
+    }
+
+    intro.addEventListener('click', dismiss, options);
+    /** 晕染开始时若彩稿仍未加载，结束播放，避免半途突然切成彩色。 */
+    color.addEventListener('animationstart', function checkColor() {
+      if (!color.complete || !color.naturalWidth) dismiss();
+    }, options);
+    /** 根据动画事件目标区分内层晕染与最终淡出。 */
+    intro.addEventListener('animationend', function finish(event) {
+      if (event.target === intro) dismiss();
+    }, options);
+    document.addEventListener('keydown', skip, options);
+    document.addEventListener('astro:before-preparation', dismiss, options);
+    document.addEventListener('astro:before-swap', dismiss, options);
+    window.addEventListener('pagehide', dismiss, options);
+    orientation.addEventListener('change', dismiss, options);
+    reduced.addEventListener('change', dismiss, options);
+    sketch.addEventListener('load', draw, options);
+    sketch.addEventListener('error', dismiss, options);
+    color.addEventListener('error', dismiss, options);
+    color.src = assets + '.webp';
+    intro.hidden = false;
+  })();
+</script>
+
+<style is:global>
+  @property --yilena-wash {
+    syntax: '<percentage>';
+    inherits: false;
+    initial-value: 0%;
+  }
+
+  #yilena-intro:not([hidden]) {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483100;
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: hidden;
+    padding: 0;
+    border: 0;
+    cursor: pointer;
+    background: linear-gradient(#fff9ef99, #fff9ef99), #fff6ea url('/intro/paper.webp');
+  }
+
+  #yilena-intro span {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+    width: min(105%, 177.68dvh);
+    aspect-ratio: 1672 / 941;
+    --eye: 74% 36%;
+    --flower: 68% 32%;
+    --bow: 80% 62%;
+    --sun: 58% 24%;
+    --branch: 9% 82%;
+    --name: 22% 40%;
+  }
+
+  #yilena-intro img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    pointer-events: none;
+  }
+
+  /* 只在画面留白的一侧羽化边缘，让纸纹延伸到超宽屏和平板。 */
+  @media (min-aspect-ratio: 16/9) {
+    #yilena-intro span {
+      mask-image: linear-gradient(to right, transparent, black 3% 97%, transparent);
+    }
+  }
+
+  @media (orientation: landscape) and (max-aspect-ratio: 169/100) {
+    #yilena-intro span {
+      mask-image: linear-gradient(transparent, black 4% 95%, transparent);
+    }
+  }
+
+  @media (orientation: portrait) {
+    #yilena-intro span {
+      width: min(122%, 56.28dvh);
+      aspect-ratio: 941 / 1672;
+      --eye: 48% 51%;
+      --flower: 33% 49%;
+      --bow: 62% 71%;
+      --sun: 49% 29%;
+      --branch: 87% 93%;
+      --name: 46% 14%;
+      mask-image: linear-gradient(to right, transparent, black 3% 97%, transparent);
+    }
+  }
+
+  @media (max-aspect-ratio: 46/100) {
+    #yilena-intro span {
+      mask-image: linear-gradient(transparent, black 3% 97%, transparent);
+    }
+  }
+
+  #yilena-intro img:last-child {
+    opacity: 0;
+    /* 前三处落色，随后在圆日、字标和花枝附近补色。 */
+    --edge: var(--yilena-wash);
+    --late: calc(var(--edge) - 18%);
+    mask-image:
+      radial-gradient(circle at var(--eye), black calc(var(--edge) - 10%), transparent var(--edge)),
+      radial-gradient(ellipse at var(--flower), black calc(var(--edge) - 9%), transparent var(--edge)),
+      radial-gradient(circle at var(--bow), black calc(var(--edge) - 13%), transparent var(--edge)),
+      radial-gradient(ellipse at var(--sun), black calc(var(--late) - 17%), transparent var(--late)),
+      radial-gradient(circle at var(--branch), black calc(var(--late) - 11%), transparent var(--late)),
+      radial-gradient(circle at var(--name), black calc(var(--late) - 16%), transparent var(--late));
+  }
+
+  #yilena-intro.drawing img:last-child {
+    animation: yilena-bloom 600ms linear 1200ms forwards;
+  }
+
+  #yilena-intro.drawing {
+    animation: yilena-exit var(--dur-base) var(--ease-out-quart) 1900ms forwards;
+  }
+
+  @keyframes yilena-bloom {
+    0% { opacity: 1; }
+    40% { --yilena-wash: 18%; }
+    100% { --yilena-wash: 115%; opacity: 1; }
+  }
+
+  @keyframes yilena-exit {
+    to { opacity: 0; }
+  }
+</style>
