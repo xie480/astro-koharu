@@ -20,7 +20,9 @@
     if (!sessionKey) return;
 
     const artwork = intro.querySelector('span');
-    const [sketch, color] = artwork.querySelectorAll('img');
+    const layers = artwork.querySelectorAll('img');
+    const [sketch, color] = layers;
+    let pendingLayers = layers.length;
     const film = document.createElement('video');
     // 横版保留原有笔顺和水彩时序，预先合成 60 fps 帧，避免首屏实时栅格化上千条路径。
     const useFilm = !orientation.matches && film.canPlayType('video/webm; codecs="vp9"') !== '';
@@ -53,15 +55,17 @@
 
     /** 视频先就绪或备用资源失败时，停止另一组下载，不让迟到事件打断视频。 */
     function releaseIllustration() {
-      for (const layer of [sketch, color]) {
-        layer.remove();
+      for (const layer of layers) {
         layer.removeAttribute('src');
+        layer.remove();
       }
     }
 
     /** 视频首帧较慢时并行请求原画，保留先就绪的一条时间线。 */
     function loadIllustration() {
       if (sketch.hasAttribute('src')) return;
+      // 隐藏先到的 SVG，避免等待彩稿时提前显示笔画。
+      sketch.hidden = true;
       color.src = assets + '.webp';
       sketch.src = assets + '.svg';
     }
@@ -95,6 +99,7 @@
       clearTimeout(fallbackTimer);
       controller.abort();
       releaseFilm();
+      releaseIllustration();
       root.removeAttribute('data-yilena-intro');
       intro.remove();
     }
@@ -115,7 +120,13 @@
       if (event.key === 'Escape' || event.key === 'Tab') skipIntro();
     }
 
-    /** 从视频开始播放或线稿就绪时统一启动三秒退出时间线。 */
+    /** 每层只接收一次 load，两张图片全部可用后才允许取消视频。 */
+    function layerLoaded(event) {
+      pendingLayers -= 1;
+      if (pendingLayers === 0) draw(event);
+    }
+
+    /** 从视频开始播放或完整插画就绪时统一启动三秒退出时间线。 */
     function draw(event) {
       // 两个加载事件可能已在同一轮任务中排队，迟到的资源不得重启退出计时。
       if (!event.target.isConnected) return;
@@ -124,6 +135,9 @@
         releaseIllustration();
       } else {
         releaseFilm();
+        // 隐藏不会暂停 SVG 内部动画。重新指定已加载的同一资源，让笔画从首帧开始。
+        sketch.src = sketch.currentSrc;
+        sketch.hidden = false;
       }
       remember();
       clearTimeout(timeout);
@@ -138,10 +152,6 @@
     }
     color.addEventListener('animationend', revealPage, options);
     intro.addEventListener('click', skipIntro, options);
-    /** 晕染开始时若彩稿仍未加载，结束播放，避免半途突然切成彩色。 */
-    color.addEventListener('animationstart', function checkColor() {
-      if (!color.complete || !color.naturalWidth) dismiss();
-    }, options);
     /** 根据动画事件目标区分内层晕染与最终淡出。 */
     intro.addEventListener('animationend', function finish(event) {
       if (event.target === intro) dismiss();
@@ -152,15 +162,16 @@
     window.addEventListener('pagehide', dismiss, options);
     orientation.addEventListener('change', dismiss, options);
     reduced.addEventListener('change', dismiss, options);
-    sketch.addEventListener('load', draw, options);
     /** 已经选中视频时，迟到的插画错误与当前播放无关。 */
     function illustrationFailed() {
       if (!sketch.isConnected) return;
       if (film.isConnected) releaseIllustration();
       else dismiss();
     }
-    sketch.addEventListener('error', illustrationFailed, options);
-    color.addEventListener('error', illustrationFailed, options);
+    for (const layer of layers) {
+      layer.addEventListener('load', layerLoaded, { ...options, once: true });
+      layer.addEventListener('error', illustrationFailed, options);
+    }
     intro.hidden = false;
     timeout = setTimeout(dismiss, loadLimit);
     if (useFilm) loadFilm();
