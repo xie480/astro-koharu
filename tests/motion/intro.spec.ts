@@ -32,12 +32,12 @@ test('首次访问只绘制当前方向的插画，退出后刷新不重播', as
   await expect(page.locator('html')).toHaveCSS('background-color', 'rgb(255, 246, 234)');
   await expect(overlay).toHaveCount(0);
   await expect(page.locator('html[data-yilena-intro]')).toHaveCount(0);
-  const art = isMobile ? 'portrait' : 'landscape';
-  expect(requests.sort()).toEqual([`/intro/${art}.svg`, `/intro/${art}.webp`]);
+  const expected = isMobile ? ['/intro/portrait.svg', '/intro/portrait.webp'] : ['/intro/landscape.webm'];
+  expect(requests.sort()).toEqual(expected);
 
   await page.reload({ waitUntil: 'domcontentloaded' });
   await expect(overlay).toBeHidden();
-  expect(requests).toHaveLength(2);
+  expect(requests.sort()).toEqual(expected);
 });
 
 test('触屏点击或 Esc 可立即结束动画', async ({ page, isMobile }) => {
@@ -55,12 +55,12 @@ test('减少动态效果时不请求启动插画', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/', { waitUntil: 'domcontentloaded' });
   await expect(page.locator(intro)).toBeHidden();
-  await expect(page.locator(`${intro} img[src]`)).toHaveCount(0);
+  await expect(page.locator(`${intro} [src]`)).toHaveCount(0);
   await expect(page.locator('main')).toBeVisible();
 });
 
-test('线稿加载失败时立即移除遮罩', async ({ page }) => {
-  await page.route('**/intro/*.svg', (route) => route.abort());
+test('线稿或预渲染动画加载失败时立即移除遮罩', async ({ page }) => {
+  await page.route('**/intro/*.{svg,webm}', (route) => route.abort());
   await page.goto('/', { waitUntil: 'commit' });
   await expect(page.locator('main')).toBeVisible();
   await expect(page.locator(intro)).toHaveCount(0);
