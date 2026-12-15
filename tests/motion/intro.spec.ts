@@ -12,6 +12,9 @@ test('首次访问只绘制当前方向的插画，退出后刷新不重播', as
   await page.goto('/', { waitUntil: 'commit' });
   const overlay = page.locator(intro);
   await expect(overlay).toHaveClass(/drawing/);
+  // 从画框的淡出动画读取完整时长，排除网络加载和浏览器启动耗时。
+  const endTime = await overlay.evaluate((element) => element.getAnimations()[0].effect?.getComputedTiming().endTime);
+  expect(endTime).toBe(3000);
   await expect(page.locator('main')).toBeAttached();
   // 字标左右边界来自两张原图，防止超宽画框从左边缘开始布局而截断末尾。
   const frame = await overlay.locator('span').boundingBox();

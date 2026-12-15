@@ -32,7 +32,7 @@
     const controller = new AbortController();
     const options = { signal: controller.signal };
     const paperLimit = 650;
-    const playbackLimit = 2400;
+    const playbackLimit = 3200;
     let timeout;
     // 首次启动浏览器时，渲染线程可能晚于图片下载就绪。SVG 的时钟随加载启动，
     // 因此在首个绘制帧才请求线稿，避免还未绘制就耗尽播放时间。
@@ -177,11 +177,11 @@
   }
 
   #yilena-intro.drawing img:last-child {
-    animation: yilena-bloom 600ms linear 1200ms forwards;
+    animation: yilena-bloom 800ms linear 1500ms forwards;
   }
 
   #yilena-intro.drawing {
-    animation: yilena-exit var(--dur-base) var(--ease-out-quart) 1900ms forwards;
+    animation: yilena-exit var(--dur-base) var(--ease-out-quart) 2680ms forwards;
   }
 
   @keyframes yilena-bloom {
