@@ -51,6 +51,14 @@
       film.load();
     }
 
+    /** 视频先就绪或备用资源失败时，停止另一组下载，不让迟到事件打断视频。 */
+    function releaseIllustration() {
+      for (const layer of [sketch, color]) {
+        layer.remove();
+        layer.removeAttribute('src');
+      }
+    }
+
     /** 视频首帧较慢时并行请求原画，保留先就绪的一条时间线。 */
     function loadIllustration() {
       if (sketch.hasAttribute('src')) return;
@@ -61,6 +69,7 @@
     /** 视频不可用时立即启用插画，已经开播则直接放行正文。 */
     function filmFailed() {
       if (!film.isConnected) return;
+      clearTimeout(fallbackTimer);
       releaseFilm();
       if (sketch.isConnected) loadIllustration();
       else dismiss();
@@ -112,8 +121,7 @@
       if (!event.target.isConnected) return;
       clearTimeout(fallbackTimer);
       if (event.target === film) {
-        sketch.remove();
-        color.remove();
+        releaseIllustration();
       } else {
         releaseFilm();
       }
@@ -147,7 +155,9 @@
     sketch.addEventListener('load', draw, options);
     /** 已经选中视频时，迟到的插画错误与当前播放无关。 */
     function illustrationFailed() {
-      if (sketch.isConnected) dismiss();
+      if (!sketch.isConnected) return;
+      if (film.isConnected) releaseIllustration();
+      else dismiss();
     }
     sketch.addEventListener('error', illustrationFailed, options);
     color.addEventListener('error', illustrationFailed, options);

@@ -98,3 +98,21 @@ test('素材超时后释放页面，刷新可重新尝试', async ({ page }) => 
   await page.reload({ waitUntil: 'commit' });
   await expect(overlay).toHaveClass(/drawing/);
 });
+
+test('横屏备用插画失败不打断迟到的视频', async ({ page, isMobile }) => {
+  test.skip(isMobile, '竖屏不加载 WebM');
+  // 视频晚于备用请求返回，模拟 CDN 只缓存了部分格式。
+  await page.route('**/intro/landscape.webm', async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 1100));
+    await route.continue();
+  });
+  await page.route('**/intro/landscape.svg', (route) => route.abort());
+  const fallback = page.waitForRequest('**/intro/landscape.svg');
+  await page.goto('/', { waitUntil: 'commit' });
+  await fallback;
+  const overlay = page.locator(intro);
+  await expect(overlay.locator('video')).toBeVisible();
+  await expect(overlay).toHaveClass(/drawing/);
+  await expect(overlay.locator('img')).toHaveCount(0);
+  await expect(overlay).toHaveClass(/painted/);
+});
