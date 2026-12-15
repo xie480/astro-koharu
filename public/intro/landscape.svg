@@ -1,0 +1,1593 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1672 941" aria-hidden="true">
+<style>path{stroke-dasharray:1;stroke-dashoffset:1;animation:ink linear forwards}@keyframes ink{to{stroke-dashoffset:0}}.s0{animation-delay:200ms;animation-duration:379ms;stroke-width:2.35}
+.s1{animation-delay:200ms;animation-duration:380ms;stroke-width:2.6}
+.s2{animation-delay:236ms;animation-duration:325ms;stroke-width:1.7}
+.s3{animation-delay:240ms;animation-duration:100ms;stroke-width:1.25}
+.s4{animation-delay:240ms;animation-duration:80ms;stroke-width:1.25}
+.s5{animation-delay:240ms;animation-duration:120ms;stroke-width:1.25}
+.s6{animation-delay:260ms;animation-duration:120ms;stroke-width:1.25}
+.s7{animation-delay:260ms;animation-duration:100ms;stroke-width:2}
+.s8{animation-delay:260ms;animation-duration:80ms;stroke-width:1.25}
+.s9{animation-delay:280ms;animation-duration:240ms;stroke-width:2}
+.s10{animation-delay:280ms;animation-duration:120ms;stroke-width:1.25}
+.s11{animation-delay:280ms;animation-duration:140ms;stroke-width:1.25}
+.s12{animation-delay:280ms;animation-duration:100ms;stroke-width:1.25}
+.s13{animation-delay:280ms;animation-duration:80ms;stroke-width:1.25}
+.s14{animation-delay:280ms;animation-duration:280ms;stroke-width:1.25}
+.s15{animation-delay:280ms;animation-duration:80ms;stroke-width:2}
+.s16{animation-delay:280ms;animation-duration:100ms;stroke-width:2}
+.s17{animation-delay:280ms;animation-duration:180ms;stroke-width:2}
+.s18{animation-delay:288ms;animation-duration:330ms;stroke-width:2.45}
+.s19{animation-delay:300ms;animation-duration:100ms;stroke-width:1.25}
+.s20{animation-delay:300ms;animation-duration:80ms;stroke-width:1.25}
+.s21{animation-delay:300ms;animation-duration:80ms;stroke-width:2}
+.s22{animation-delay:300ms;animation-duration:120ms;stroke-width:1.25}
+.s23{animation-delay:300ms;animation-duration:140ms;stroke-width:2}
+.s24{animation-delay:300ms;animation-duration:200ms;stroke-width:2}
+.s25{animation-delay:300ms;animation-duration:100ms;stroke-width:2}
+.s26{animation-delay:300ms;animation-duration:160ms;stroke-width:1.25}
+.s27{animation-delay:300ms;animation-duration:140ms;stroke-width:1.25}
+.s28{animation-delay:300ms;animation-duration:120ms;stroke-width:2}
+.s29{animation-delay:320ms;animation-duration:340ms;stroke-width:2}
+.s30{animation-delay:320ms;animation-duration:140ms;stroke-width:1.25}
+.s31{animation-delay:320ms;animation-duration:120ms;stroke-width:1.25}
+.s32{animation-delay:320ms;animation-duration:100ms;stroke-width:1.25}
+.s33{animation-delay:320ms;animation-duration:80ms;stroke-width:1.25}
+.s34{animation-delay:320ms;animation-duration:120ms;stroke-width:2}
+.s35{animation-delay:320ms;animation-duration:100ms;stroke-width:2}
+.s36{animation-delay:320ms;animation-duration:80ms;stroke-width:2}
+.s37{animation-delay:320ms;animation-duration:140ms;stroke-width:2}
+.s38{animation-delay:340ms;animation-duration:100ms;stroke-width:1.25}
+.s39{animation-delay:340ms;animation-duration:80ms;stroke-width:1.25}
+.s40{animation-delay:340ms;animation-duration:140ms;stroke-width:1.25}
+.s41{animation-delay:340ms;animation-duration:100ms;stroke-width:2}
+.s42{animation-delay:340ms;animation-duration:120ms;stroke-width:1.25}
+.s43{animation-delay:340ms;animation-duration:140ms;stroke-width:2}
+.s44{animation-delay:340ms;animation-duration:160ms;stroke-width:1.25}
+.s45{animation-delay:340ms;animation-duration:120ms;stroke-width:2}
+.s46{animation-delay:340ms;animation-duration:200ms;stroke-width:2}
+.s47{animation-delay:340ms;animation-duration:160ms;stroke-width:2}
+.s48{animation-delay:340ms;animation-duration:180ms;stroke-width:1.25}
+.s49{animation-delay:340ms;animation-duration:80ms;stroke-width:2}
+.s50{animation-delay:340ms;animation-duration:200ms;stroke-width:1.25}
+.s51{animation-delay:352ms;animation-duration:300ms;stroke-width:1.9}
+.s52{animation-delay:360ms;animation-duration:120ms;stroke-width:1.25}
+.s53{animation-delay:360ms;animation-duration:80ms;stroke-width:1.25}
+.s54{animation-delay:360ms;animation-duration:100ms;stroke-width:1.25}
+.s55{animation-delay:360ms;animation-duration:100ms;stroke-width:2}
+.s56{animation-delay:360ms;animation-duration:140ms;stroke-width:2}
+.s57{animation-delay:360ms;animation-duration:120ms;stroke-width:2}
+.s58{animation-delay:360ms;animation-duration:80ms;stroke-width:2}
+.s59{animation-delay:360ms;animation-duration:160ms;stroke-width:2}
+.s60{animation-delay:360ms;animation-duration:160ms;stroke-width:1.25}
+.s61{animation-delay:360ms;animation-duration:140ms;stroke-width:1.25}
+.s62{animation-delay:380ms;animation-duration:80ms;stroke-width:1.25}
+.s63{animation-delay:380ms;animation-duration:100ms;stroke-width:2}
+.s64{animation-delay:380ms;animation-duration:160ms;stroke-width:1.25}
+.s65{animation-delay:380ms;animation-duration:100ms;stroke-width:1.25}
+.s66{animation-delay:380ms;animation-duration:120ms;stroke-width:1.25}
+.s67{animation-delay:380ms;animation-duration:80ms;stroke-width:2}
+.s68{animation-delay:380ms;animation-duration:220ms;stroke-width:2}
+.s69{animation-delay:380ms;animation-duration:120ms;stroke-width:2}
+.s70{animation-delay:380ms;animation-duration:240ms;stroke-width:1.25}
+.s71{animation-delay:380ms;animation-duration:140ms;stroke-width:2}
+.s72{animation-delay:400ms;animation-duration:140ms;stroke-width:1.25}
+.s73{animation-delay:400ms;animation-duration:80ms;stroke-width:1.25}
+.s74{animation-delay:400ms;animation-duration:140ms;stroke-width:2}
+.s75{animation-delay:400ms;animation-duration:120ms;stroke-width:1.25}
+.s76{animation-delay:400ms;animation-duration:180ms;stroke-width:1.25}
+.s77{animation-delay:400ms;animation-duration:100ms;stroke-width:1.25}
+.s78{animation-delay:400ms;animation-duration:180ms;stroke-width:2}
+.s79{animation-delay:400ms;animation-duration:100ms;stroke-width:2}
+.s80{animation-delay:400ms;animation-duration:120ms;stroke-width:2}
+.s81{animation-delay:400ms;animation-duration:220ms;stroke-width:2}
+.s82{animation-delay:400ms;animation-duration:160ms;stroke-width:1.25}
+.s83{animation-delay:400ms;animation-duration:80ms;stroke-width:2}
+.s84{animation-delay:420ms;animation-duration:120ms;stroke-width:1.25}
+.s85{animation-delay:420ms;animation-duration:260ms;stroke-width:1.25}
+.s86{animation-delay:420ms;animation-duration:120ms;stroke-width:2}
+.s87{animation-delay:420ms;animation-duration:80ms;stroke-width:1.25}
+.s88{animation-delay:420ms;animation-duration:100ms;stroke-width:1.25}
+.s89{animation-delay:420ms;animation-duration:200ms;stroke-width:2}
+.s90{animation-delay:420ms;animation-duration:140ms;stroke-width:2}
+.s91{animation-delay:420ms;animation-duration:100ms;stroke-width:2}
+.s92{animation-delay:420ms;animation-duration:220ms;stroke-width:2}
+.s93{animation-delay:420ms;animation-duration:80ms;stroke-width:2}
+.s94{animation-delay:420ms;animation-duration:160ms;stroke-width:2}
+.s95{animation-delay:440ms;animation-duration:220ms;stroke-width:1.25}
+.s96{animation-delay:440ms;animation-duration:140ms;stroke-width:2}
+.s97{animation-delay:440ms;animation-duration:80ms;stroke-width:1.25}
+.s98{animation-delay:440ms;animation-duration:100ms;stroke-width:2}
+.s99{animation-delay:440ms;animation-duration:80ms;stroke-width:2}
+.s100{animation-delay:440ms;animation-duration:240ms;stroke-width:2}
+.s101{animation-delay:440ms;animation-duration:100ms;stroke-width:1.25}
+.s102{animation-delay:440ms;animation-duration:120ms;stroke-width:1.25}
+.s103{animation-delay:440ms;animation-duration:180ms;stroke-width:1.25}
+.s104{animation-delay:440ms;animation-duration:160ms;stroke-width:2}
+.s105{animation-delay:460ms;animation-duration:180ms;stroke-width:1.25}
+.s106{animation-delay:460ms;animation-duration:120ms;stroke-width:2}
+.s107{animation-delay:460ms;animation-duration:80ms;stroke-width:1.25}
+.s108{animation-delay:460ms;animation-duration:140ms;stroke-width:1.25}
+.s109{animation-delay:460ms;animation-duration:100ms;stroke-width:1.25}
+.s110{animation-delay:460ms;animation-duration:180ms;stroke-width:2}
+.s111{animation-delay:460ms;animation-duration:120ms;stroke-width:1.25}
+.s112{animation-delay:460ms;animation-duration:100ms;stroke-width:2}
+.s113{animation-delay:460ms;animation-duration:80ms;stroke-width:2}
+.s114{animation-delay:460ms;animation-duration:200ms;stroke-width:1.25}
+.s115{animation-delay:460ms;animation-duration:140ms;stroke-width:2}
+.s116{animation-delay:460ms;animation-duration:160ms;stroke-width:1.25}
+.s117{animation-delay:480ms;animation-duration:100ms;stroke-width:1.25}
+.s118{animation-delay:480ms;animation-duration:100ms;stroke-width:2}
+.s119{animation-delay:480ms;animation-duration:80ms;stroke-width:1.25}
+.s120{animation-delay:480ms;animation-duration:140ms;stroke-width:1.25}
+.s121{animation-delay:480ms;animation-duration:160ms;stroke-width:2}
+.s122{animation-delay:480ms;animation-duration:140ms;stroke-width:2}
+.s123{animation-delay:480ms;animation-duration:120ms;stroke-width:1.25}
+.s124{animation-delay:480ms;animation-duration:200ms;stroke-width:2}
+.s125{animation-delay:480ms;animation-duration:80ms;stroke-width:2}
+.s126{animation-delay:480ms;animation-duration:120ms;stroke-width:2}
+.s127{animation-delay:500ms;animation-duration:140ms;stroke-width:1.25}
+.s128{animation-delay:500ms;animation-duration:100ms;stroke-width:2}
+.s129{animation-delay:500ms;animation-duration:80ms;stroke-width:1.25}
+.s130{animation-delay:500ms;animation-duration:100ms;stroke-width:1.25}
+.s131{animation-delay:500ms;animation-duration:80ms;stroke-width:2}
+.s132{animation-delay:500ms;animation-duration:160ms;stroke-width:2}
+.s133{animation-delay:500ms;animation-duration:180ms;stroke-width:2}
+.s134{animation-delay:500ms;animation-duration:120ms;stroke-width:2}
+.s135{animation-delay:500ms;animation-duration:120ms;stroke-width:1.25}
+.s136{animation-delay:500ms;animation-duration:140ms;stroke-width:2}
+.s137{animation-delay:500ms;animation-duration:225ms;stroke-width:2.3}
+.s138{animation-delay:520ms;animation-duration:80ms;stroke-width:1.25}
+.s139{animation-delay:520ms;animation-duration:100ms;stroke-width:1.25}
+.s140{animation-delay:520ms;animation-duration:80ms;stroke-width:2}
+.s141{animation-delay:520ms;animation-duration:100ms;stroke-width:2}
+.s142{animation-delay:520ms;animation-duration:140ms;stroke-width:2}
+.s143{animation-delay:520ms;animation-duration:180ms;stroke-width:1.25}
+.s144{animation-delay:520ms;animation-duration:140ms;stroke-width:1.25}
+.s145{animation-delay:520ms;animation-duration:120ms;stroke-width:2}
+.s146{animation-delay:520ms;animation-duration:120ms;stroke-width:1.25}
+.s147{animation-delay:520ms;animation-duration:240ms;stroke-width:1.25}
+.s148{animation-delay:520ms;animation-duration:160ms;stroke-width:2}
+.s149{animation-delay:540ms;animation-duration:80ms;stroke-width:2}
+.s150{animation-delay:540ms;animation-duration:120ms;stroke-width:2}
+.s151{animation-delay:540ms;animation-duration:80ms;stroke-width:1.25}
+.s152{animation-delay:540ms;animation-duration:140ms;stroke-width:2}
+.s153{animation-delay:540ms;animation-duration:100ms;stroke-width:2}
+.s154{animation-delay:540ms;animation-duration:200ms;stroke-width:2}
+.s155{animation-delay:540ms;animation-duration:100ms;stroke-width:1.25}
+.s156{animation-delay:540ms;animation-duration:160ms;stroke-width:2}
+.s157{animation-delay:540ms;animation-duration:340ms;stroke-width:2}
+.s158{animation-delay:540ms;animation-duration:120ms;stroke-width:1.25}
+.s159{animation-delay:540ms;animation-duration:140ms;stroke-width:1.25}
+.s160{animation-delay:540ms;animation-duration:180ms;stroke-width:2}
+.s161{animation-delay:560ms;animation-duration:140ms;stroke-width:2}
+.s162{animation-delay:560ms;animation-duration:100ms;stroke-width:1.25}
+.s163{animation-delay:560ms;animation-duration:80ms;stroke-width:1.25}
+.s164{animation-delay:560ms;animation-duration:120ms;stroke-width:2}
+.s165{animation-delay:560ms;animation-duration:80ms;stroke-width:2}
+.s166{animation-delay:560ms;animation-duration:100ms;stroke-width:2}
+.s167{animation-delay:560ms;animation-duration:140ms;stroke-width:1.25}
+.s168{animation-delay:560ms;animation-duration:120ms;stroke-width:1.25}
+.s169{animation-delay:560ms;animation-duration:180ms;stroke-width:2}
+.s170{animation-delay:560ms;animation-duration:200ms;stroke-width:2}
+.s171{animation-delay:580ms;animation-duration:80ms;stroke-width:1.25}
+.s172{animation-delay:580ms;animation-duration:80ms;stroke-width:2}
+.s173{animation-delay:580ms;animation-duration:100ms;stroke-width:2}
+.s174{animation-delay:580ms;animation-duration:120ms;stroke-width:2}
+.s175{animation-delay:580ms;animation-duration:100ms;stroke-width:1.25}
+.s176{animation-delay:580ms;animation-duration:120ms;stroke-width:1.25}
+.s177{animation-delay:580ms;animation-duration:400ms;stroke-width:2}
+.s178{animation-delay:580ms;animation-duration:160ms;stroke-width:1.25}
+.s179{animation-delay:600ms;animation-duration:100ms;stroke-width:1.25}
+.s180{animation-delay:600ms;animation-duration:80ms;stroke-width:1.25}
+.s181{animation-delay:600ms;animation-duration:80ms;stroke-width:2}
+.s182{animation-delay:600ms;animation-duration:200ms;stroke-width:2}
+.s183{animation-delay:600ms;animation-duration:100ms;stroke-width:2}
+.s184{animation-delay:600ms;animation-duration:140ms;stroke-width:2}
+.s185{animation-delay:600ms;animation-duration:120ms;stroke-width:2}
+.s186{animation-delay:600ms;animation-duration:220ms;stroke-width:2}
+.s187{animation-delay:620ms;animation-duration:120ms;stroke-width:1.25}
+.s188{animation-delay:620ms;animation-duration:100ms;stroke-width:1.25}
+.s189{animation-delay:620ms;animation-duration:120ms;stroke-width:2}
+.s190{animation-delay:620ms;animation-duration:140ms;stroke-width:2}
+.s191{animation-delay:620ms;animation-duration:80ms;stroke-width:2}
+.s192{animation-delay:620ms;animation-duration:80ms;stroke-width:1.25}
+.s193{animation-delay:632ms;animation-duration:180ms;stroke-width:4}
+.s194{animation-delay:640ms;animation-duration:140ms;stroke-width:2}
+.s195{animation-delay:640ms;animation-duration:80ms;stroke-width:1.25}
+.s196{animation-delay:640ms;animation-duration:120ms;stroke-width:1.25}
+.s197{animation-delay:640ms;animation-duration:100ms;stroke-width:1.25}
+.s198{animation-delay:640ms;animation-duration:80ms;stroke-width:2}
+.s199{animation-delay:660ms;animation-duration:140ms;stroke-width:2}
+.s200{animation-delay:660ms;animation-duration:120ms;stroke-width:2}
+.s201{animation-delay:660ms;animation-duration:120ms;stroke-width:1.25}
+.s202{animation-delay:660ms;animation-duration:80ms;stroke-width:2}
+.s203{animation-delay:660ms;animation-duration:80ms;stroke-width:1.25}
+.s204{animation-delay:660ms;animation-duration:100ms;stroke-width:1.25}
+.s205{animation-delay:660ms;animation-duration:140ms;stroke-width:1.25}
+.s206{animation-delay:660ms;animation-duration:100ms;stroke-width:2}
+.s207{animation-delay:680ms;animation-duration:100ms;stroke-width:1.25}
+.s208{animation-delay:680ms;animation-duration:80ms;stroke-width:1.25}
+.s209{animation-delay:680ms;animation-duration:120ms;stroke-width:1.25}
+.s210{animation-delay:680ms;animation-duration:120ms;stroke-width:2}
+.s211{animation-delay:680ms;animation-duration:80ms;stroke-width:2}
+.s212{animation-delay:680ms;animation-duration:100ms;stroke-width:2}
+.s213{animation-delay:681ms;animation-duration:145ms;stroke-width:2}
+.s214{animation-delay:692ms;animation-duration:177ms;stroke-width:3.8}
+.s215{animation-delay:700ms;animation-duration:100ms;stroke-width:1.25}
+.s216{animation-delay:700ms;animation-duration:140ms;stroke-width:2}
+.s217{animation-delay:700ms;animation-duration:80ms;stroke-width:1.25}
+.s218{animation-delay:700ms;animation-duration:80ms;stroke-width:2}
+.s219{animation-delay:700ms;animation-duration:100ms;stroke-width:2}
+.s220{animation-delay:700ms;animation-duration:120ms;stroke-width:2}
+.s221{animation-delay:718ms;animation-duration:100ms;stroke-width:4}
+.s222{animation-delay:720ms;animation-duration:80ms;stroke-width:2}
+.s223{animation-delay:720ms;animation-duration:120ms;stroke-width:1.25}
+.s224{animation-delay:720ms;animation-duration:140ms;stroke-width:1.25}
+.s225{animation-delay:720ms;animation-duration:100ms;stroke-width:1.25}
+.s226{animation-delay:720ms;animation-duration:80ms;stroke-width:1.25}
+.s227{animation-delay:740ms;animation-duration:80ms;stroke-width:1.25}
+.s228{animation-delay:740ms;animation-duration:80ms;stroke-width:2}
+.s229{animation-delay:740ms;animation-duration:100ms;stroke-width:1.25}
+.s230{animation-delay:740ms;animation-duration:120ms;stroke-width:2}
+.s231{animation-delay:740ms;animation-duration:120ms;stroke-width:1.25}
+.s232{animation-delay:740ms;animation-duration:100ms;stroke-width:2}
+.s233{animation-delay:780ms;animation-duration:120ms;stroke-width:2}
+.s234{animation-delay:780ms;animation-duration:80ms;stroke-width:1.25}
+.s235{animation-delay:780ms;animation-duration:80ms;stroke-width:2}
+.s236{animation-delay:780ms;animation-duration:140ms;stroke-width:2}
+.s237{animation-delay:800ms;animation-duration:80ms;stroke-width:1.25}
+.s238{animation-delay:800ms;animation-duration:140ms;stroke-width:2}
+.s239{animation-delay:800ms;animation-duration:80ms;stroke-width:2}
+.s240{animation-delay:800ms;animation-duration:100ms;stroke-width:2}
+.s241{animation-delay:810ms;animation-duration:150ms;stroke-width:2}
+.s242{animation-delay:820ms;animation-duration:140ms;stroke-width:2}
+.s243{animation-delay:820ms;animation-duration:100ms;stroke-width:2}
+.s244{animation-delay:820ms;animation-duration:100ms;stroke-width:1.25}
+.s245{animation-delay:820ms;animation-duration:80ms;stroke-width:2}
+.s246{animation-delay:840ms;animation-duration:120ms;stroke-width:2}
+.s247{animation-delay:840ms;animation-duration:80ms;stroke-width:2}
+.s248{animation-delay:840ms;animation-duration:80ms;stroke-width:1.25}
+.s249{animation-delay:860ms;animation-duration:80ms;stroke-width:2}
+.s250{animation-delay:860ms;animation-duration:100ms;stroke-width:2}
+.s251{animation-delay:860ms;animation-duration:80ms;stroke-width:1.25}
+.s252{animation-delay:860ms;animation-duration:140ms;stroke-width:2}
+.s253{animation-delay:880ms;animation-duration:140ms;stroke-width:2}
+.s254{animation-delay:880ms;animation-duration:80ms;stroke-width:2}
+.s255{animation-delay:880ms;animation-duration:80ms;stroke-width:1.25}
+.s256{animation-delay:880ms;animation-duration:120ms;stroke-width:2}
+.s257{animation-delay:880ms;animation-duration:100ms;stroke-width:1.25}
+.s258{animation-delay:880ms;animation-duration:100ms;stroke-width:2}
+.s259{animation-delay:900ms;animation-duration:100ms;stroke-width:2}
+.s260{animation-delay:900ms;animation-duration:100ms;stroke-width:1.25}
+.s261{animation-delay:900ms;animation-duration:140ms;stroke-width:2}
+.s262{animation-delay:900ms;animation-duration:120ms;stroke-width:1.25}
+.s263{animation-delay:900ms;animation-duration:80ms;stroke-width:1.25}
+.s264{animation-delay:920ms;animation-duration:120ms;stroke-width:2}
+.s265{animation-delay:920ms;animation-duration:100ms;stroke-width:1.25}
+.s266{animation-delay:920ms;animation-duration:80ms;stroke-width:2}
+.s267{animation-delay:920ms;animation-duration:100ms;stroke-width:2}
+.s268{animation-delay:920ms;animation-duration:140ms;stroke-width:2}
+.s269{animation-delay:931ms;animation-duration:165ms;stroke-width:2}
+.s270{animation-delay:940ms;animation-duration:140ms;stroke-width:1.25}
+.s271{animation-delay:940ms;animation-duration:100ms;stroke-width:2}
+.s272{animation-delay:940ms;animation-duration:80ms;stroke-width:1.25}
+.s273{animation-delay:940ms;animation-duration:140ms;stroke-width:2}
+.s274{animation-delay:940ms;animation-duration:120ms;stroke-width:2}
+.s275{animation-delay:940ms;animation-duration:100ms;stroke-width:1.25}
+.s276{animation-delay:940ms;animation-duration:80ms;stroke-width:2}
+.s277{animation-delay:960ms;animation-duration:140ms;stroke-width:2}
+.s278{animation-delay:960ms;animation-duration:100ms;stroke-width:2}
+.s279{animation-delay:960ms;animation-duration:100ms;stroke-width:1.25}
+.s280{animation-delay:960ms;animation-duration:120ms;stroke-width:2}
+.s281{animation-delay:960ms;animation-duration:80ms;stroke-width:1.25}
+.s282{animation-delay:960ms;animation-duration:120ms;stroke-width:1.25}
+.s283{animation-delay:980ms;animation-duration:140ms;stroke-width:2}
+.s284{animation-delay:980ms;animation-duration:120ms;stroke-width:2}
+.s285{animation-delay:980ms;animation-duration:100ms;stroke-width:2}
+.s286{animation-delay:980ms;animation-duration:100ms;stroke-width:1.25}
+.s287{animation-delay:980ms;animation-duration:80ms;stroke-width:2}
+.s288{animation-delay:980ms;animation-duration:120ms;stroke-width:1.25}
+.s289{animation-delay:980ms;animation-duration:80ms;stroke-width:1.25}
+.s290{animation-delay:1000ms;animation-duration:120ms;stroke-width:2}
+.s291{animation-delay:1000ms;animation-duration:100ms;stroke-width:1.25}
+.s292{animation-delay:1000ms;animation-duration:80ms;stroke-width:2}
+.s293{animation-delay:1000ms;animation-duration:100ms;stroke-width:2}
+.s294{animation-delay:1000ms;animation-duration:80ms;stroke-width:1.25}
+.s295{animation-delay:1000ms;animation-duration:140ms;stroke-width:2}
+.s296{animation-delay:1020ms;animation-duration:140ms;stroke-width:2}
+.s297{animation-delay:1020ms;animation-duration:100ms;stroke-width:1.25}
+.s298{animation-delay:1020ms;animation-duration:80ms;stroke-width:1.25}
+.s299{animation-delay:1020ms;animation-duration:120ms;stroke-width:2}
+.s300{animation-delay:1020ms;animation-duration:100ms;stroke-width:2}
+.s301{animation-delay:1020ms;animation-duration:140ms;stroke-width:1.25}
+.s302{animation-delay:1020ms;animation-duration:80ms;stroke-width:2}
+.s303{animation-delay:1040ms;animation-duration:140ms;stroke-width:2}
+.s304{animation-delay:1040ms;animation-duration:100ms;stroke-width:2}
+.s305{animation-delay:1040ms;animation-duration:140ms;stroke-width:1.25}
+.s306{animation-delay:1040ms;animation-duration:120ms;stroke-width:2}
+.s307{animation-delay:1040ms;animation-duration:100ms;stroke-width:1.25}
+.s308{animation-delay:1040ms;animation-duration:80ms;stroke-width:1.25}
+.s309{animation-delay:1060ms;animation-duration:80ms;stroke-width:2}
+.s310{animation-delay:1060ms;animation-duration:100ms;stroke-width:2}
+.s311{animation-delay:1060ms;animation-duration:80ms;stroke-width:1.25}
+.s312{animation-delay:1060ms;animation-duration:100ms;stroke-width:1.25}
+.s313{animation-delay:1060ms;animation-duration:120ms;stroke-width:2}</style>
+<defs><mask id="brush" fill="none" stroke="white" stroke-width="53" stroke-linejoin="round" stroke-linecap="round"><path pathLength="1" style="animation-delay:200ms;animation-duration:230ms" d="M80 253H199M141 250L196 381 149 496M80 495H210"/>
+<path pathLength="1" style="animation-delay:310ms;animation-duration:165ms" d="M196 385Q340 176 431 214M262 254H307"/>
+<path pathLength="1" style="animation-delay:450ms;animation-duration:155ms" d="M280 355L322 354Q199 566 353 425M341 303l1 1"/>
+<path pathLength="1" style="animation-delay:555ms;animation-duration:170ms" d="M402 255L451 249Q274 570 429 417"/>
+<path pathLength="1" style="animation-delay:680ms;animation-duration:185ms" d="M445 414C599 375 482 293 440 420Q409 530 537 423"/>
+<path pathLength="1" style="animation-delay:825ms;animation-duration:205ms" d="M551 355L588 352 533 474M565 416Q684 268 640 416Q583 534 685 421"/>
+<path pathLength="1" style="animation-delay:985ms;animation-duration:205ms" d="M768 398C801 285 658 390 696 458Q729 506 804 348M800 346Q708 552 834 425"/>
+</mask></defs>
+<g mask="url(#brush)"><path style="animation:none;stroke:none" fill="#533a33" fill-rule="evenodd" d="M53,5 55,5 56,8 58,7 58,15 56,15 55,13 51,13 54,7 53,6ZM160,8 165,13 163,14 162,12 158,12 156,15 160,15 162,18 167,18 166,22 162,19ZM250,11 253,11 253,13 260,12 259,14 243,17 245,20 241,20 241,18ZM113,12 119,13 119,19 112,20 110,19 112,18 113,13ZM133,18 136,19 137,23 140,23 143,20 148,21 147,23 125,29 128,26 125,21 128,22 133,19ZM25,19 26,20 24,23 28,27 22,31 30,35 32,38 36,36 39,38 37,41 35,41 27,35 21,36 20,30 25,27ZM178,21 183,22 184,24 191,22 193,24 200,25 202,23 210,24 210,22 217,22 214,25 206,26 206,30 199,27 195,28 193,26 185,28 183,24 178,22ZM69,35 75,36 75,38 72,38 70,41 67,41 67,39 64,40 63,45 65,46 66,50 64,52 65,56 60,61 60,57 59,58ZM85,55 87,60 85,64 91,64 93,67 91,67 89,70 86,68 83,70 84,68ZM48,62 52,64 50,70 58,73 55,76 52,76 48,81 49,84 43,85 40,88 40,92 35,95 35,98 39,101 37,104 33,99 26,104 25,102 27,99 31,99 34,96 36,90 34,89 34,86 36,86 38,89 39,88ZM23,101 22,103 25,106 21,109 17,108 16,111 12,109 13,106 10,108 7,107 6,109 5,107 10,101 11,104 17,101ZM385,208 412,208 425,210 425,212 400,212 374,219 355,228 328,245 320,253 309,260 303,267 301,267 277,291 277,293 258,314 229,355 228,359 214,380 207,398 200,410 200,413 183,449 172,480 172,486 175,490 186,494 204,494 204,497 84,496 84,494 106,494 116,492 128,486 135,479 162,419 166,406 178,380 178,376 132,285 123,271 118,265 107,258 82,255 83,253 108,252 196,253 196,255 184,255 168,258 164,262 164,268 212,366 214,366 222,351 246,316 250,313 256,303 282,273 282,271 292,262 292,260 294,260 294,258 288,257 264,256 265,253 300,253 311,242 335,225 362,213 385,209ZM472,239 474,239 474,242 463,257 453,277 447,285 441,299 439,300 390,400 390,403 373,439 370,448 370,458 373,462 382,462 395,454 420,426 424,412 430,400 440,385 448,378 448,376 474,356 498,348 516,348 530,353 537,361 537,373 534,379 526,387 505,399 485,406 455,412 451,425 451,443 453,449 459,457 466,461 481,462 499,455 511,444 513,444 527,428 529,428 529,431 521,439 521,441 496,464 483,471 467,475 449,474 433,467 426,460 421,451 419,444 419,432 400,455 398,455 386,467 374,473 354,473 345,467 341,458 343,440 354,412 425,261 425,259 422,257 406,257 406,255 443,251 472,240ZM337,285 347,285 352,287 357,291 360,297 359,310 352,318 342,322 333,321 325,315 322,308 322,302 328,290 334,286 337,286ZM338,348 342,348 341,352 339,353 299,432 292,449 292,459 295,462 301,463 313,458 315,455 321,452 340,433 342,429 345,431 317,461 306,469 297,473 289,475 274,473 266,468 262,461 262,447 266,436 302,363 301,358 284,357 284,355 307,354 338,349ZM606,348 608,348 607,353 586,397 598,380 612,365 633,351 643,348 656,349 661,351 670,362 670,376 666,387 645,427 643,428 643,431 641,432 633,450 632,457 637,463 645,462 653,457 673,435 683,405 700,378 713,365 724,357 746,348 760,348 769,351 777,359 778,366 780,365 784,351 796,352 819,348 784,429 778,449 779,458 786,462 796,459 819,438 825,429 827,429 827,432 824,434 821,440 800,462 793,467 779,473 764,473 757,470 753,466 750,460 751,443 744,453 727,468 710,474 695,472 687,468 680,461 675,449 675,438 659,455 659,457 657,457 646,468 631,474 614,472 608,468 605,463 604,449 610,432 640,373 639,364 631,361 614,369 592,394 574,423 557,457 552,472 518,472 523,467 523,464 556,399 556,396 564,382 572,362 570,357 555,357 555,355 606,349ZM500,353 489,359 479,369 463,393 457,408 466,407 479,402 494,393 503,385 512,371 513,360 509,354 501,353ZM756,353 744,359 734,370 724,385 710,414 705,432 705,448 708,455 715,460 727,459 741,449 757,423 769,394 774,379 774,364 767,355 757,353Z"/></g>
+<g stroke="#573639" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<path pathLength="1" class="s0" d="M1347 85C1306 38 1128 107 1124 219"/>
+<path pathLength="1" class="s1" d="M1347 85C1395 55 1504 178 1497 287"/>
+<path pathLength="1" class="s2" d="M1347 102C1310 63 1189 127 1155 181"/>
+<path pathLength="1" class="s3" d="M1331,84 1334,80 1331,78 1327,76 1323,76 1318,73 1314,72 1311,73"/>
+<path pathLength="1" class="s4" d="M1251,98 1249,100 1250,101 1261,100"/>
+<path pathLength="1" class="s3" d="M1232,103 1242,98 1246,94 1258,90"/>
+<path pathLength="1" class="s5" d="M1303,111 1293,114 1275,128 1277,125"/>
+<path pathLength="1" class="s3" d="M1281,116 1269,121 1264,124 1262,127 1259,127 1258,129 1257,129 1258,128"/>
+<path pathLength="1" class="s4" d="M1413,116 1424,128"/>
+<path pathLength="1" class="s6" d="M1299,96 1313,96 1336,101 1344,107 1346,107 1348,110"/>
+<path pathLength="1" class="s7" d="M1225,140 1219,141 1208,149 1207,149 1209,147 1208,146 1210,144"/>
+<path pathLength="1" class="s8" d="M1452,165 1459,180"/>
+<path pathLength="1" class="s8" d="M1265,173 1265,175 1259,180 1264,175"/>
+<path pathLength="1" class="s7" d="M1130,196 1132,190 1130,187 1137,170"/>
+<path pathLength="1" class="s9" d="M1340,80 1343,83 1345,82 1340,76 1321,70 1313,69 1283,70 1271,72 1239,81 1220,89 1195,103"/>
+<path pathLength="1" class="s10" d="M1360,84 1359,86 1360,88 1354,94 1354,100 1356,102 1366,95 1377,93 1387,94"/>
+<path pathLength="1" class="s11" d="M1245,87 1228,92 1204,104 1201,107 1198,106 1195,111 1194,111 1195,108"/>
+<path pathLength="1" class="s12" d="M1408,116 1419,126 1425,129 1437,141"/>
+<path pathLength="1" class="s10" d="M1372,146 1379,147 1391,154 1405,167 1412,176 1413,175 1414,176"/>
+<path pathLength="1" class="s13" d="M1403,149 1394,140 1393,141 1395,143"/>
+<path pathLength="1" class="s13" d="M1199,155 1202,152 1200,151 1190,159"/>
+<path pathLength="1" class="s10" d="M1244,155 1245,157 1247,157 1250,152 1253,149 1255,149 1259,142 1262,141 1262,138 1267,134 1263,138"/>
+<path pathLength="1" class="s14" d="M1409,157 1421,175 1436,209 1445,249 1447,272 1446,281 1447,296 1444,308 1443,321 1437,340"/>
+<path pathLength="1" class="s13" d="M1259,167 1267,160 1269,160 1271,157 1270,159"/>
+<path pathLength="1" class="s12" d="M1447,167 1456,179 1461,190"/>
+<path pathLength="1" class="s12" d="M1262,168 1251,180 1249,180 1249,178 1254,173"/>
+<path pathLength="1" class="s15" d="M1139,172 1138,168 1143,158"/>
+<path pathLength="1" class="s10" d="M1367,180 1371,206 1369,229"/>
+<path pathLength="1" class="s10" d="M1255,181 1254,185 1242,201 1235,216 1233,218 1229,218"/>
+<path pathLength="1" class="s12" d="M1294,182 1275,201 1276,204 1271,209 1270,209 1271,206"/>
+<path pathLength="1" class="s16" d="M1123,183 1121,193 1124,200"/>
+<path pathLength="1" class="s17" d="M1109,208 1106,208 1097,202 1086,199 1084,199 1079,204 1076,213 1077,226 1076,228 1079,237 1077,254 1080,261"/>
+<path pathLength="1" class="s12" d="M1211,218 1206,231 1206,234 1208,234"/>
+<path pathLength="1" class="s15" d="M1237,142 1234,145 1235,146 1223,158"/>
+<path pathLength="1" class="s13" d="M1295,161 1283,173"/>
+<path pathLength="1" class="s15" d="M1150,199 1151,201 1150,202 1149,200 1147,205 1145,206"/>
+<path pathLength="1" class="s13" d="M1177,214 1181,215 1179,218 1176,216 1177,215"/>
+<path pathLength="1" class="s18" d="M1357 143C1326 111 1143 195 1208 379"/>
+<path pathLength="1" class="s19" d="M1318,80 1318,82 1321,83 1329,84 1333,86 1340,86 1341,87 1340,89"/>
+<path pathLength="1" class="s20" d="M1369,88 1378,88 1379,92"/>
+<path pathLength="1" class="s19" d="M1331,97 1336,98 1341,102 1343,102 1352,111 1356,122"/>
+<path pathLength="1" class="s19" d="M1278,100 1269,102 1263,107"/>
+<path pathLength="1" class="s20" d="M1245,109 1232,114"/>
+<path pathLength="1" class="s19" d="M1386,115 1377,117 1367,123"/>
+<path pathLength="1" class="s19" d="M1260,118 1240,128 1238,130 1239,131"/>
+<path pathLength="1" class="s19" d="M1221,120 1204,129"/>
+<path pathLength="1" class="s21" d="M1168,124 1170,124 1178,116 1175,120"/>
+<path pathLength="1" class="s22" d="M1418,128 1427,136 1427,141 1435,149 1438,149 1444,156 1445,160 1452,170"/>
+<path pathLength="1" class="s20" d="M1295,129 1285,134"/>
+<path pathLength="1" class="s19" d="M1349,136 1352,139 1352,142 1346,140 1331,146"/>
+<path pathLength="1" class="s19" d="M1345,153 1333,158 1329,158 1325,162 1323,160 1327,159"/>
+<path pathLength="1" class="s20" d="M1445,168 1448,173 1449,180"/>
+<path pathLength="1" class="s23" d="M1173,175 1151,197 1152,201 1147,206 1147,208 1144,208 1139,215 1136,220 1136,224 1131,231 1131,239 1133,239 1132,237"/>
+<path pathLength="1" class="s20" d="M1157,178 1150,185 1146,190 1149,188"/>
+<path pathLength="1" class="s19" d="M1168,179 1153,194 1152,193 1157,188"/>
+<path pathLength="1" class="s19" d="M1346,186 1352,170 1352,165 1354,165 1353,167"/>
+<path pathLength="1" class="s19" d="M1231,190 1232,193 1227,204 1223,209"/>
+<path pathLength="1" class="s23" d="M1106,201 1124,210 1120,239 1121,244 1119,244"/>
+<path pathLength="1" class="s24" d="M1451,204 1461,234 1465,262 1465,271 1468,283 1468,292 1471,300 1471,308 1474,313"/>
+<path pathLength="1" class="s20" d="M1356,205 1354,218"/>
+<path pathLength="1" class="s25" d="M1090,210 1088,210 1081,217 1082,221 1079,225"/>
+<path pathLength="1" class="s19" d="M1160,211 1141,231"/>
+<path pathLength="1" class="s22" d="M1444,214 1452,230 1459,254"/>
+<path pathLength="1" class="s26" d="M1461,219 1466,231 1470,247 1475,297"/>
+<path pathLength="1" class="s22" d="M1433,220 1443,256 1444,266"/>
+<path pathLength="1" class="s20" d="M1159,224 1149,233 1152,229"/>
+<path pathLength="1" class="s19" d="M1299,226 1287,252 1288,255"/>
+<path pathLength="1" class="s25" d="M1079,236 1081,236 1085,225 1089,219 1092,216 1097,215"/>
+<path pathLength="1" class="s19" d="M1250,236 1263,220 1264,217"/>
+<path pathLength="1" class="s27" d="M1399,237 1393,207 1384,183"/>
+<path pathLength="1" class="s20" d="M1352,247 1348,264"/>
+<path pathLength="1" class="s19" d="M1234,248 1232,251 1233,256 1231,259 1229,259 1231,254"/>
+<path pathLength="1" class="s20" d="M1257,250 1267,236"/>
+<path pathLength="1" class="s19" d="M1310,250 1307,256 1302,274"/>
+<path pathLength="1" class="s24" d="M1162,251 1162,249 1180,233 1186,217 1199,192 1212,174 1212,172 1219,165 1219,163 1241,141 1241,139 1239,140"/>
+<path pathLength="1" class="s20" d="M1095,258 1101,266 1094,265"/>
+<path pathLength="1" class="s20" d="M1421,265 1422,278"/>
+<path pathLength="1" class="s19" d="M1237,274 1227,291 1228,293 1230,291"/>
+<path pathLength="1" class="s28" d="M1242,293 1239,293 1239,290 1256,273 1265,263 1259,268"/>
+<path pathLength="1" class="s29" d="M1346,82 1355,79 1366,79 1378,82 1382,85 1391,88 1423,111 1442,132 1458,156 1466,173 1472,182 1473,188 1477,195 1486,222 1494,260 1495,276 1494,282 1492,284"/>
+<path pathLength="1" class="s30" d="M1316,85 1317,89 1313,89 1313,90 1299,91 1299,92 1293,92 1293,93 1282,95 1278,94 1276,96 1267,97 1264,99 1261,99 1259,96"/>
+<path pathLength="1" class="s31" d="M1315,102 1311,105 1287,112 1283,115 1281,115 1280,114 1281,113"/>
+<path pathLength="1" class="s32" d="M1369,108 1371,105 1361,107 1359,110 1362,112"/>
+<path pathLength="1" class="s32" d="M1325,117 1309,121 1297,127"/>
+<path pathLength="1" class="s32" d="M1256,130 1251,133 1247,133 1247,137 1245,137 1246,135"/>
+<path pathLength="1" class="s32" d="M1391,133 1404,141 1406,141 1412,147"/>
+<path pathLength="1" class="s32" d="M1277,143 1272,148 1270,147 1276,140 1271,146 1272,147 1275,144"/>
+<path pathLength="1" class="s33" d="M1185,146 1177,154 1183,147"/>
+<path pathLength="1" class="s33" d="M1432,150 1442,163 1441,165"/>
+<path pathLength="1" class="s33" d="M1376,151 1381,156 1380,157 1381,158 1374,152"/>
+<path pathLength="1" class="s33" d="M1333,168 1321,180"/>
+<path pathLength="1" class="s34" d="M1157,175 1145,188 1145,191 1135,204 1129,216"/>
+<path pathLength="1" class="s31" d="M1281,181 1275,187 1273,187 1273,185 1276,181 1302,155 1304,155 1307,151 1305,154"/>
+<path pathLength="1" class="s35" d="M1162,199 1150,211 1151,213 1160,204"/>
+<path pathLength="1" class="s36" d="M1104,203 1110,207 1114,207 1113,205"/>
+<path pathLength="1" class="s32" d="M1172,211 1163,220 1164,223 1162,225 1159,223 1162,220 1157,220 1156,222 1155,222 1156,221"/>
+<path pathLength="1" class="s31" d="M1287,212 1269,233 1270,236 1290,212"/>
+<path pathLength="1" class="s35" d="M1111,218 1107,220 1108,222 1103,223 1101,225 1102,233 1101,238 1106,246"/>
+<path pathLength="1" class="s31" d="M1205,235 1200,255 1199,272"/>
+<path pathLength="1" class="s33" d="M1475,237 1480,253"/>
+<path pathLength="1" class="s32" d="M1130,239 1126,245 1126,249 1123,252 1124,258 1128,262 1126,265 1124,265"/>
+<path pathLength="1" class="s32" d="M1321,242 1317,258 1311,274"/>
+<path pathLength="1" class="s32" d="M1367,254 1365,267 1362,275 1362,287"/>
+<path pathLength="1" class="s33" d="M1432,256 1435,271"/>
+<path pathLength="1" class="s30" d="M1090,258 1084,246 1086,242 1087,237 1086,234 1088,228 1093,224 1095,224 1096,226 1094,232 1091,234 1093,251 1094,251"/>
+<path pathLength="1" class="s32" d="M1062,259 1065,259 1063,272 1064,274"/>
+<path pathLength="1" class="s31" d="M1286,259 1282,267 1280,274 1281,276 1278,284 1278,287 1280,289 1279,297"/>
+<path pathLength="1" class="s37" d="M1054,267 1044,280 1043,290 1050,296 1053,295 1063,296 1066,294 1069,294 1072,300 1074,300 1074,304 1076,308"/>
+<path pathLength="1" class="s36" d="M1079,317 1087,318 1093,315 1093,316"/>
+<path pathLength="1" class="s32" d="M1458,318 1454,339 1452,341"/>
+<path pathLength="1" class="s35" d="M1127,320 1127,323 1131,327 1131,330 1134,330 1137,327 1136,320"/>
+<path pathLength="1" class="s33" d="M1105,322 1101,324 1099,328 1097,328 1095,331"/>
+<path pathLength="1" class="s32" d="M1269,147 1270,149 1259,160 1259,157 1263,153 1265,153 1267,148"/>
+<path pathLength="1" class="s35" d="M1178,188 1175,192 1172,191 1173,193 1162,203"/>
+<path pathLength="1" class="s38" d="M1290,74 1301,73 1312,75"/>
+<path pathLength="1" class="s38" d="M1293,77 1269,80"/>
+<path pathLength="1" class="s38" d="M1285,80 1263,84"/>
+<path pathLength="1" class="s39" d="M1269,87 1259,89 1260,92"/>
+<path pathLength="1" class="s38" d="M1380,100 1374,97 1366,99 1361,102"/>
+<path pathLength="1" class="s38" d="M1265,104 1251,111 1251,114 1256,114"/>
+<path pathLength="1" class="s40" d="M1343,123 1334,123 1324,126 1296,140"/>
+<path pathLength="1" class="s41" d="M1172,125 1155,144 1153,142 1162,133 1162,131"/>
+<path pathLength="1" class="s42" d="M1354,149 1351,147 1337,147 1327,149 1308,159"/>
+<path pathLength="1" class="s43" d="M1156,165 1147,175 1139,187 1131,202 1130,210 1127,213 1128,217 1126,217 1126,215"/>
+<path pathLength="1" class="s44" d="M1336,170 1321,184 1310,198 1295,225 1290,231 1289,236 1283,242 1280,248"/>
+<path pathLength="1" class="s45" d="M1123,171 1118,190 1118,198 1122,202 1126,202 1127,195 1130,190 1128,185"/>
+<path pathLength="1" class="s38" d="M1245,179 1247,177 1246,174 1257,161 1259,162 1258,163 1257,162"/>
+<path pathLength="1" class="s39" d="M1237,183 1236,190 1233,193 1235,192"/>
+<path pathLength="1" class="s38" d="M1442,187 1448,199 1454,206"/>
+<path pathLength="1" class="s46" d="M1482,198 1493,220 1498,237 1499,260 1501,262 1501,277 1498,285 1497,293 1499,295 1512,294 1512,296 1515,297 1516,299"/>
+<path pathLength="1" class="s42" d="M1401,200 1410,224 1414,246 1417,246 1417,242"/>
+<path pathLength="1" class="s47" d="M1213,201 1208,209 1199,237 1193,265 1193,276 1191,277 1192,275"/>
+<path pathLength="1" class="s39" d="M1250,203 1242,216"/>
+<path pathLength="1" class="s38" d="M1483,204 1491,220 1492,226 1494,228 1493,228"/>
+<path pathLength="1" class="s38" d="M1356,223 1353,243"/>
+<path pathLength="1" class="s39" d="M1121,229 1118,229 1116,232 1114,236 1114,240"/>
+<path pathLength="1" class="s38" d="M1084,280 1086,288 1090,292 1094,294 1097,294 1098,292 1093,289 1092,286 1087,285"/>
+<path pathLength="1" class="s38" d="M1284,285 1292,265"/>
+<path pathLength="1" class="s38" d="M1093,286 1100,288 1111,288"/>
+<path pathLength="1" class="s42" d="M1498,295 1495,300 1495,303 1492,306 1489,318 1485,326 1485,330 1487,329 1486,328"/>
+<path pathLength="1" class="s41" d="M1518,298 1520,298 1527,305 1529,305 1532,308 1533,313 1536,314"/>
+<path pathLength="1" class="s39" d="M1490,300 1488,300 1485,310"/>
+<path pathLength="1" class="s41" d="M1124,312 1130,310 1127,318 1123,320 1122,330"/>
+<path pathLength="1" class="s48" d="M1467,325 1468,348 1470,357 1470,390 1465,416"/>
+<path pathLength="1" class="s39" d="M1499,332 1497,337 1499,339 1499,348"/>
+<path pathLength="1" class="s49" d="M1539,336 1539,343 1541,345 1541,348"/>
+<path pathLength="1" class="s38" d="M1467,348 1465,361 1466,372"/>
+<path pathLength="1" class="s45" d="M1083,350 1075,360 1075,362 1071,366 1071,368 1067,372 1063,380 1058,385 1058,387"/>
+<path pathLength="1" class="s41" d="M1541,356 1542,375 1544,376"/>
+<path pathLength="1" class="s39" d="M989,365 985,369 985,371 987,371 986,369 988,367 989,368 988,369"/>
+<path pathLength="1" class="s41" d="M999,378 1000,382 996,385 989,393 991,392"/>
+<path pathLength="1" class="s38" d="M1465,382 1462,403 1459,407 1458,405"/>
+<path pathLength="1" class="s38" d="M1438,391 1433,399 1424,409"/>
+<path pathLength="1" class="s39" d="M1514,395 1512,397 1513,401 1516,403 1516,405 1519,405"/>
+<path pathLength="1" class="s50" d="M1350,168 1339,182 1326,208 1326,211 1324,213 1312,246 1313,249 1312,254 1310,257 1303,283 1302,284 1302,283"/>
+<path pathLength="1" class="s39" d="M1175,238 1172,241 1173,243 1168,248 1163,249"/>
+<path pathLength="1" class="s41" d="M1017,363 1003,378"/>
+<path pathLength="1" class="s51" d="M1360 153C1421 109 1476 369 1376 418"/>
+<path pathLength="1" class="s52" d="M1373,111 1380,108 1388,107 1392,109 1399,109 1404,114 1406,114 1409,118 1409,121 1415,125"/>
+<path pathLength="1" class="s52" d="M1353,136 1346,129 1342,129 1323,139 1321,142 1324,142"/>
+<path pathLength="1" class="s53" d="M1426,136 1420,133 1426,139"/>
+<path pathLength="1" class="s52" d="M1365,144 1372,137 1382,135 1391,140 1402,151 1405,156"/>
+<path pathLength="1" class="s54" d="M1378,159 1385,165 1389,172"/>
+<path pathLength="1" class="s54" d="M1137,162 1129,172 1128,180"/>
+<path pathLength="1" class="s53" d="M1429,167 1437,179"/>
+<path pathLength="1" class="s54" d="M1359,169 1359,188 1357,202"/>
+<path pathLength="1" class="s55" d="M1248,181 1237,193 1228,208"/>
+<path pathLength="1" class="s56" d="M1196,192 1188,202 1188,204 1184,208 1181,214 1183,218 1179,223 1176,233 1178,238 1169,257 1168,263"/>
+<path pathLength="1" class="s57" d="M1102,202 1100,199 1094,196 1081,195 1077,199 1075,199 1068,207 1067,210"/>
+<path pathLength="1" class="s58" d="M1183,202 1174,210 1175,208"/>
+<path pathLength="1" class="s52" d="M1388,202 1380,177 1371,166 1371,164 1367,160 1365,160 1365,162 1369,163"/>
+<path pathLength="1" class="s59" d="M1066,212 1065,223 1069,233 1070,240 1060,250 1057,259 1059,262 1059,265 1057,266 1059,272 1063,276 1066,276 1068,282"/>
+<path pathLength="1" class="s55" d="M1098,218 1098,214 1107,214 1121,225"/>
+<path pathLength="1" class="s53" d="M1147,234 1144,237 1145,241 1138,247"/>
+<path pathLength="1" class="s60" d="M1397,240 1401,278 1403,282 1404,314"/>
+<path pathLength="1" class="s54" d="M1347,241 1344,255 1338,269"/>
+<path pathLength="1" class="s52" d="M1081,248 1081,252 1084,255 1086,261 1085,262 1092,270 1101,274 1110,276"/>
+<path pathLength="1" class="s52" d="M1474,250 1474,256 1477,260 1479,272 1481,275 1481,280 1484,287 1483,296 1477,290"/>
+<path pathLength="1" class="s52" d="M1348,252 1345,264 1339,279 1339,285 1337,291"/>
+<path pathLength="1" class="s53" d="M1416,255 1418,267"/>
+<path pathLength="1" class="s52" d="M1458,256 1460,266 1459,299"/>
+<path pathLength="1" class="s57" d="M1189,259 1189,264 1185,279 1182,307"/>
+<path pathLength="1" class="s54" d="M1077,261 1077,280 1080,285 1080,289 1078,290 1079,291"/>
+<path pathLength="1" class="s53" d="M1066,262 1067,271 1066,275"/>
+<path pathLength="1" class="s54" d="M1133,262 1131,263 1133,265 1140,266 1148,266 1156,264 1158,262 1159,262 1158,263"/>
+<path pathLength="1" class="s54" d="M1178,263 1174,291"/>
+<path pathLength="1" class="s54" d="M1437,269 1440,288"/>
+<path pathLength="1" class="s57" d="M1070,277 1074,293 1086,307 1086,311 1091,314 1102,313"/>
+<path pathLength="1" class="s53" d="M1119,285 1117,286 1113,285 1112,292 1111,293 1110,293 1111,292"/>
+<path pathLength="1" class="s59" d="M1069,295 1069,303 1071,309 1079,318 1079,320 1072,321 1066,324 1051,328 1026,339"/>
+<path pathLength="1" class="s61" d="M1081,300 1082,301 1085,300 1097,308 1110,309 1109,313 1106,315 1108,315 1109,317 1112,317 1111,318 1112,322 1110,323 1111,322 1110,320 1104,326"/>
+<path pathLength="1" class="s54" d="M1503,311 1503,324 1505,327 1505,331"/>
+<path pathLength="1" class="s61" d="M1472,312 1475,326 1474,334 1477,349 1477,360 1481,362 1486,356"/>
+<path pathLength="1" class="s52" d="M1117,322 1117,325 1115,327 1115,330 1111,338 1111,342 1114,342 1118,345 1116,362"/>
+<path pathLength="1" class="s53" d="M1078,323 1077,327 1082,328 1087,326"/>
+<path pathLength="1" class="s54" d="M1507,323 1508,331 1505,342"/>
+<path pathLength="1" class="s54" d="M1091,341 1088,348 1088,355 1092,355 1098,351"/>
+<path pathLength="1" class="s58" d="M1052,343 1045,352 1049,349"/>
+<path pathLength="1" class="s54" d="M1432,356 1442,336"/>
+<path pathLength="1" class="s52" d="M1489,366 1485,373 1488,376 1497,379 1496,385 1503,393 1503,395 1494,394"/>
+<path pathLength="1" class="s58" d="M990,368 994,364 994,362 999,357 1001,357 1002,355 1003,355 1002,356"/>
+<path pathLength="1" class="s54" d="M1464,368 1460,385 1460,392"/>
+<path pathLength="1" class="s58" d="M1060,370 1058,375 1058,384"/>
+<path pathLength="1" class="s53" d="M1418,385 1407,395"/>
+<path pathLength="1" class="s52" d="M1425,396 1418,408 1415,411 1412,411 1418,393 1424,385 1422,386"/>
+<path pathLength="1" class="s52" d="M1454,407 1451,413 1447,417 1443,417 1443,416 1447,410 1448,405 1451,404 1459,388"/>
+<path pathLength="1" class="s53" d="M1499,407 1499,409 1497,409 1496,407 1494,407 1492,404 1493,406"/>
+<path pathLength="1" class="s54" d="M1098,410 1097,416 1095,419 1095,427 1098,429 1098,427 1096,427"/>
+<path pathLength="1" class="s54" d="M1454,433 1454,442 1448,451 1447,452 1445,451"/>
+<path pathLength="1" class="s58" d="M1550,441 1543,438 1542,436"/>
+<path pathLength="1" class="s54" d="M1417,456 1424,447 1428,439"/>
+<path pathLength="1" class="s54" d="M1496,460 1499,466 1506,464 1505,465 1512,470"/>
+<path pathLength="1" class="s53" d="M1426,461 1424,461 1420,465 1416,464 1419,462 1422,462"/>
+<path pathLength="1" class="s53" d="M1460,464 1458,466 1459,472 1457,472 1456,470 1457,469"/>
+<path pathLength="1" class="s58" d="M1023,470 1012,483"/>
+<path pathLength="1" class="s58" d="M1245,175 1242,181 1238,185 1241,183"/>
+<path pathLength="1" class="s53" d="M1128,265 1131,267 1134,273 1135,272 1132,269"/>
+<path pathLength="1" class="s62" d="M1228,145 1217,155 1219,152"/>
+<path pathLength="1" class="s63" d="M1147,148 1152,143 1153,145 1146,153 1147,157 1146,158 1144,156 1145,155"/>
+<path pathLength="1" class="s64" d="M1363,150 1366,148 1371,148 1376,150 1387,163 1402,193 1408,208 1412,223"/>
+<path pathLength="1" class="s65" d="M1345,162 1336,171 1336,173 1331,178 1331,180 1327,184 1319,197"/>
+<path pathLength="1" class="s65" d="M1359,164 1360,169 1363,172 1365,185"/>
+<path pathLength="1" class="s63" d="M1231,175 1233,178 1228,183 1222,199 1215,210"/>
+<path pathLength="1" class="s65" d="M1175,176 1156,195 1154,199"/>
+<path pathLength="1" class="s66" d="M1167,177 1143,202 1137,210 1131,222"/>
+<path pathLength="1" class="s63" d="M1451,183 1462,197 1466,206"/>
+<path pathLength="1" class="s63" d="M1166,196 1160,202 1161,204 1151,215"/>
+<path pathLength="1" class="s63" d="M1066,234 1060,242 1060,245 1056,253 1056,258 1057,258"/>
+<path pathLength="1" class="s65" d="M1134,238 1136,235 1135,231 1141,222"/>
+<path pathLength="1" class="s65" d="M1249,238 1243,245 1236,257"/>
+<path pathLength="1" class="s67" d="M1095,241 1095,251 1099,253"/>
+<path pathLength="1" class="s66" d="M1328,242 1329,246 1325,261 1324,284"/>
+<path pathLength="1" class="s64" d="M1300,247 1296,260 1294,262 1293,271 1290,275 1289,281 1283,295 1282,302 1290,306 1290,312 1288,312 1289,306"/>
+<path pathLength="1" class="s65" d="M1365,248 1362,265 1357,281"/>
+<path pathLength="1" class="s66" d="M1096,253 1100,258 1102,266 1116,270 1127,270"/>
+<path pathLength="1" class="s66" d="M1388,253 1388,270 1391,293"/>
+<path pathLength="1" class="s65" d="M1136,257 1144,257 1157,252"/>
+<path pathLength="1" class="s67" d="M1498,260 1498,267 1496,274"/>
+<path pathLength="1" class="s62" d="M1165,265 1161,279"/>
+<path pathLength="1" class="s62" d="M1144,281 1151,284 1156,284 1156,282"/>
+<path pathLength="1" class="s68" d="M1520,286 1531,290 1539,297 1541,305 1541,315 1545,319 1548,329 1546,343 1541,349 1542,356 1544,356 1545,359 1546,373 1543,382 1534,392 1530,394 1514,394 1508,389"/>
+<path pathLength="1" class="s66" d="M1490,290 1491,300 1495,306 1497,319 1500,319 1501,316 1500,312"/>
+<path pathLength="1" class="s67" d="M1522,299 1528,300 1536,305"/>
+<path pathLength="1" class="s64" d="M1463,301 1462,312 1463,330 1461,343 1462,345 1461,355 1459,363 1460,376"/>
+<path pathLength="1" class="s66" d="M1511,303 1516,303 1518,307 1523,307 1525,309 1525,313 1530,319 1531,329"/>
+<path pathLength="1" class="s65" d="M1500,304 1506,309 1510,310 1509,311 1510,314 1514,321"/>
+<path pathLength="1" class="s62" d="M1454,347 1451,364"/>
+<path pathLength="1" class="s66" d="M1132,354 1136,395"/>
+<path pathLength="1" class="s69" d="M1040,357 1037,355 1036,348 1032,346 1032,341 1022,343 1012,348"/>
+<path pathLength="1" class="s65" d="M1438,357 1433,370 1434,373 1432,378"/>
+<path pathLength="1" class="s63" d="M1052,394 1057,395 1059,392 1057,392 1053,387 1047,385 1046,381 1049,375"/>
+<path pathLength="1" class="s70" d="M1439,400 1435,411 1424,430 1424,433 1418,441 1419,447 1416,448 1417,451 1414,456 1417,459 1407,472 1414,479 1422,478 1420,475 1421,474 1425,476 1430,476 1430,475 1443,476 1445,474 1438,468 1438,466 1440,462 1444,460 1452,470 1449,474 1450,476 1447,478"/>
+<path pathLength="1" class="s65" d="M1463,408 1460,420 1460,429 1459,432 1456,432 1456,429"/>
+<path pathLength="1" class="s63" d="M1087,410 1088,412 1081,421 1081,425 1079,428 1080,430 1079,429"/>
+<path pathLength="1" class="s65" d="M1441,415 1433,429 1434,430 1436,430 1438,424 1443,423 1448,419"/>
+<path pathLength="1" class="s69" d="M1080,423 1078,423 1076,426 1074,426 1069,430 1064,437 1064,439 1055,447 1063,439"/>
+<path pathLength="1" class="s62" d="M1056,434 1052,441 1053,443 1050,442 1053,439"/>
+<path pathLength="1" class="s62" d="M1453,448 1457,444 1461,436"/>
+<path pathLength="1" class="s71" d="M1039,459 1034,465 1030,465 1030,468 1027,471 1026,471 1028,469 1027,468 1024,469 1022,472 1023,474 1012,484 1008,483 1009,486 1006,489 1004,489 1003,488 1004,487"/>
+<path pathLength="1" class="s62" d="M1446,459 1445,458 1446,456 1449,458 1453,468"/>
+<path pathLength="1" class="s62" d="M1093,464 1084,474 1082,479"/>
+<path pathLength="1" class="s69" d="M1522,464 1525,467 1526,477 1552,485 1556,487 1556,490 1553,489"/>
+<path pathLength="1" class="s67" d="M1538,507 1526,496"/>
+<path pathLength="1" class="s71" d="M1556,520 1579,533 1605,557 1610,565 1612,564 1610,562"/>
+<path pathLength="1" class="s72" d="M1272,188 1261,199 1252,211 1252,213 1243,225 1235,241 1234,244 1236,247 1234,247 1234,245"/>
+<path pathLength="1" class="s73" d="M1455,193 1462,204"/>
+<path pathLength="1" class="s74" d="M1224,212 1223,214 1224,218 1221,219 1217,227 1207,254 1207,256 1209,257 1207,265 1204,266 1204,264"/>
+<path pathLength="1" class="s74" d="M1471,212 1484,244 1491,274 1490,279 1491,282"/>
+<path pathLength="1" class="s73" d="M1130,224 1126,238"/>
+<path pathLength="1" class="s75" d="M1119,225 1115,226 1108,225 1105,228 1105,230 1110,234 1110,240 1113,244 1113,248 1119,255"/>
+<path pathLength="1" class="s76" d="M1288,233 1279,243 1279,245 1273,253 1266,260 1267,263 1264,267 1244,289 1243,294 1249,294 1251,296 1237,311 1235,309 1239,305 1236,309 1237,310 1238,309"/>
+<path pathLength="1" class="s77" d="M1249,234 1256,224 1269,211 1265,214"/>
+<path pathLength="1" class="s78" d="M1182,238 1173,262 1175,265 1171,272 1172,276 1170,281 1170,286 1168,288 1170,290 1170,294 1159,306 1156,306 1155,310 1152,310 1153,302 1151,295"/>
+<path pathLength="1" class="s77" d="M1416,247 1417,255 1419,255 1420,263"/>
+<path pathLength="1" class="s77" d="M1254,254 1233,285"/>
+<path pathLength="1" class="s73" d="M1100,257 1107,260 1114,259"/>
+<path pathLength="1" class="s77" d="M1229,260 1223,272 1218,289 1221,290"/>
+<path pathLength="1" class="s73" d="M1370,263 1368,275"/>
+<path pathLength="1" class="s77" d="M1084,265 1081,265 1081,272 1083,278 1087,281"/>
+<path pathLength="1" class="s73" d="M1412,265 1416,279"/>
+<path pathLength="1" class="s73" d="M1485,265 1490,278"/>
+<path pathLength="1" class="s73" d="M1404,269 1404,281 1403,281"/>
+<path pathLength="1" class="s79" d="M1133,279 1133,284 1127,291 1130,297"/>
+<path pathLength="1" class="s77" d="M1268,281 1273,276 1285,255"/>
+<path pathLength="1" class="s79" d="M1527,289 1530,293 1532,293 1537,301 1536,317 1538,322"/>
+<path pathLength="1" class="s79" d="M1527,291 1520,291 1520,293 1529,294"/>
+<path pathLength="1" class="s77" d="M1446,322 1443,332 1443,340"/>
+<path pathLength="1" class="s77" d="M1107,327 1106,332 1099,340 1099,342 1096,342 1096,339 1099,332 1103,328"/>
+<path pathLength="1" class="s79" d="M1543,335 1537,335 1540,330 1539,327 1541,325 1541,317 1542,317"/>
+<path pathLength="1" class="s75" d="M1529,339 1529,342 1526,348 1517,359 1509,366 1501,369"/>
+<path pathLength="1" class="s77" d="M1538,343 1535,355 1529,366"/>
+<path pathLength="1" class="s73" d="M1491,350 1490,356 1484,362"/>
+<path pathLength="1" class="s75" d="M1478,362 1476,398"/>
+<path pathLength="1" class="s80" d="M1092,373 1072,405 1070,416 1074,421"/>
+<path pathLength="1" class="s77" d="M1079,379 1075,377 1070,377 1070,378 1067,378 1064,382"/>
+<path pathLength="1" class="s75" d="M1093,383 1089,389 1087,394 1087,400 1083,406 1080,406 1083,392"/>
+<path pathLength="1" class="s80" d="M1520,385 1518,385 1518,387 1522,387 1526,384 1529,384 1534,376 1534,369 1523,381"/>
+<path pathLength="1" class="s77" d="M1425,389 1426,387 1425,383 1430,377 1432,373 1432,372 1431,373"/>
+<path pathLength="1" class="s73" d="M1445,392 1441,404"/>
+<path pathLength="1" class="s77" d="M1058,394 1060,394 1060,392 1068,395 1071,398 1071,401 1073,402"/>
+<path pathLength="1" class="s81" d="M1518,395 1518,397 1525,400 1534,407 1536,407 1560,424 1557,443 1551,443 1550,438 1544,434 1536,434 1535,429 1533,429 1528,425 1527,422 1523,421 1508,407 1504,406 1501,402 1501,399 1496,398"/>
+<path pathLength="1" class="s79" d="M1479,398 1477,408 1481,412 1483,412 1485,416"/>
+<path pathLength="1" class="s77" d="M1132,404 1125,413 1121,422"/>
+<path pathLength="1" class="s73" d="M1424,405 1413,415"/>
+<path pathLength="1" class="s74" d="M1505,407 1507,413 1523,438 1534,444 1542,445 1551,453 1555,460"/>
+<path pathLength="1" class="s72" d="M1472,410 1469,428 1467,430 1468,437 1465,443 1465,449 1460,460 1453,470"/>
+<path pathLength="1" class="s72" d="M1091,411 1090,409 1101,397 1114,357 1116,355 1115,355"/>
+<path pathLength="1" class="s77" d="M1506,411 1505,414 1508,417 1515,431"/>
+<path pathLength="1" class="s76" d="M1130,417 1123,431 1113,443 1113,445 1096,464 1090,473 1090,475 1080,485 1077,491 1055,512"/>
+<path pathLength="1" class="s75" d="M1103,424 1102,429 1100,431 1101,434 1097,443 1084,462 1086,464"/>
+<path pathLength="1" class="s82" d="M1482,427 1485,442 1491,457 1491,461 1495,467 1496,473 1500,477 1504,492 1513,509"/>
+<path pathLength="1" class="s73" d="M1062,431 1060,430 1061,434 1067,431"/>
+<path pathLength="1" class="s77" d="M1553,459 1540,455 1527,447"/>
+<path pathLength="1" class="s83" d="M1468,480 1465,479 1463,482 1455,486"/>
+<path pathLength="1" class="s79" d="M1555,535 1569,548 1589,557"/>
+<path pathLength="1" class="s74" d="M988,559 965,568 944,579"/>
+<path pathLength="1" class="s77" d="M1174,216 1176,217 1175,218 1174,217 1164,227 1160,230 1161,228"/>
+<path pathLength="1" class="s73" d="M990,577 984,583 986,580"/>
+<path pathLength="1" class="s84" d="M1077,250 1075,250 1073,245 1071,245 1068,249 1066,258 1069,264 1069,273"/>
+<path pathLength="1" class="s84" d="M1503,300 1511,304 1510,309 1516,318 1515,326 1517,326 1517,332 1514,331 1514,326"/>
+<path pathLength="1" class="s84" d="M1130,301 1130,306 1123,304 1115,304 1112,300 1112,297 1109,294 1099,293"/>
+<path pathLength="1" class="s85" d="M1130,331 1132,351 1133,354 1135,354 1137,362 1143,372 1142,383 1127,438 1119,459 1119,463 1115,471 1115,477 1103,502"/>
+<path pathLength="1" class="s86" d="M1086,335 1078,343 1077,347 1072,352 1072,354 1065,364 1057,372 1055,370 1057,371"/>
+<path pathLength="1" class="s87" d="M1496,340 1496,343 1494,343 1492,348 1487,354"/>
+<path pathLength="1" class="s86" d="M1078,342 1052,368 1050,374 1054,371 1053,373"/>
+<path pathLength="1" class="s88" d="M1452,350 1446,370 1442,378 1442,382"/>
+<path pathLength="1" class="s88" d="M1110,352 1107,361 1095,382"/>
+<path pathLength="1" class="s86" d="M1430,354 1431,358 1424,369 1414,382 1404,392"/>
+<path pathLength="1" class="s84" d="M1531,354 1531,356 1521,365 1507,371 1495,373"/>
+<path pathLength="1" class="s88" d="M1495,355 1500,351 1502,351 1503,349 1505,349 1512,341 1515,334"/>
+<path pathLength="1" class="s87" d="M1488,396 1491,411"/>
+<path pathLength="1" class="s88" d="M1449,400 1452,394 1457,373 1458,372 1458,373"/>
+<path pathLength="1" class="s89" d="M1096,407 1091,414 1091,416 1087,420 1084,429 1082,431 1079,431 1077,434 1062,465 1051,482 1051,484 1046,489 1026,499"/>
+<path pathLength="1" class="s90" d="M1486,407 1486,410 1491,417 1492,424 1495,427 1496,432 1498,432 1502,442 1502,446 1504,447 1505,450 1506,455 1501,462 1503,461"/>
+<path pathLength="1" class="s87" d="M1485,421 1485,425 1488,433"/>
+<path pathLength="1" class="s84" d="M1109,425 1095,457 1085,468 1081,468 1080,470 1079,470 1080,469"/>
+<path pathLength="1" class="s88" d="M1489,435 1493,448 1500,462"/>
+<path pathLength="1" class="s91" d="M1050,448 1044,454 1045,456 1043,458 1041,457 1041,455 1046,451"/>
+<path pathLength="1" class="s88" d="M1509,462 1518,459 1520,469"/>
+<path pathLength="1" class="s88" d="M1130,463 1126,476 1122,482 1124,483"/>
+<path pathLength="1" class="s87" d="M1086,471 1079,475 1076,479"/>
+<path pathLength="1" class="s87" d="M1159,472 1158,477 1156,477 1151,482"/>
+<path pathLength="1" class="s91" d="M1319,474 1331,480 1336,480 1336,478 1333,478 1328,474 1324,474"/>
+<path pathLength="1" class="s88" d="M1517,516 1517,518 1530,540"/>
+<path pathLength="1" class="s92" d="M1526,550 1526,554 1529,558 1529,564 1532,571 1534,581 1534,590 1537,596 1539,596 1539,598 1545,605 1545,607 1553,616 1563,636 1570,644 1582,663 1585,679"/>
+<path pathLength="1" class="s91" d="M1572,559 1579,564 1584,565 1590,569 1603,574"/>
+<path pathLength="1" class="s91" d="M992,566 979,579"/>
+<path pathLength="1" class="s87" d="M1004,572 990,585"/>
+<path pathLength="1" class="s86" d="M918,585 911,593 896,600 891,605 886,606 887,607 886,609 884,609 883,608 884,607 886,608"/>
+<path pathLength="1" class="s93" d="M1592,590 1606,604"/>
+<path pathLength="1" class="s94" d="M908,597 889,617 890,621 881,633 880,637 875,642 872,643 870,642 871,639 876,634 876,632 888,620 883,624"/>
+<path pathLength="1" class="s88" d="M1560,605 1563,609 1562,610 1564,612 1564,615 1566,617 1572,633"/>
+<path pathLength="1" class="s88" d="M1569,636 1577,649 1579,653 1578,653"/>
+<path pathLength="1" class="s86" d="M1643,647 1654,664 1663,683"/>
+<path pathLength="1" class="s91" d="M1031,347 1021,360"/>
+<path pathLength="1" class="s87" d="M999,607 1001,609 998,608 997,612 996,612 997,611 996,609 997,609"/>
+<path pathLength="1" class="s95" d="M1420,283 1420,288 1422,290 1422,314 1419,337 1414,358 1405,382 1398,392 1398,394 1390,402 1391,407 1386,413 1387,417 1385,417 1385,415"/>
+<path pathLength="1" class="s96" d="M1094,327 1090,327 1088,329 1056,342 1047,342 1041,350 1044,353 1041,357 1043,356"/>
+<path pathLength="1" class="s97" d="M1484,329 1483,328 1479,332 1479,334 1482,336 1481,334 1484,333 1484,331"/>
+<path pathLength="1" class="s98" d="M1103,358 1102,356 1108,347 1108,343 1109,342 1110,342 1109,343"/>
+<path pathLength="1" class="s99" d="M1538,360 1535,368 1537,368 1539,364"/>
+<path pathLength="1" class="s97" d="M1512,382 1521,380 1523,382 1522,384 1521,384 1522,383 1521,381"/>
+<path pathLength="1" class="s97" d="M1482,391 1484,391 1489,396 1494,397 1496,401"/>
+<path pathLength="1" class="s98" d="M1096,429 1093,431 1093,435 1089,442 1088,447"/>
+<path pathLength="1" class="s99" d="M1066,434 1055,441"/>
+<path pathLength="1" class="s100" d="M1550,451 1561,454 1564,459 1564,464 1583,466 1606,462 1609,470 1615,476 1616,479 1615,481 1608,481 1602,483 1590,484 1590,485 1578,483 1568,484 1553,478 1550,475 1551,474"/>
+<path pathLength="1" class="s99" d="M1535,466 1539,470 1544,473 1547,473 1550,476"/>
+<path pathLength="1" class="s101" d="M1451,471 1448,474 1446,474 1446,476 1440,482 1445,481"/>
+<path pathLength="1" class="s99" d="M1064,473 1057,482 1058,484 1060,483"/>
+<path pathLength="1" class="s102" d="M1541,552 1553,565 1555,565 1564,574 1572,585 1572,587 1576,591"/>
+<path pathLength="1" class="s99" d="M975,560 963,566"/>
+<path pathLength="1" class="s103" d="M1548,569 1556,584 1555,588 1560,596 1564,609 1569,618 1570,624 1576,635 1577,644 1580,649 1582,662"/>
+<path pathLength="1" class="s97" d="M1582,570 1591,575 1599,576"/>
+<path pathLength="1" class="s96" d="M1613,570 1615,575 1619,579 1627,581 1641,589 1644,589 1650,592 1660,600 1668,610"/>
+<path pathLength="1" class="s98" d="M969,582 955,596 960,590"/>
+<path pathLength="1" class="s99" d="M1649,595 1659,604 1662,605"/>
+<path pathLength="1" class="s98" d="M1588,601 1587,603 1593,610 1597,618 1597,622"/>
+<path pathLength="1" class="s97" d="M915,631 908,634 905,637 908,637"/>
+<path pathLength="1" class="s101" d="M1552,631 1552,636 1555,643 1556,650"/>
+<path pathLength="1" class="s104" d="M988,635 984,640 984,643 979,651 974,656 973,658 975,661 972,661 958,680 958,682 948,694 948,696 940,704 941,706"/>
+<path pathLength="1" class="s96" d="M866,644 834,651 834,648 854,629"/>
+<path pathLength="1" class="s97" d="M917,651 908,662 903,663"/>
+<path pathLength="1" class="s98" d="M811,656 824,653 833,645"/>
+<path pathLength="1" class="s99" d="M786,658 786,661 798,659"/>
+<path pathLength="1" class="s97" d="M899,664 894,668 897,669 902,667"/>
+<path pathLength="1" class="s101" d="M871,665 866,669 864,669 863,671 861,671 859,674 854,676"/>
+<path pathLength="1" class="s97" d="M891,669 884,674 877,676"/>
+<path pathLength="1" class="s98" d="M905,669 901,672 901,674 904,674 913,670"/>
+<path pathLength="1" class="s98" d="M1612,670 1613,669 1612,664 1615,658 1615,651 1619,647 1618,645 1615,645 1616,649"/>
+<path pathLength="1" class="s101" d="M785,675 781,674 764,683"/>
+<path pathLength="1" class="s98" d="M986,614 987,617 974,630 981,624"/>
+<path pathLength="1" class="s99" d="M677,688 669,696 672,692"/>
+<path pathLength="1" class="s98" d="M788,703 782,709 780,709 773,717 779,710"/>
+<path pathLength="1" class="s105" d="M1115,367 1114,400 1116,405 1117,415 1119,417 1121,426 1108,447 1096,459"/>
+<path pathLength="1" class="s106" d="M990,377 984,376 984,372 972,384 972,386 969,389 970,390 973,389 977,383 976,381 973,384"/>
+<path pathLength="1" class="s106" d="M1065,395 1064,406 1058,423 1061,424 1064,422"/>
+<path pathLength="1" class="s107" d="M1476,408 1475,419 1477,419 1478,421"/>
+<path pathLength="1" class="s108" d="M1433,430 1430,436 1431,439 1430,448 1433,451 1434,455 1433,459 1436,462 1439,462 1434,453 1436,453 1435,448 1437,440"/>
+<path pathLength="1" class="s109" d="M1086,435 1080,454"/>
+<path pathLength="1" class="s109" d="M1045,445 1034,451 1029,451 1029,448 1037,438 1039,434 1038,434"/>
+<path pathLength="1" class="s110" d="M1029,452 998,456 998,454 1003,449 1005,449 1020,433 1046,430 1058,425"/>
+<path pathLength="1" class="s111" d="M1523,454 1519,455 1519,458 1521,460 1526,461 1532,465 1536,465 1532,457 1528,453 1526,453 1526,447 1523,442 1524,441"/>
+<path pathLength="1" class="s112" d="M1080,460 1070,471 1068,474 1069,478 1067,476 1066,477 1067,479"/>
+<path pathLength="1" class="s109" d="M1431,460 1427,460 1431,465 1429,469 1430,472 1426,475 1427,473"/>
+<path pathLength="1" class="s107" d="M1139,461 1135,469 1131,473 1134,471"/>
+<path pathLength="1" class="s112" d="M1401,471 1396,476 1404,485 1393,490 1392,492"/>
+<path pathLength="1" class="s113" d="M1396,477 1396,479 1392,482 1389,482 1389,480 1391,479"/>
+<path pathLength="1" class="s113" d="M1472,479 1474,485 1482,488"/>
+<path pathLength="1" class="s113" d="M1527,494 1529,496 1532,496 1542,501"/>
+<path pathLength="1" class="s113" d="M1522,499 1524,501 1527,501 1536,508"/>
+<path pathLength="1" class="s107" d="M1529,514 1538,526"/>
+<path pathLength="1" class="s112" d="M944,555 943,557 944,559 935,569 936,571 932,579 932,582 929,582 931,577"/>
+<path pathLength="1" class="s110" d="M1611,576 1615,579 1617,584 1620,585 1620,587 1623,590 1626,606 1629,609 1630,613 1629,616 1632,630 1661,659 1661,661 1668,668 1667,671 1668,674"/>
+<path pathLength="1" class="s113" d="M904,600 894,611"/>
+<path pathLength="1" class="s107" d="M955,606 941,619 942,622"/>
+<path pathLength="1" class="s112" d="M898,624 896,623 898,621 899,616 905,610 900,614"/>
+<path pathLength="1" class="s112" d="M1600,630 1608,649 1611,661"/>
+<path pathLength="1" class="s112" d="M972,634 972,636 968,639 964,637 972,623"/>
+<path pathLength="1" class="s109" d="M923,647 927,646 932,642 935,642 935,639 936,638 937,638 936,639"/>
+<path pathLength="1" class="s113" d="M795,657 807,657"/>
+<path pathLength="1" class="s107" d="M1586,658 1591,670"/>
+<path pathLength="1" class="s112" d="M723,668 691,680"/>
+<path pathLength="1" class="s107" d="M1604,669 1607,682 1610,681"/>
+<path pathLength="1" class="s114" d="M1548,673 1548,675 1555,684 1555,686 1557,686 1557,688 1560,689 1560,693 1567,702 1569,710 1574,715 1573,719 1576,722 1575,724 1579,729 1579,733 1575,744 1573,744 1571,739 1571,733 1569,731 1564,711"/>
+<path pathLength="1" class="s115" d="M830,674 819,680 812,680 802,683 794,683 789,685 774,687 774,688 768,687"/>
+<path pathLength="1" class="s106" d="M900,674 897,682 890,693 896,699 896,701 889,705"/>
+<path pathLength="1" class="s112" d="M926,679 925,677 927,677 927,675 939,663"/>
+<path pathLength="1" class="s109" d="M1558,685 1559,677 1556,673 1555,660 1553,656 1554,654"/>
+<path pathLength="1" class="s109" d="M994,686 992,686 985,694 987,697 992,692 990,691"/>
+<path pathLength="1" class="s107" d="M1662,686 1664,690 1666,690 1668,697"/>
+<path pathLength="1" class="s112" d="M722,688 696,699"/>
+<path pathLength="1" class="s113" d="M770,689 756,692"/>
+<path pathLength="1" class="s112" d="M854,690 836,709 833,714 834,719 832,722"/>
+<path pathLength="1" class="s106" d="M858,702 854,712 850,729 860,725"/>
+<path pathLength="1" class="s109" d="M1527,711 1528,722 1532,729"/>
+<path pathLength="1" class="s109" d="M666,714 638,724"/>
+<path pathLength="1" class="s112" d="M689,721 685,722 675,732 675,734 694,735"/>
+<path pathLength="1" class="s109" d="M953,724 955,726 944,740 941,741 941,738 943,735 943,731 944,730 946,731"/>
+<path pathLength="1" class="s109" d="M763,730 773,719 782,711 781,713"/>
+<path pathLength="1" class="s113" d="M749,731 751,732 755,730 756,732 753,734 755,732"/>
+<path pathLength="1" class="s112" d="M1647,732 1644,737 1645,740 1641,747 1641,749 1643,749 1644,752"/>
+<path pathLength="1" class="s107" d="M1656,736 1657,743 1655,749"/>
+<path pathLength="1" class="s112" d="M941,742 934,755 935,761"/>
+<path pathLength="1" class="s116" d="M1620,742 1617,729 1614,728 1614,741 1616,745 1617,753 1617,761 1616,761 1612,760 1609,754 1613,741"/>
+<path pathLength="1" class="s113" d="M821,747 808,751"/>
+<path pathLength="1" class="s111" d="M897,750 887,755 882,762 883,764 880,766 877,766 879,762 878,756 877,757 878,762"/>
+<path pathLength="1" class="s107" d="M816,752 826,747"/>
+<path pathLength="1" class="s109" d="M1598,771 1601,772 1604,769 1607,757 1609,755 1608,755"/>
+<path pathLength="1" class="s105" d="M935,787 940,782 939,780 950,769 949,767 952,764 952,758 954,752 953,746 956,743 962,730 968,715 968,710 970,707 973,707 974,704 979,699 975,702"/>
+<path pathLength="1" class="s107" d="M984,697 983,699 981,699 977,705 974,706"/>
+<path pathLength="1" class="s117" d="M1442,429 1442,444 1445,452 1445,454 1442,457"/>
+<path pathLength="1" class="s117" d="M1042,468 1028,474"/>
+<path pathLength="1" class="s118" d="M1519,493 1518,489 1520,489 1544,512 1548,514"/>
+<path pathLength="1" class="s119" d="M1541,517 1543,519 1550,521 1550,523 1554,528"/>
+<path pathLength="1" class="s118" d="M1006,524 985,534"/>
+<path pathLength="1" class="s118" d="M1551,533 1552,538 1564,551 1568,558"/>
+<path pathLength="1" class="s120" d="M1526,538 1538,559 1538,562 1540,564 1542,571 1545,574 1547,580 1550,583 1558,599"/>
+<path pathLength="1" class="s121" d="M1000,552 978,574 974,574 967,578 957,580 947,584 940,584 939,581 941,580 944,580 944,583"/>
+<path pathLength="1" class="s118" d="M942,557 919,583"/>
+<path pathLength="1" class="s122" d="M931,588 922,592 920,596 909,607 909,609 899,622 897,629 893,634 895,633"/>
+<path pathLength="1" class="s119" d="M994,597 1003,589 1004,585 1003,584 1002,585"/>
+<path pathLength="1" class="s123" d="M1607,615 1609,618 1609,622 1613,628 1615,640 1613,640 1607,632 1607,630 1598,620"/>
+<path pathLength="1" class="s117" d="M1546,621 1553,649"/>
+<path pathLength="1" class="s120" d="M1598,635 1599,639 1603,644 1609,666 1611,668 1610,669 1612,674 1611,677 1615,692 1614,700"/>
+<path pathLength="1" class="s118" d="M883,638 891,636 895,625"/>
+<path pathLength="1" class="s118" d="M979,644 977,648 956,668"/>
+<path pathLength="1" class="s124" d="M1624,644 1626,648 1625,668 1623,670 1625,670 1625,684 1623,692 1622,709 1617,719 1617,724 1621,734 1621,739 1623,740 1624,749 1624,755 1620,761"/>
+<path pathLength="1" class="s123" d="M826,657 818,658 816,660 819,663 809,666 791,676"/>
+<path pathLength="1" class="s125" d="M1626,661 1631,665 1636,672"/>
+<path pathLength="1" class="s126" d="M779,664 761,669 744,677"/>
+<path pathLength="1" class="s126" d="M898,675 889,677 889,681 884,687 882,693 874,705 871,713 871,718 870,719 869,719 870,718"/>
+<path pathLength="1" class="s119" d="M1014,683 1012,682 1011,684 1012,685 1009,689 1009,692 1012,691"/>
+<path pathLength="1" class="s125" d="M857,685 855,685 850,690 848,690 848,688 850,686 853,686"/>
+<path pathLength="1" class="s125" d="M930,685 920,695"/>
+<path pathLength="1" class="s119" d="M1667,703 1668,719"/>
+<path pathLength="1" class="s125" d="M1654,714 1654,727"/>
+<path pathLength="1" class="s126" d="M832,716 825,725 825,730 820,739 824,740 827,737 831,737 841,733"/>
+<path pathLength="1" class="s123" d="M867,725 875,721 878,721 880,718 887,717 890,714 889,711 893,711 893,708 896,705 895,707"/>
+<path pathLength="1" class="s121" d="M564,726 570,727 570,725 568,724 548,720 514,717 511,718 511,720 516,720 516,719"/>
+<path pathLength="1" class="s118" d="M480,728 482,724 488,722 495,722 510,719"/>
+<path pathLength="1" class="s126" d="M486,732 468,737 456,738 454,741 450,740 450,742 452,742"/>
+<path pathLength="1" class="s118" d="M604,735 574,747"/>
+<path pathLength="1" class="s125" d="M1573,745 1568,758"/>
+<path pathLength="1" class="s119" d="M872,750 860,753"/>
+<path pathLength="1" class="s119" d="M786,759 787,761 775,767"/>
+<path pathLength="1" class="s123" d="M960,760 958,773 952,788 946,796 941,806"/>
+<path pathLength="1" class="s119" d="M1597,760 1599,758 1600,753 1600,750 1597,747 1599,746"/>
+<path pathLength="1" class="s119" d="M882,761 885,755 883,755 883,757 882,756 880,757"/>
+<path pathLength="1" class="s123" d="M1547,761 1545,761 1541,756 1537,746 1530,736 1529,729 1526,725 1526,722 1527,722"/>
+<path pathLength="1" class="s119" d="M1552,761 1555,772 1560,776"/>
+<path pathLength="1" class="s118" d="M969,765 978,741"/>
+<path pathLength="1" class="s119" d="M847,777 845,777 845,775 843,774 838,775"/>
+<path pathLength="1" class="s117" d="M945,778 928,794"/>
+<path pathLength="1" class="s117" d="M809,789 795,795 793,797 795,798"/>
+<path pathLength="1" class="s117" d="M683,791 675,795 671,793 675,792"/>
+<path pathLength="1" class="s117" d="M602,822 585,829 579,834 574,836"/>
+<path pathLength="1" class="s122" d="M371,839 368,829 369,816 373,807 374,801 385,788 382,792 383,794 381,795"/>
+<path pathLength="1" class="s125" d="M947,634 941,639 936,641"/>
+<path pathLength="1" class="s118" d="M711,766 702,778 700,776 705,770"/>
+<path pathLength="1" class="s127" d="M1191,287 1190,301 1187,307 1188,315 1186,317 1186,329 1189,332 1188,339 1189,345"/>
+<path pathLength="1" class="s128" d="M1158,320 1157,323 1154,324 1155,318 1158,314"/>
+<path pathLength="1" class="s129" d="M1184,350 1186,358"/>
+<path pathLength="1" class="s129" d="M1146,390 1147,400"/>
+<path pathLength="1" class="s129" d="M1209,399 1210,403 1209,404 1208,403"/>
+<path pathLength="1" class="s128" d="M1389,404 1380,409 1370,410"/>
+<path pathLength="1" class="s129" d="M1205,412 1206,421"/>
+<path pathLength="1" class="s130" d="M1208,414 1209,423 1212,432 1217,435"/>
+<path pathLength="1" class="s128" d="M1423,430 1406,448 1412,441 1411,440 1406,445 1407,443"/>
+<path pathLength="1" class="s131" d="M1286,435 1271,430"/>
+<path pathLength="1" class="s130" d="M1393,438 1403,429 1405,424 1408,421 1408,418"/>
+<path pathLength="1" class="s129" d="M1388,444 1383,448"/>
+<path pathLength="1" class="s129" d="M1397,452 1395,452 1394,454 1393,454 1394,453"/>
+<path pathLength="1" class="s129" d="M1403,478 1401,475 1398,477"/>
+<path pathLength="1" class="s132" d="M1529,505 1542,519 1546,528 1557,529 1566,537 1584,545 1600,561"/>
+<path pathLength="1" class="s131" d="M1011,542 1011,544 1001,555"/>
+<path pathLength="1" class="s128" d="M998,553 978,573"/>
+<path pathLength="1" class="s133" d="M1574,565 1582,577 1582,579 1618,616 1619,616 1619,610 1616,605 1616,597 1610,580 1610,576 1608,576 1607,572"/>
+<path pathLength="1" class="s128" d="M997,567 999,565"/>
+<path pathLength="1" class="s134" d="M1577,593 1587,604 1587,607 1599,628 1608,636 1613,643"/>
+<path pathLength="1" class="s134" d="M1656,593 1636,576 1622,569 1621,567 1615,565"/>
+<path pathLength="1" class="s129" d="M1592,599 1591,600 1598,606 1601,611"/>
+<path pathLength="1" class="s130" d="M957,644 946,655 942,653 951,646 955,645"/>
+<path pathLength="1" class="s133" d="M1555,652 1572,688 1576,703 1579,706 1580,713 1583,713 1583,710 1585,707 1586,684"/>
+<path pathLength="1" class="s134" d="M1558,652 1569,672 1572,682 1581,697"/>
+<path pathLength="1" class="s129" d="M838,658 827,659"/>
+<path pathLength="1" class="s130" d="M835,659 835,661 837,660 842,663 839,666 840,668 832,672"/>
+<path pathLength="1" class="s128" d="M880,659 899,648 902,649 899,652"/>
+<path pathLength="1" class="s134" d="M768,660 733,665 728,668 724,667 724,669 726,669"/>
+<path pathLength="1" class="s135" d="M942,663 940,662 933,670 934,672 920,686 918,686 919,689 916,689 917,687"/>
+<path pathLength="1" class="s130" d="M917,665 923,665 923,661 914,662"/>
+<path pathLength="1" class="s128" d="M1622,670 1620,666 1621,662 1624,659 1622,658 1622,655 1618,650 1619,648"/>
+<path pathLength="1" class="s130" d="M1589,677 1589,696"/>
+<path pathLength="1" class="s128" d="M871,681 862,682 856,688"/>
+<path pathLength="1" class="s129" d="M1601,684 1602,691 1606,697"/>
+<path pathLength="1" class="s130" d="M743,690 749,685 758,681"/>
+<path pathLength="1" class="s131" d="M816,693 803,705"/>
+<path pathLength="1" class="s130" d="M1560,697 1561,705 1571,713"/>
+<path pathLength="1" class="s131" d="M691,702 676,707"/>
+<path pathLength="1" class="s130" d="M992,712 998,707 998,704 1006,697 1005,694 1007,694 1008,692 1008,693"/>
+<path pathLength="1" class="s134" d="M645,719 642,719 633,723 629,723 629,724 611,725"/>
+<path pathLength="1" class="s131" d="M939,743 930,751 931,749"/>
+<path pathLength="1" class="s128" d="M738,753 735,756 725,777"/>
+<path pathLength="1" class="s129" d="M918,753 915,758 917,759 921,757"/>
+<path pathLength="1" class="s129" d="M1591,753 1589,762 1590,767"/>
+<path pathLength="1" class="s135" d="M929,755 930,758 911,780 911,782 903,794 902,799"/>
+<path pathLength="1" class="s130" d="M1552,755 1560,773"/>
+<path pathLength="1" class="s129" d="M966,758 965,755 968,752 968,750 966,749 967,752"/>
+<path pathLength="1" class="s134" d="M773,761 768,761 763,764 759,764 759,762 774,744 774,742 778,737"/>
+<path pathLength="1" class="s134" d="M428,766 423,770 412,774 411,776 406,777 404,774 411,770 414,771"/>
+<path pathLength="1" class="s131" d="M1618,767 1619,779"/>
+<path pathLength="1" class="s131" d="M1573,769 1573,774 1575,774 1575,780"/>
+<path pathLength="1" class="s131" d="M928,772 929,777 925,781 925,783 927,783 928,779"/>
+<path pathLength="1" class="s135" d="M1529,776 1528,764 1530,757 1529,743 1530,737"/>
+<path pathLength="1" class="s131" d="M707,777 718,773"/>
+<path pathLength="1" class="s128" d="M710,780 707,782 701,783 699,785 697,785 694,782 696,781 695,782"/>
+<path pathLength="1" class="s136" d="M1527,782 1525,767 1522,758 1523,733 1526,726"/>
+<path pathLength="1" class="s128" d="M818,793 829,790 821,798 824,794"/>
+<path pathLength="1" class="s134" d="M950,796 938,821 927,835"/>
+<path pathLength="1" class="s128" d="M673,802 676,802 677,799 680,799 680,800 666,819"/>
+<path pathLength="1" class="s135" d="M721,803 719,808 712,815 706,824 707,829 702,834 703,838 700,839 701,836"/>
+<path pathLength="1" class="s130" d="M533,804 521,828 516,835"/>
+<path pathLength="1" class="s130" d="M957,808 954,830 954,843"/>
+<path pathLength="1" class="s135" d="M949,811 942,830 927,851"/>
+<path pathLength="1" class="s129" d="M1533,814 1535,813 1535,816 1532,819 1534,820 1534,818"/>
+<path pathLength="1" class="s131" d="M902,817 895,824 900,818"/>
+<path pathLength="1" class="s130" d="M1006,818 1003,837"/>
+<path pathLength="1" class="s134" d="M930,819 922,833 898,858"/>
+<path pathLength="1" class="s129" d="M709,821 711,820 710,833 712,834"/>
+<path pathLength="1" class="s136" d="M516,825 533,800 533,798 545,784 562,768"/>
+<path pathLength="1" class="s130" d="M673,830 669,842 667,844 662,862"/>
+<path pathLength="1" class="s128" d="M514,837 504,861 504,865 509,867"/>
+<path pathLength="1" class="s134" d="M840,842 836,844 827,845 823,848 813,851 812,854 807,855"/>
+<path pathLength="1" class="s136" d="M855,850 853,852 848,853 842,857 839,857 831,861 818,863 818,864 812,864 813,862"/>
+<path pathLength="1" class="s129" d="M695,851 689,863"/>
+<path pathLength="1" class="s128" d="M715,853 719,860 719,863 727,871 727,873 734,878"/>
+<path pathLength="1" class="s129" d="M868,867 860,879"/>
+<path pathLength="1" class="s129" d="M1013,885 1012,889 1007,894 1009,898"/>
+<path pathLength="1" class="s131" d="M1160,312 1167,319"/>
+<path pathLength="1" class="s130" d="M995,606 984,614 987,618 991,616 989,613 992,613 993,615 992,616"/>
+<path pathLength="1" class="s134" d="M925,633 927,635 919,634 912,642 910,642 911,645 910,646 907,643 903,649 902,647 904,645"/>
+<path pathLength="1" class="s129" d="M772,673 760,679"/>
+<path pathLength="1" class="s128" d="M844,689 847,689 846,692 833,699"/>
+<path pathLength="1" class="s130" d="M964,711 967,712 959,720 956,724 958,723"/>
+<path pathLength="1" class="s128" d="M771,718 765,724 755,729"/>
+<path pathLength="1" class="s128" d="M719,758 714,765 712,765 712,763 715,760 713,763 714,764 716,762"/>
+<path pathLength="1" class="s128" d="M785,825 787,825 787,827 783,826 783,829 780,829 778,832 779,832"/>
+<path pathLength="1" class="s134" d="M777,831 775,833 772,833 773,835 771,837 772,835 769,834 764,838 758,840 757,842 758,844 755,843 757,841"/>
+<path pathLength="1" class="s137" d="M1207 414Q1228 446 1277 476M1299 472Q1368 454 1387 412"/>
+<path pathLength="1" class="s138" d="M1164,293 1162,291 1160,295 1158,301 1159,305"/>
+<path pathLength="1" class="s139" d="M1188,305 1187,306 1186,305 1186,301 1189,279 1190,278 1190,279"/>
+<path pathLength="1" class="s140" d="M1152,311 1150,313 1149,320 1146,321"/>
+<path pathLength="1" class="s138" d="M1183,363 1184,374"/>
+<path pathLength="1" class="s138" d="M1414,396 1409,402 1409,405 1407,407"/>
+<path pathLength="1" class="s138" d="M1398,406 1402,400"/>
+<path pathLength="1" class="s141" d="M1372,425 1381,420 1382,422 1379,425 1379,429 1380,429"/>
+<path pathLength="1" class="s142" d="M1391,442 1389,444 1390,447 1380,457 1380,459 1376,463 1367,466 1355,466 1352,461 1359,450 1362,450 1360,458 1367,455 1372,455 1378,450 1381,450 1377,431 1378,430"/>
+<path pathLength="1" class="s141" d="M1340,461 1335,461 1330,463 1325,466 1321,471"/>
+<path pathLength="1" class="s141" d="M1183,466 1181,465 1178,469 1173,480 1173,484 1175,488"/>
+<path pathLength="1" class="s140" d="M1383,470 1390,474"/>
+<path pathLength="1" class="s140" d="M1367,477 1371,475"/>
+<path pathLength="1" class="s143" d="M1534,527 1553,545 1565,560 1565,562 1574,571 1575,576 1581,581 1588,591 1618,621"/>
+<path pathLength="1" class="s144" d="M1562,577 1574,593 1584,612 1589,617 1593,625 1592,630 1596,636 1597,633 1595,632"/>
+<path pathLength="1" class="s144" d="M1535,587 1538,589 1552,610 1553,614 1576,642"/>
+<path pathLength="1" class="s145" d="M927,594 925,603 923,605 921,622 911,627"/>
+<path pathLength="1" class="s141" d="M1536,597 1538,601 1537,608 1539,613 1543,615 1543,617 1550,624 1550,626"/>
+<path pathLength="1" class="s138" d="M871,621 869,621 869,619 872,614 873,614 872,617"/>
+<path pathLength="1" class="s143" d="M1001,636 973,666 957,686 957,688 947,701 945,707 938,717 936,721 936,725 931,730 934,731 938,729"/>
+<path pathLength="1" class="s138" d="M1627,636 1631,639 1636,649"/>
+<path pathLength="1" class="s145" d="M1651,648 1639,636 1639,631 1636,621 1634,619 1632,612 1631,611 1630,612"/>
+<path pathLength="1" class="s141" d="M1651,650 1650,652 1654,656 1654,658 1667,672"/>
+<path pathLength="1" class="s145" d="M1626,654 1628,654 1634,662 1639,677 1647,689 1648,696 1650,698"/>
+<path pathLength="1" class="s140" d="M1534,657 1534,670 1536,674"/>
+<path pathLength="1" class="s140" d="M777,660 784,660 785,661 781,663"/>
+<path pathLength="1" class="s139" d="M976,660 998,636 1001,631"/>
+<path pathLength="1" class="s138" d="M912,665 910,667 911,668 915,669 915,666 917,667 916,668"/>
+<path pathLength="1" class="s144" d="M1588,668 1590,677 1592,677 1594,681 1599,694 1600,703 1602,705 1604,737"/>
+<path pathLength="1" class="s141" d="M885,676 886,679 880,681 875,681 875,682 872,681 874,679 877,680 878,678"/>
+<path pathLength="1" class="s138" d="M867,692 869,688 869,684 873,683"/>
+<path pathLength="1" class="s139" d="M1594,694 1599,707 1601,709 1600,710 1601,712"/>
+<path pathLength="1" class="s145" d="M1019,696 1009,723 1002,736 999,739 1000,737"/>
+<path pathLength="1" class="s138" d="M910,702 906,706 898,707"/>
+<path pathLength="1" class="s138" d="M1592,705 1590,721"/>
+<path pathLength="1" class="s141" d="M667,710 665,710 665,708 669,703 669,701 681,689 682,686 689,682"/>
+<path pathLength="1" class="s145" d="M709,710 699,720 686,728 682,728 683,729 682,731 681,729"/>
+<path pathLength="1" class="s141" d="M913,728 918,724 920,724 928,715 921,723"/>
+<path pathLength="1" class="s146" d="M1533,731 1546,748 1548,765 1550,769 1548,773 1550,779"/>
+<path pathLength="1" class="s139" d="M1584,736 1583,746 1586,746 1587,751 1591,752 1594,756"/>
+<path pathLength="1" class="s146" d="M847,742 847,738 849,736 853,736 857,733 861,733 862,735 861,737 864,738 868,732 867,731 861,732"/>
+<path pathLength="1" class="s141" d="M786,748 786,746 793,739 793,736 795,733 801,728 797,732 797,734 794,736"/>
+<path pathLength="1" class="s147" d="M887,749 860,758 848,758 841,760 831,760 820,762 820,765 842,767 859,766 862,763 867,762 869,766 864,768 861,772 862,773 865,773 871,767 873,767 874,769 871,768"/>
+<path pathLength="1" class="s138" d="M1535,750 1543,764"/>
+<path pathLength="1" class="s139" d="M1595,759 1596,763 1594,765 1594,769 1592,771 1588,771 1586,775 1587,777 1590,778"/>
+<path pathLength="1" class="s138" d="M947,761 947,763 942,770 944,771 946,768"/>
+<path pathLength="1" class="s148" d="M897,767 887,786 873,804 873,806 851,829 853,832 849,835 852,832 851,831"/>
+<path pathLength="1" class="s138" d="M794,773 789,775 786,778 783,778 781,780 780,780 781,779"/>
+<path pathLength="1" class="s141" d="M892,773 887,778 887,780 875,798"/>
+<path pathLength="1" class="s145" d="M831,777 837,776 837,779 812,787"/>
+<path pathLength="1" class="s141" d="M410,778 406,784 402,798 403,812"/>
+<path pathLength="1" class="s141" d="M924,784 924,786 908,801"/>
+<path pathLength="1" class="s141" d="M689,786 683,785 671,790"/>
+<path pathLength="1" class="s142" d="M899,786 891,797 889,803 884,809 880,818 873,825 876,826 877,824 884,821"/>
+<path pathLength="1" class="s141" d="M988,804 988,806 965,829 964,832 961,833"/>
+<path pathLength="1" class="s146" d="M907,809 905,811 903,820 898,825 897,831 894,833 894,835 896,835 901,830 906,828"/>
+<path pathLength="1" class="s140" d="M938,810 936,815 930,822 932,821"/>
+<path pathLength="1" class="s138" d="M737,819 736,820 737,822 729,826"/>
+<path pathLength="1" class="s140" d="M793,819 793,823 788,823 788,825 790,824"/>
+<path pathLength="1" class="s138" d="M884,829 878,835 881,835 882,833 883,833 882,834"/>
+<path pathLength="1" class="s145" d="M358,840 358,829 361,820 363,818 363,815 372,805"/>
+<path pathLength="1" class="s141" d="M472,862 473,870 478,877 486,885 498,891"/>
+<path pathLength="1" class="s140" d="M718,876 717,871 717,863 718,863"/>
+<path pathLength="1" class="s138" d="M826,892 813,894"/>
+<path pathLength="1" class="s141" d="M920,905 920,903 924,899 924,897 928,893 930,888 935,883 940,872"/>
+<path pathLength="1" class="s141" d="M853,910 851,910 848,913 846,913 843,916 841,916 835,921 830,923"/>
+<path pathLength="1" class="s138" d="M1166,288 1167,288 1166,289 1167,291 1169,290"/>
+<path pathLength="1" class="s138" d="M939,655 932,658 930,661"/>
+<path pathLength="1" class="s140" d="M800,693 795,698 797,699 801,696"/>
+<path pathLength="1" class="s140" d="M797,695 792,700 793,702 791,704 789,702 791,703 792,702"/>
+<path pathLength="1" class="s138" d="M940,721 942,721 942,723 939,722 940,724 939,725 938,723 937,724"/>
+<path pathLength="1" class="s141" d="M672,734 674,734 674,736 671,739 668,738 671,735 673,736 671,738 670,737 671,736"/>
+<path pathLength="1" class="s140" d="M817,807 816,809 808,813"/>
+<path pathLength="1" class="s149" d="M1144,312 1150,312"/>
+<path pathLength="1" class="s150" d="M1170,315 1169,321 1170,327 1165,332 1162,340 1163,347 1167,350"/>
+<path pathLength="1" class="s151" d="M1162,320 1167,325"/>
+<path pathLength="1" class="s151" d="M1152,330 1152,334 1156,338 1157,343 1161,347"/>
+<path pathLength="1" class="s151" d="M1141,333 1143,340"/>
+<path pathLength="1" class="s151" d="M1186,336 1186,331 1187,331"/>
+<path pathLength="1" class="s152" d="M1136,340 1139,346 1142,358 1147,364 1149,373 1155,379 1157,389 1167,399 1168,406 1177,412 1181,412 1184,415 1183,419 1186,427 1188,431 1193,435 1189,440 1188,444"/>
+<path pathLength="1" class="s151" d="M1170,343 1170,351 1173,352"/>
+<path pathLength="1" class="s149" d="M1164,366 1172,373 1175,373"/>
+<path pathLength="1" class="s151" d="M1211,383 1213,385 1214,391 1219,396 1217,395"/>
+<path pathLength="1" class="s151" d="M1179,396 1179,406 1175,404"/>
+<path pathLength="1" class="s151" d="M1398,401 1391,404"/>
+<path pathLength="1" class="s152" d="M1158,413 1158,422 1156,426 1157,436 1160,437 1160,441 1158,469 1156,469 1156,473 1154,474 1156,483 1148,499 1144,503 1142,503 1135,514 1124,525 1123,530 1120,529 1122,527"/>
+<path pathLength="1" class="s149" d="M1372,443 1374,444 1373,446 1362,449"/>
+<path pathLength="1" class="s151" d="M1142,445 1142,448 1140,450 1141,452"/>
+<path pathLength="1" class="s151" d="M1151,450 1147,454 1148,458 1147,459 1146,456"/>
+<path pathLength="1" class="s152" d="M1415,450 1415,452 1408,461 1408,463 1393,478 1392,478 1394,475 1390,469 1389,461 1397,455 1399,455 1400,460 1404,466 1403,467"/>
+<path pathLength="1" class="s153" d="M1356,452 1346,458 1341,459 1341,462 1352,463"/>
+<path pathLength="1" class="s149" d="M1152,458 1140,469"/>
+<path pathLength="1" class="s149" d="M1388,462 1379,462 1379,461"/>
+<path pathLength="1" class="s149" d="M1349,464 1349,467 1351,468 1351,470 1347,474 1348,472"/>
+<path pathLength="1" class="s154" d="M1538,613 1539,625 1535,646 1535,657 1537,657 1540,662 1541,665 1540,672 1542,680 1545,683 1543,685 1545,689 1544,694 1547,706 1548,737"/>
+<path pathLength="1" class="s152" d="M1019,640 1014,654 1003,669 1003,671 979,695 978,693 982,689"/>
+<path pathLength="1" class="s155" d="M975,646 952,669 958,662"/>
+<path pathLength="1" class="s156" d="M1643,652 1647,663 1652,688 1651,694 1652,715 1649,725 1650,729"/>
+<path pathLength="1" class="s151" d="M858,656 855,656 852,658 842,657"/>
+<path pathLength="1" class="s153" d="M780,658 776,658 776,661 769,661 769,659 771,659"/>
+<path pathLength="1" class="s149" d="M1655,658 1665,668 1666,667 1663,664"/>
+<path pathLength="1" class="s155" d="M811,660 790,664 784,667 785,669 788,668"/>
+<path pathLength="1" class="s152" d="M904,665 908,665 912,663 916,658 922,656 923,654 925,654 926,652 928,652 929,650 931,650 932,648 934,648 935,646 937,646 939,643 941,643 943,640 945,640 946,638 947,638 946,639"/>
+<path pathLength="1" class="s153" d="M1628,666 1639,680 1645,692"/>
+<path pathLength="1" class="s153" d="M740,678 724,686"/>
+<path pathLength="1" class="s157" d="M1000,678 1000,680 993,688 994,689 993,697 985,709 981,724 970,746 970,752 967,761 968,768 965,771 963,779 964,787 962,792 960,814 960,833 961,834 949,852 946,859 940,884 941,889 940,906 937,912 937,915 932,917"/>
+<path pathLength="1" class="s151" d="M1616,684 1614,669"/>
+<path pathLength="1" class="s153" d="M929,690 941,677 939,682 937,683"/>
+<path pathLength="1" class="s151" d="M865,694 863,694 860,700 854,706"/>
+<path pathLength="1" class="s153" d="M893,695 897,699 899,699 902,695 904,695 912,687 910,690"/>
+<path pathLength="1" class="s151" d="M939,704 931,715"/>
+<path pathLength="1" class="s149" d="M1615,704 1614,714 1616,719"/>
+<path pathLength="1" class="s158" d="M996,715 999,707 1003,711 995,721 992,722 992,724 988,725 986,729 987,729"/>
+<path pathLength="1" class="s155" d="M1535,718 1536,726 1543,739"/>
+<path pathLength="1" class="s151" d="M1552,721 1553,731 1551,733 1551,738"/>
+<path pathLength="1" class="s151" d="M1589,725 1586,735 1583,735 1583,733"/>
+<path pathLength="1" class="s159" d="M1648,728 1648,732 1650,734 1649,748 1652,750 1655,750 1655,752 1659,756 1663,764 1665,761 1668,745"/>
+<path pathLength="1" class="s150" d="M546,730 525,733 514,737 509,737 509,736 516,733"/>
+<path pathLength="1" class="s152" d="M689,730 705,736 733,736 735,734 746,732"/>
+<path pathLength="1" class="s149" d="M1585,739 1588,740 1591,751"/>
+<path pathLength="1" class="s153" d="M811,743 794,748 788,754"/>
+<path pathLength="1" class="s160" d="M662,744 663,746 651,758 646,765 646,767 640,773 640,776 634,788 629,805 629,807 632,808 644,803 648,803 652,800 653,802 655,802"/>
+<path pathLength="1" class="s153" d="M741,746 732,755 730,755 722,765 720,772 725,771"/>
+<path pathLength="1" class="s155" d="M915,747 901,767 900,768 898,767 899,764"/>
+<path pathLength="1" class="s150" d="M792,749 778,753 792,737 784,744"/>
+<path pathLength="1" class="s151" d="M742,754 733,768"/>
+<path pathLength="1" class="s155" d="M1578,754 1570,765 1566,773 1566,777"/>
+<path pathLength="1" class="s158" d="M756,756 744,780 744,784 739,790"/>
+<path pathLength="1" class="s150" d="M819,764 801,767 798,769 790,769 790,767 797,765"/>
+<path pathLength="1" class="s155" d="M775,776 774,775 764,779 750,788 751,786"/>
+<path pathLength="1" class="s152" d="M1530,778 1530,788 1533,793 1534,805 1532,805 1527,811 1524,811 1530,795 1529,788"/>
+<path pathLength="1" class="s155" d="M956,788 949,806"/>
+<path pathLength="1" class="s151" d="M687,792 683,796 684,801 682,801 682,799 680,801 682,802"/>
+<path pathLength="1" class="s153" d="M816,792 817,794 799,799"/>
+<path pathLength="1" class="s153" d="M690,795 692,795 693,797 676,816"/>
+<path pathLength="1" class="s153" d="M498,808 494,816 493,825 490,830 491,839 490,840"/>
+<path pathLength="1" class="s155" d="M1540,820 1538,826 1534,829 1533,837 1531,840"/>
+<path pathLength="1" class="s149" d="M794,821 806,815"/>
+<path pathLength="1" class="s156" d="M576,829 569,832 565,836 563,834 570,815 590,785 598,778"/>
+<path pathLength="1" class="s158" d="M799,870 789,880 781,893 783,895 781,897 783,913"/>
+<path pathLength="1" class="s156" d="M870,876 878,872 894,854 912,824 919,807 919,803 923,799"/>
+<path pathLength="1" class="s155" d="M918,884 907,888 902,888 902,884 904,882 913,878"/>
+<path pathLength="1" class="s151" d="M1187,317 1188,317 1189,327 1188,329"/>
+<path pathLength="1" class="s151" d="M1219,429 1221,430 1220,431 1221,432 1219,430"/>
+<path pathLength="1" class="s153" d="M967,624 961,628 957,627 957,630 954,631 952,634"/>
+<path pathLength="1" class="s153" d="M897,654 875,672 876,670"/>
+<path pathLength="1" class="s149" d="M725,751 719,757 721,758 724,755 723,754 722,755"/>
+<path pathLength="1" class="s151" d="M851,777 852,777 851,778 852,780 849,783 845,782 848,780"/>
+<path pathLength="1" class="s161" d="M1204,267 1198,293 1196,308 1196,324"/>
+<path pathLength="1" class="s162" d="M1138,277 1140,280 1140,283 1144,284 1143,286 1144,297 1151,297"/>
+<path pathLength="1" class="s163" d="M1164,282 1162,282 1159,286 1157,295"/>
+<path pathLength="1" class="s161" d="M1174,300 1173,306 1174,352 1173,353 1178,394"/>
+<path pathLength="1" class="s163" d="M1161,305 1167,306"/>
+<path pathLength="1" class="s161" d="M1139,309 1144,313 1144,320 1146,324 1146,337 1149,347 1162,361 1163,370 1165,374 1174,382"/>
+<path pathLength="1" class="s163" d="M1138,328 1145,329"/>
+<path pathLength="1" class="s163" d="M1169,329 1170,340"/>
+<path pathLength="1" class="s163" d="M1153,336 1153,339 1156,343"/>
+<path pathLength="1" class="s163" d="M1168,347 1167,343 1167,338 1168,338"/>
+<path pathLength="1" class="s163" d="M1191,348 1191,354"/>
+<path pathLength="1" class="s164" d="M1180,375 1183,392 1186,397 1186,402 1187,405 1190,407 1191,413 1193,414"/>
+<path pathLength="1" class="s163" d="M1194,376 1199,382 1197,381"/>
+<path pathLength="1" class="s163" d="M1158,404 1158,411"/>
+<path pathLength="1" class="s161" d="M1170,411 1167,420 1167,425 1173,452 1184,467 1196,477 1188,487 1189,493"/>
+<path pathLength="1" class="s163" d="M1199,420 1205,426"/>
+<path pathLength="1" class="s163" d="M1401,422 1406,417 1409,418 1411,417"/>
+<path pathLength="1" class="s165" d="M1376,426 1373,428 1362,427"/>
+<path pathLength="1" class="s165" d="M1267,428 1272,433"/>
+<path pathLength="1" class="s161" d="M1156,437 1152,445 1153,474 1151,474 1150,486 1143,501"/>
+<path pathLength="1" class="s166" d="M1164,437 1162,457"/>
+<path pathLength="1" class="s164" d="M1403,440 1398,447 1398,452 1401,454 1400,452 1402,450 1403,450 1401,452 1402,453 1406,450 1409,450 1408,458"/>
+<path pathLength="1" class="s163" d="M1394,461 1396,469"/>
+<path pathLength="1" class="s165" d="M1383,463 1374,472"/>
+<path pathLength="1" class="s167" d="M963,638 960,641 961,642 959,645 960,647 958,648 959,651 955,654 951,662 943,671 942,676 944,676 947,672 948,669 947,667 950,664"/>
+<path pathLength="1" class="s164" d="M1533,670 1530,677 1526,696 1528,711 1530,711 1532,719"/>
+<path pathLength="1" class="s164" d="M758,687 754,691 755,693 750,693 748,695 733,700 725,705 721,705 720,707 716,707 718,705"/>
+<path pathLength="1" class="s165" d="M865,691 866,694 861,704"/>
+<path pathLength="1" class="s168" d="M698,704 696,704 693,708 690,706 676,710 674,714 671,713 673,712"/>
+<path pathLength="1" class="s163" d="M768,704 767,709 774,708"/>
+<path pathLength="1" class="s162" d="M702,716 694,720 691,719 691,717 703,705 698,709"/>
+<path pathLength="1" class="s166" d="M787,724 786,725 788,727 786,727 783,731 785,732 793,725 803,720"/>
+<path pathLength="1" class="s163" d="M950,725 948,726 947,724 953,720"/>
+<path pathLength="1" class="s166" d="M824,727 821,729 814,742 814,745 817,745"/>
+<path pathLength="1" class="s164" d="M597,730 580,730 567,732 555,731"/>
+<path pathLength="1" class="s166" d="M931,731 927,738 929,741 926,741 919,751"/>
+<path pathLength="1" class="s162" d="M833,733 838,719 842,714 844,714 847,711"/>
+<path pathLength="1" class="s164" d="M917,734 909,743 910,745 905,751 905,754 893,768"/>
+<path pathLength="1" class="s166" d="M593,748 585,749 579,752 573,759 571,759 568,763 570,760"/>
+<path pathLength="1" class="s169" d="M638,752 630,759 626,764 626,766 620,772 622,775 622,780 620,782 616,793 616,812 614,812 613,810 612,793 614,783 619,774"/>
+<path pathLength="1" class="s163" d="M807,755 809,757 802,760 801,764"/>
+<path pathLength="1" class="s163" d="M897,755 894,758 884,763"/>
+<path pathLength="1" class="s162" d="M785,756 783,756 783,758 795,758 805,756"/>
+<path pathLength="1" class="s163" d="M928,757 919,766"/>
+<path pathLength="1" class="s162" d="M782,758 776,759 774,761 775,764 773,764 772,766 768,765"/>
+<path pathLength="1" class="s166" d="M827,758 843,751 852,744 851,746"/>
+<path pathLength="1" class="s162" d="M769,767 766,767 761,771 757,772 754,775 756,776 754,772 750,774"/>
+<path pathLength="1" class="s162" d="M789,770 784,771 783,775 778,780 775,774 782,772"/>
+<path pathLength="1" class="s163" d="M776,779 770,784 761,788"/>
+<path pathLength="1" class="s162" d="M713,794 703,812 702,818"/>
+<path pathLength="1" class="s163" d="M873,796 865,808"/>
+<path pathLength="1" class="s166" d="M890,797 865,822"/>
+<path pathLength="1" class="s162" d="M829,803 837,803 844,801 843,798 851,799 854,797"/>
+<path pathLength="1" class="s163" d="M723,807 725,801 724,798 728,791"/>
+<path pathLength="1" class="s170" d="M633,811 630,811 629,813 630,819 614,837 605,856 603,864 603,872 607,880 615,890 599,907 599,909 596,912 596,915 599,915 597,918"/>
+<path pathLength="1" class="s166" d="M844,841 866,831"/>
+<path pathLength="1" class="s166" d="M756,857 753,857 746,850 751,848 750,845 752,845 753,846 752,847"/>
+<path pathLength="1" class="s164" d="M759,859 762,861 779,865 807,864"/>
+<path pathLength="1" class="s161" d="M869,865 878,853 879,853 879,856 872,865 867,878 858,883 852,884"/>
+<path pathLength="1" class="s163" d="M881,873 870,880"/>
+<path pathLength="1" class="s166" d="M756,886 757,888 765,891 780,893"/>
+<path pathLength="1" class="s163" d="M1009,891 1001,899 999,899 999,897"/>
+<path pathLength="1" class="s166" d="M841,893 829,899 827,899 828,895"/>
+<path pathLength="1" class="s166" d="M499,897 499,901 497,904 497,916 500,923 506,929"/>
+<path pathLength="1" class="s163" d="M780,901 779,913 781,917"/>
+<path pathLength="1" class="s166" d="M604,908 606,908 607,918 611,924 610,928 616,936"/>
+<path pathLength="1" class="s165" d="M916,913 912,916 904,928"/>
+<path pathLength="1" class="s163" d="M1149,375 1151,376 1150,378 1155,383 1151,380"/>
+<path pathLength="1" class="s166" d="M893,717 882,725 871,730 868,733 869,735 867,736"/>
+<path pathLength="1" class="s162" d="M952,748 947,758 936,771 934,774 934,775 935,774"/>
+<path pathLength="1" class="s166" d="M902,806 898,811 893,813 887,819 888,817"/>
+<path pathLength="1" class="s166" d="M891,835 893,835 893,837 884,846 881,851"/>
+<path pathLength="1" class="s165" d="M768,838 759,843"/>
+<path pathLength="1" class="s171" d="M1154,291 1154,295 1153,296 1153,295"/>
+<path pathLength="1" class="s172" d="M1169,296 1168,308 1170,312"/>
+<path pathLength="1" class="s171" d="M1167,356 1168,360 1173,365"/>
+<path pathLength="1" class="s173" d="M1162,388 1168,396 1168,399 1177,407 1179,407 1181,411"/>
+<path pathLength="1" class="s171" d="M1182,392 1182,398 1185,402"/>
+<path pathLength="1" class="s171" d="M1155,398 1156,400 1155,405"/>
+<path pathLength="1" class="s173" d="M1408,402 1405,405 1399,417 1400,420 1397,423 1395,429"/>
+<path pathLength="1" class="s171" d="M1397,404 1388,415 1391,413"/>
+<path pathLength="1" class="s174" d="M1167,406 1163,420 1163,434 1160,435 1160,432 1162,430"/>
+<path pathLength="1" class="s173" d="M1184,406 1184,414 1194,419 1197,419 1205,427 1207,427 1209,431"/>
+<path pathLength="1" class="s172" d="M1209,408 1211,408 1214,411 1224,412"/>
+<path pathLength="1" class="s171" d="M1162,411 1161,415 1163,419"/>
+<path pathLength="1" class="s175" d="M1149,419 1150,432 1152,434 1152,441 1156,443 1158,439"/>
+<path pathLength="1" class="s176" d="M1396,421 1392,429 1384,437 1381,437 1381,428 1389,425 1392,426"/>
+<path pathLength="1" class="s171" d="M1147,427 1145,439"/>
+<path pathLength="1" class="s173" d="M1164,429 1166,431 1167,438 1171,446 1170,446"/>
+<path pathLength="1" class="s171" d="M1411,431 1405,438"/>
+<path pathLength="1" class="s171" d="M1390,444 1392,444 1395,441 1395,439 1398,437 1398,434"/>
+<path pathLength="1" class="s171" d="M1404,446 1400,448"/>
+<path pathLength="1" class="s173" d="M1146,447 1146,451 1144,455 1146,460 1143,462 1145,460"/>
+<path pathLength="1" class="s172" d="M1365,447 1377,432"/>
+<path pathLength="1" class="s171" d="M1396,474 1391,463"/>
+<path pathLength="1" class="s177" d="M1061,587 1064,583 1066,583 1063,589 1044,612 1033,634 1025,665 1022,713 1013,741 1013,760 1011,761 1011,763 1003,775 991,802 988,803 982,789 982,782 979,771 980,763 979,757 981,755 980,740 983,737 985,732 985,727 987,725 988,719 991,716 990,715 995,701 1006,680 1009,677 1017,659 1020,656 1019,654 1031,630 1034,632 1032,634"/>
+<path pathLength="1" class="s176" d="M1543,707 1544,736 1549,748"/>
+<path pathLength="1" class="s172" d="M752,735 743,746 743,748"/>
+<path pathLength="1" class="s172" d="M731,749 726,754 725,754 727,752 726,750 730,747 727,750"/>
+<path pathLength="1" class="s173" d="M1629,750 1633,752 1642,740"/>
+<path pathLength="1" class="s175" d="M931,757 932,756 933,757 933,760 929,771 931,771 931,776 933,776 932,774"/>
+<path pathLength="1" class="s173" d="M982,760 987,776 992,785 996,789 993,787"/>
+<path pathLength="1" class="s171" d="M867,761 870,761 871,759 877,759 877,758"/>
+<path pathLength="1" class="s176" d="M737,778 737,780 730,789 730,795 728,799 730,800 735,793 736,788 740,783 740,780 744,775"/>
+<path pathLength="1" class="s174" d="M875,782 877,782 878,784 872,788 856,796 854,795 859,792"/>
+<path pathLength="1" class="s173" d="M718,783 720,777 714,779 710,783"/>
+<path pathLength="1" class="s178" d="M808,786 789,787 789,788 777,791 766,798 762,799 759,802 752,804 751,806 749,806 744,811 742,811 741,813 740,813 741,812"/>
+<path pathLength="1" class="s174" d="M417,804 414,819 415,835 418,842 429,853"/>
+<path pathLength="1" class="s173" d="M771,809 765,808 765,811 756,812 756,809 762,804"/>
+<path pathLength="1" class="s175" d="M699,820 700,824 691,839"/>
+<path pathLength="1" class="s173" d="M753,852 756,854 773,857"/>
+<path pathLength="1" class="s175" d="M726,861 727,862 733,859 745,851"/>
+<path pathLength="1" class="s175" d="M1003,879 1003,881 1006,883 1011,877 1014,877 1014,882"/>
+<path pathLength="1" class="s171" d="M665,924 670,936"/>
+<path pathLength="1" class="s173" d="M874,936 881,917"/>
+<path pathLength="1" class="s171" d="M1358,458 1359,458 1358,459 1355,459 1356,461 1354,463 1353,461 1354,460 1355,461"/>
+<path pathLength="1" class="s172" d="M822,707 814,717 813,718 812,717 813,716"/>
+<path pathLength="1" class="s172" d="M847,784 842,789 840,789 838,792 839,790"/>
+<path pathLength="1" class="s179" d="M1179,335 1178,339 1180,349 1180,370"/>
+<path pathLength="1" class="s180" d="M1185,338 1186,350"/>
+<path pathLength="1" class="s180" d="M1145,433 1142,437 1142,441"/>
+<path pathLength="1" class="s181" d="M1379,443 1378,442 1375,444 1376,443 1374,442"/>
+<path pathLength="1" class="s181" d="M1348,467 1342,473 1342,475 1345,475"/>
+<path pathLength="1" class="s181" d="M809,792 800,796 797,799"/>
+<path pathLength="1" class="s180" d="M714,797 714,799 711,802 706,812"/>
+<path pathLength="1" class="s182" d="M728,800 727,804 724,807 724,812 721,819 719,833 721,850 725,858 725,861 735,875 735,879 737,879 740,882 748,883 751,885 764,885 770,884 767,880 765,880"/>
+<path pathLength="1" class="s180" d="M928,803 924,819"/>
+<path pathLength="1" class="s181" d="M987,806 975,818"/>
+<path pathLength="1" class="s180" d="M682,813 674,823"/>
+<path pathLength="1" class="s183" d="M755,813 752,815 751,819 742,831 743,841 745,844"/>
+<path pathLength="1" class="s184" d="M669,823 662,831 658,840 653,846 653,848 647,857 647,860 634,871"/>
+<path pathLength="1" class="s180" d="M714,823 715,813 716,812 717,813 716,814"/>
+<path pathLength="1" class="s185" d="M625,832 625,834 619,842 610,865 610,878 612,884"/>
+<path pathLength="1" class="s180" d="M699,840 696,845 697,850 695,850 695,848"/>
+<path pathLength="1" class="s183" d="M741,840 744,848 733,853 726,858"/>
+<path pathLength="1" class="s185" d="M514,845 512,854 512,869 514,872 504,886 505,889 503,893 508,897"/>
+<path pathLength="1" class="s179" d="M852,854 847,859 845,862 846,863 840,868 837,874"/>
+<path pathLength="1" class="s181" d="M795,872 785,877"/>
+<path pathLength="1" class="s179" d="M728,877 726,886 726,896"/>
+<path pathLength="1" class="s186" d="M689,879 694,865 699,859 699,857 707,846 707,844 711,839 713,839 711,848 711,871 718,895 728,914 738,924 737,925 750,937"/>
+<path pathLength="1" class="s181" d="M771,883 776,883 782,880"/>
+<path pathLength="1" class="s179" d="M847,886 850,887 847,889 840,888 827,890 827,892 831,892 831,891"/>
+<path pathLength="1" class="s183" d="M690,891 688,895 685,896 684,899 683,909 684,922"/>
+<path pathLength="1" class="s183" d="M542,896 544,902 549,909 557,917 566,921"/>
+<path pathLength="1" class="s183" d="M826,900 804,912"/>
+<path pathLength="1" class="s181" d="M909,918 905,922 903,922 901,925 902,923"/>
+<path pathLength="1" class="s179" d="M838,937 840,932 845,926 845,924 849,920 850,923 840,937"/>
+<path pathLength="1" class="s187" d="M860,848 856,850 857,851 853,857 846,864 845,868 835,884"/>
+<path pathLength="1" class="s188" d="M849,850 839,855 836,855 834,857 825,859"/>
+<path pathLength="1" class="s189" d="M531,867 521,882 515,894 515,897 517,897 523,903 526,904"/>
+<path pathLength="1" class="s190" d="M643,867 643,870 633,894 628,922"/>
+<path pathLength="1" class="s189" d="M920,886 907,892 896,894 885,910 885,912 883,914 882,913 883,910"/>
+<path pathLength="1" class="s191" d="M861,910 852,921 850,919 853,916"/>
+<path pathLength="1" class="s192" d="M808,914 800,918 798,916 802,914"/>
+<path pathLength="1" class="s188" d="M878,937 884,936 898,927"/>
+<path pathLength="1" class="s193" d="M1199 328Q1240 320 1273 352Q1242 331 1216 332"/>
+<path pathLength="1" class="s194" d="M1275,261 1272,268 1269,271 1270,274 1267,278 1267,283 1259,292 1259,294 1260,297 1281,300 1282,301 1281,301"/>
+<path pathLength="1" class="s195" d="M1342,284 1339,292"/>
+<path pathLength="1" class="s196" d="M1391,295 1390,317 1392,321 1392,337 1394,338"/>
+<path pathLength="1" class="s195" d="M1223,298 1220,305"/>
+<path pathLength="1" class="s195" d="M1277,305 1273,318"/>
+<path pathLength="1" class="s197" d="M1219,312 1214,317 1218,314 1219,315 1215,322 1227,324 1226,325 1229,328"/>
+<path pathLength="1" class="s197" d="M1406,330 1406,350"/>
+<path pathLength="1" class="s195" d="M1381,332 1386,334"/>
+<path pathLength="1" class="s197" d="M1250,339 1257,344 1261,344 1264,347 1268,344 1272,345"/>
+<path pathLength="1" class="s198" d="M1331,362 1333,362 1343,350"/>
+<path pathLength="1" class="s197" d="M1346,370 1351,370 1351,369 1370,370"/>
+<path pathLength="1" class="s195" d="M1200,371 1203,374 1206,386"/>
+<path pathLength="1" class="s198" d="M1315,318 1307,326"/>
+<path pathLength="1" class="s199" d="M1377,242 1377,255 1375,267 1376,277 1374,283 1375,289 1374,310 1370,337 1372,350 1368,365"/>
+<path pathLength="1" class="s200" d="M1268,273 1251,294 1258,297 1258,299 1255,302 1257,301"/>
+<path pathLength="1" class="s201" d="M1331,284 1328,286 1327,291 1325,292 1325,294 1317,305 1317,307 1306,320"/>
+<path pathLength="1" class="s202" d="M1256,289 1253,292"/>
+<path pathLength="1" class="s203" d="M1354,289 1350,300"/>
+<path pathLength="1" class="s204" d="M1301,291 1298,298 1295,314"/>
+<path pathLength="1" class="s203" d="M1226,298 1223,305"/>
+<path pathLength="1" class="s203" d="M1274,298 1275,290 1277,287"/>
+<path pathLength="1" class="s202" d="M1257,299 1256,298 1257,297"/>
+<path pathLength="1" class="s205" d="M1361,300 1354,321 1348,333 1332,354"/>
+<path pathLength="1" class="s202" d="M1241,304 1249,296 1245,299"/>
+<path pathLength="1" class="s203" d="M1314,306 1315,308 1314,309"/>
+<path pathLength="1" class="s203" d="M1348,309 1347,313 1339,326"/>
+<path pathLength="1" class="s204" d="M1239,315 1245,312 1251,306 1255,299"/>
+<path pathLength="1" class="s201" d="M1360,315 1359,320 1356,324 1356,328 1350,340 1351,346 1342,361"/>
+<path pathLength="1" class="s203" d="M1405,317 1405,328"/>
+<path pathLength="1" class="s201" d="M1243,323 1254,325 1265,331 1270,332 1274,336 1273,337 1274,342"/>
+<path pathLength="1" class="s205" d="M1389,324 1388,335 1391,336 1392,370 1394,370 1396,365 1399,350"/>
+<path pathLength="1" class="s203" d="M1316,326 1306,342"/>
+<path pathLength="1" class="s203" d="M1258,333 1267,337"/>
+<path pathLength="1" class="s202" d="M1335,342 1332,345 1331,349"/>
+<path pathLength="1" class="s203" d="M1349,343 1346,347 1346,351 1343,354"/>
+<path pathLength="1" class="s203" d="M1372,346 1373,347 1372,348"/>
+<path pathLength="1" class="s203" d="M1330,351 1322,360"/>
+<path pathLength="1" class="s202" d="M1277,353 1268,346"/>
+<path pathLength="1" class="s203" d="M1342,356 1338,360"/>
+<path pathLength="1" class="s202" d="M1387,359 1384,369"/>
+<path pathLength="1" class="s202" d="M1247,361 1252,362"/>
+<path pathLength="1" class="s202" d="M1370,382 1377,383 1379,387"/>
+<path pathLength="1" class="s206" d="M1376,382 1374,379 1374,376 1364,375 1364,374 1361,374 1362,377 1364,376"/>
+<path pathLength="1" class="s203" d="M1379,384 1385,386 1391,386 1394,389"/>
+<path pathLength="1" class="s207" d="M1292,279 1289,303"/>
+<path pathLength="1" class="s208" d="M1248,286 1245,289"/>
+<path pathLength="1" class="s209" d="M1372,291 1365,316 1360,326 1365,328 1371,328"/>
+<path pathLength="1" class="s208" d="M1201,296 1201,299"/>
+<path pathLength="1" class="s209" d="M1401,301 1402,329 1400,350 1402,351"/>
+<path pathLength="1" class="s207" d="M1220,314 1225,310 1228,306 1227,305 1237,294 1234,296"/>
+<path pathLength="1" class="s210" d="M1237,316 1229,319 1229,323 1232,326 1241,327 1243,330 1243,333 1250,340 1250,343 1247,345 1248,347"/>
+<path pathLength="1" class="s211" d="M1235,322 1243,314"/>
+<path pathLength="1" class="s208" d="M1322,324 1326,316"/>
+<path pathLength="1" class="s210" d="M1244,330 1249,330 1254,335 1260,337 1263,340 1263,344 1270,349 1269,350 1275,357"/>
+<path pathLength="1" class="s208" d="M1340,335 1337,344"/>
+<path pathLength="1" class="s207" d="M1388,336 1385,358 1383,364 1380,366"/>
+<path pathLength="1" class="s208" d="M1307,337 1297,348"/>
+<path pathLength="1" class="s208" d="M1290,338 1298,333"/>
+<path pathLength="1" class="s208" d="M1310,342 1302,351 1302,353"/>
+<path pathLength="1" class="s212" d="M1369,342 1367,352 1362,362 1359,365 1355,366"/>
+<path pathLength="1" class="s211" d="M1235,349 1239,349 1240,352"/>
+<path pathLength="1" class="s208" d="M1205,354 1206,356"/>
+<path pathLength="1" class="s211" d="M1339,377 1340,376 1344,377 1342,379 1339,379"/>
+<path pathLength="1" class="s212" d="M1345,377 1352,376 1356,379 1367,380 1373,387"/>
+<path pathLength="1" class="s210" d="M1337,281 1321,310 1300,331"/>
+<path pathLength="1" class="s208" d="M1245,285 1240,290"/>
+<path pathLength="1" class="s208" d="M1225,334 1221,337"/>
+<path pathLength="1" class="s211" d="M1353,374 1360,375"/>
+<path pathLength="1" class="s213" d="M1222 332C1215 363 1258 372 1255 344"/>
+<path pathLength="1" class="s214" d="M1341 380Q1366 369 1398 388Q1372 381 1363 380"/>
+<path pathLength="1" class="s215" d="M1314,272 1306,306"/>
+<path pathLength="1" class="s216" d="M1218,290 1212,314 1213,328 1219,332 1219,343 1222,351 1225,354 1225,357 1240,359 1243,363"/>
+<path pathLength="1" class="s217" d="M1336,293 1335,296"/>
+<path pathLength="1" class="s217" d="M1334,298 1333,302"/>
+<path pathLength="1" class="s217" d="M1292,299 1291,303"/>
+<path pathLength="1" class="s217" d="M1288,313 1287,330"/>
+<path pathLength="1" class="s217" d="M1330,313 1329,310 1331,305"/>
+<path pathLength="1" class="s217" d="M1294,316 1293,324"/>
+<path pathLength="1" class="s218" d="M1319,318 1318,323"/>
+<path pathLength="1" class="s217" d="M1292,326 1292,330"/>
+<path pathLength="1" class="s219" d="M1295,327 1295,331 1282,340"/>
+<path pathLength="1" class="s219" d="M1270,331 1270,315 1272,310 1273,300 1274,300"/>
+<path pathLength="1" class="s216" d="M1203,332 1197,329 1197,338 1199,341 1203,358 1205,360 1206,366 1208,366 1210,376 1212,378 1213,383 1216,386 1217,392 1230,406 1238,410"/>
+<path pathLength="1" class="s220" d="M1220,332 1224,331 1227,334 1233,334 1234,335 1233,341 1235,343 1240,342 1239,335 1235,335"/>
+<path pathLength="1" class="s217" d="M1240,336 1248,339"/>
+<path pathLength="1" class="s217" d="M1330,340 1321,350"/>
+<path pathLength="1" class="s215" d="M1207,341 1208,365"/>
+<path pathLength="1" class="s217" d="M1288,342 1288,348"/>
+<path pathLength="1" class="s217" d="M1291,342 1291,345"/>
+<path pathLength="1" class="s217" d="M1305,344 1300,349"/>
+<path pathLength="1" class="s217" d="M1294,345 1292,349 1293,349"/>
+<path pathLength="1" class="s218" d="M1329,357 1326,360 1328,359"/>
+<path pathLength="1" class="s218" d="M1245,359 1242,360"/>
+<path pathLength="1" class="s217" d="M1373,371 1384,373"/>
+<path pathLength="1" class="s218" d="M1210,372 1219,381"/>
+<path pathLength="1" class="s219" d="M1400,387 1396,385 1392,385 1393,383 1385,378 1375,376"/>
+<path pathLength="1" class="s217" d="M1238,294 1238,296 1229,306"/>
+<path pathLength="1" class="s218" d="M1243,316 1239,320"/>
+<path pathLength="1" class="s218" d="M1340,355 1334,361"/>
+<path pathLength="1" class="s221" d="M1237 335C1231 346 1244 354 1242 339"/>
+<path pathLength="1" class="s222" d="M1263,289 1263,291 1260,294 1262,293"/>
+<path pathLength="1" class="s223" d="M1359,293 1357,302 1343,330"/>
+<path pathLength="1" class="s224" d="M1337,297 1333,303 1331,313 1329,315 1324,328 1311,345 1303,353 1308,349"/>
+<path pathLength="1" class="s225" d="M1365,297 1361,312 1361,315 1363,317 1362,317"/>
+<path pathLength="1" class="s223" d="M1380,303 1378,321 1375,329 1377,331 1375,333 1375,339 1372,341 1372,343"/>
+<path pathLength="1" class="s226" d="M1235,312 1231,316 1233,313"/>
+<path pathLength="1" class="s226" d="M1328,317 1327,316 1328,312"/>
+<path pathLength="1" class="s226" d="M1379,323 1379,330 1378,330"/>
+<path pathLength="1" class="s226" d="M1360,327 1352,344"/>
+<path pathLength="1" class="s222" d="M1209,333 1212,333 1215,331"/>
+<path pathLength="1" class="s223" d="M1378,335 1376,367 1379,367 1382,357"/>
+<path pathLength="1" class="s222" d="M1255,343 1256,349 1258,352"/>
+<path pathLength="1" class="s226" d="M1337,349 1334,352"/>
+<path pathLength="1" class="s226" d="M1298,350 1295,352"/>
+<path pathLength="1" class="s226" d="M1405,352 1405,364"/>
+<path pathLength="1" class="s226" d="M1402,377 1401,378 1402,381"/>
+<path pathLength="1" class="s222" d="M1206,382 1216,397"/>
+<path pathLength="1" class="s227" d="M1369,278 1369,283 1365,290 1365,295"/>
+<path pathLength="1" class="s228" d="M1259,297 1258,294 1257,295"/>
+<path pathLength="1" class="s229" d="M1301,297 1296,325"/>
+<path pathLength="1" class="s230" d="M1282,303 1276,327 1278,339 1281,344"/>
+<path pathLength="1" class="s227" d="M1222,319 1222,322"/>
+<path pathLength="1" class="s230" d="M1206,326 1209,334 1208,341 1210,341 1210,343 1218,353 1218,355 1223,356 1224,359"/>
+<path pathLength="1" class="s227" d="M1338,328 1335,332"/>
+<path pathLength="1" class="s231" d="M1317,341 1308,353 1308,355 1310,356 1316,356 1324,352 1321,356 1316,359"/>
+<path pathLength="1" class="s232" d="M1253,346 1251,355 1246,359 1248,363"/>
+<path pathLength="1" class="s228" d="M1329,347 1325,351"/>
+<path pathLength="1" class="s231" d="M1411,353 1408,365 1404,372 1404,376 1402,376 1402,356"/>
+<path pathLength="1" class="s228" d="M1232,359 1231,362"/>
+<path pathLength="1" class="s227" d="M1390,367 1390,370"/>
+<path pathLength="1" class="s233" d="M1197,420 1197,423 1202,430 1202,435 1205,435 1213,443 1221,456"/>
+<path pathLength="1" class="s234" d="M1188,491 1187,489 1185,493"/>
+<path pathLength="1" class="s235" d="M1200,548 1193,555"/>
+<path pathLength="1" class="s236" d="M1269,563 1265,556 1259,552 1234,547 1224,543 1220,543 1208,551"/>
+<path pathLength="1" class="s234" d="M1232,583 1234,583 1239,587"/>
+<path pathLength="1" class="s237" d="M1213,434 1217,447"/>
+<path pathLength="1" class="s238" d="M1224,434 1224,445 1226,454 1226,458 1224,460 1226,462 1228,481 1228,491 1226,493 1227,493"/>
+<path pathLength="1" class="s237" d="M1295,441 1294,448"/>
+<path pathLength="1" class="s237" d="M1220,449 1220,451 1225,458"/>
+<path pathLength="1" class="s239" d="M1187,451 1188,455 1186,455 1186,453"/>
+<path pathLength="1" class="s237" d="M1203,472 1204,478 1200,482 1202,483 1201,482"/>
+<path pathLength="1" class="s239" d="M1220,473 1213,479 1213,481 1217,479 1218,479 1217,480"/>
+<path pathLength="1" class="s239" d="M1192,474 1193,476 1189,480 1187,485 1188,486 1187,486"/>
+<path pathLength="1" class="s240" d="M1227,485 1222,485 1215,489 1218,496 1218,503 1216,504 1216,507"/>
+<path pathLength="1" class="s237" d="M1297,587 1298,598"/>
+<path pathLength="1" class="s239" d="M1256,493 1261,493 1264,499"/>
+<path pathLength="1" class="s239" d="M1231,520 1227,524 1228,522"/>
+<path pathLength="1" class="s241" d="M1274 529Q1276 455 1297 435Q1306 430 1300 448Q1289 489 1295 539"/>
+<path pathLength="1" class="s242" d="M1186,415 1188,417 1188,420 1194,432 1207,445 1207,448 1193,450 1192,448 1193,443 1198,437 1199,441 1206,445"/>
+<path pathLength="1" class="s243" d="M1312,437 1302,438 1302,434 1299,434 1297,437"/>
+<path pathLength="1" class="s244" d="M1223,469 1224,472 1220,472 1222,464 1225,462 1223,464"/>
+<path pathLength="1" class="s242" d="M1277,476 1272,532 1290,537 1294,543 1295,549"/>
+<path pathLength="1" class="s245" d="M1197,488 1198,482 1201,478"/>
+<path pathLength="1" class="s243" d="M1231,490 1237,490 1242,492 1250,498 1255,504 1255,506"/>
+<path pathLength="1" class="s243" d="M1246,573 1240,568 1238,568 1238,566 1234,566 1218,560"/>
+<path pathLength="1" class="s245" d="M1190,449 1191,449 1189,452"/>
+<path pathLength="1" class="s246" d="M1200,484 1200,495 1198,499 1198,507 1199,513 1202,515 1202,519 1204,522"/>
+<path pathLength="1" class="s247" d="M1201,492 1204,490 1206,487 1206,486 1205,487"/>
+<path pathLength="1" class="s247" d="M1274,493 1269,495 1264,502"/>
+<path pathLength="1" class="s247" d="M1200,510 1206,515 1209,515"/>
+<path pathLength="1" class="s247" d="M1224,522 1226,525 1220,531 1217,533 1216,533 1217,532"/>
+<path pathLength="1" class="s246" d="M1205,530 1185,547 1180,559 1180,564 1184,564 1187,560 1186,557"/>
+<path pathLength="1" class="s248" d="M1309,557 1309,560 1304,561"/>
+<path pathLength="1" class="s247" d="M1205,553 1204,554"/>
+<path pathLength="1" class="s247" d="M1197,557 1198,559 1189,570"/>
+<path pathLength="1" class="s249" d="M1198,435 1201,435 1201,438 1206,443"/>
+<path pathLength="1" class="s250" d="M1302,439 1298,451 1298,455 1295,458 1296,469"/>
+<path pathLength="1" class="s251" d="M1182,445 1177,453"/>
+<path pathLength="1" class="s249" d="M1194,451 1194,453 1198,457 1205,459"/>
+<path pathLength="1" class="s249" d="M1186,456 1182,463"/>
+<path pathLength="1" class="s251" d="M1248,459 1244,454 1245,453 1247,455"/>
+<path pathLength="1" class="s249" d="M1198,513 1201,524"/>
+<path pathLength="1" class="s251" d="M1174,522 1174,520 1177,521 1178,520 1176,519"/>
+<path pathLength="1" class="s252" d="M1304,582 1296,581 1273,585 1250,592 1246,595 1240,596 1240,598 1238,599 1235,599"/>
+<path pathLength="1" class="s251" d="M1274,589 1275,597"/>
+<path pathLength="1" class="s250" d="M1241,595 1240,594 1240,574 1238,569"/>
+<path pathLength="1" class="s249" d="M1255,494 1252,500"/>
+<path pathLength="1" class="s253" d="M1196,338 1196,353 1197,358 1199,360 1198,368 1202,391 1202,399 1208,408 1209,414 1211,414 1222,430 1222,432 1227,434 1227,436 1255,461 1269,472 1275,475 1278,475 1285,448 1295,437 1292,436 1290,437"/>
+<path pathLength="1" class="s254" d="M1208,447 1217,455"/>
+<path pathLength="1" class="s255" d="M1212,457 1210,459 1214,458 1217,459 1220,458 1222,460 1223,460 1222,459"/>
+<path pathLength="1" class="s256" d="M1215,460 1206,466 1206,468 1210,470 1210,472 1207,473 1204,472 1204,468 1200,471 1198,470 1205,462"/>
+<path pathLength="1" class="s254" d="M1227,464 1229,464 1232,467 1235,467"/>
+<path pathLength="1" class="s257" d="M1252,465 1270,488"/>
+<path pathLength="1" class="s258" d="M1317,468 1313,468 1298,474 1295,474 1295,471"/>
+<path pathLength="1" class="s254" d="M1194,474 1196,476 1200,474"/>
+<path pathLength="1" class="s253" d="M1212,481 1210,483 1210,486 1207,489 1205,497 1207,504 1211,507 1216,508 1217,513 1212,517 1211,522 1206,530 1205,536 1196,544 1192,551"/>
+<path pathLength="1" class="s254" d="M1191,497 1196,506"/>
+<path pathLength="1" class="s256" d="M1223,529 1229,528 1264,540"/>
+<path pathLength="1" class="s254" d="M1271,532 1266,531 1264,529 1265,528 1264,526 1267,525 1266,528"/>
+<path pathLength="1" class="s258" d="M1215,534 1209,539 1207,539 1189,557"/>
+<path pathLength="1" class="s254" d="M1269,542 1278,544 1284,551"/>
+<path pathLength="1" class="s258" d="M1211,573 1207,572 1212,577 1224,579"/>
+<path pathLength="1" class="s257" d="M1178,582 1178,585 1180,585 1187,592 1190,598 1197,597"/>
+<path pathLength="1" class="s257" d="M1221,464 1215,465 1210,469 1209,466 1211,467"/>
+<path pathLength="1" class="s258" d="M1233,519 1250,525 1258,526 1264,530"/>
+<path pathLength="1" class="s259" d="M1488,514 1479,516 1474,520"/>
+<path pathLength="1" class="s260" d="M1118,517 1112,533 1108,534 1109,530"/>
+<path pathLength="1" class="s261" d="M1059,617 1058,623 1060,624 1064,646 1064,653 1066,655 1071,673 1078,720 1080,723 1084,740 1087,745 1087,750 1090,756 1090,760 1092,762 1098,790 1096,802 1096,816 1092,824 1092,828 1089,833 1088,840"/>
+<path pathLength="1" class="s259" d="M1321,652 1327,665 1330,678 1334,679"/>
+<path pathLength="1" class="s262" d="M1052,655 1052,661 1055,665 1058,676 1061,680 1064,695"/>
+<path pathLength="1" class="s260" d="M1065,697 1065,703 1068,709 1067,715"/>
+<path pathLength="1" class="s263" d="M1106,788 1103,800 1100,799"/>
+<path pathLength="1" class="s263" d="M1052,832 1052,834 1054,835 1051,838 1051,848"/>
+<path pathLength="1" class="s261" d="M1180,873 1171,874 1167,888 1161,893 1144,894 1135,893 1109,897 1105,901 1105,905 1128,900"/>
+<path pathLength="1" class="s260" d="M1028,591 1023,602 1014,611 1015,616 1011,618 1013,614 1013,613 1012,614"/>
+<path pathLength="1" class="s264" d="M1323,467 1319,467 1317,469 1313,487 1309,488 1308,490 1304,488 1298,488 1295,491 1292,491"/>
+<path pathLength="1" class="s265" d="M1501,479 1511,484 1515,488 1515,490 1519,494 1524,504 1527,506 1527,508"/>
+<path pathLength="1" class="s266" d="M1361,504 1358,507 1351,508 1350,512 1347,513"/>
+<path pathLength="1" class="s265" d="M1109,510 1108,515 1106,517 1105,522 1099,534"/>
+<path pathLength="1" class="s265" d="M1089,531 1088,528 1090,528 1099,516 1098,510 1100,510 1100,512"/>
+<path pathLength="1" class="s267" d="M1109,535 1106,540 1106,546 1103,549 1103,557"/>
+<path pathLength="1" class="s268" d="M1112,536 1118,530 1120,531 1120,536 1113,549 1111,560 1125,553"/>
+<path pathLength="1" class="s267" d="M1301,546 1310,547 1318,550 1323,550 1322,547 1324,548"/>
+<path pathLength="1" class="s267" d="M1096,568 1105,561 1109,553"/>
+<path pathLength="1" class="s264" d="M1162,609 1160,609 1160,602 1158,598 1158,591 1156,586 1156,580 1159,578"/>
+<path pathLength="1" class="s267" d="M1234,674 1227,695 1230,696"/>
+<path pathLength="1" class="s265" d="M1272,689 1259,707"/>
+<path pathLength="1" class="s265" d="M1452,694 1452,700 1448,705 1446,705 1444,700 1445,698"/>
+<path pathLength="1" class="s264" d="M1127,723 1113,742 1112,747 1108,753 1108,756 1104,760 1100,769"/>
+<path pathLength="1" class="s264" d="M1391,726 1393,725 1398,713 1397,709 1400,704 1402,694 1404,691"/>
+<path pathLength="1" class="s268" d="M1216,741 1217,759 1232,790 1250,813 1255,842 1259,853 1260,861 1262,863 1265,873 1267,874 1276,892 1276,895 1282,901 1282,903 1294,914 1314,927 1318,931 1319,936"/>
+<path pathLength="1" class="s265" d="M1080,754 1080,758 1083,763 1085,782"/>
+<path pathLength="1" class="s268" d="M1014,764 1018,777 1018,784 1020,785 1020,789 1025,801 1028,827"/>
+<path pathLength="1" class="s265" d="M1476,784 1476,779 1458,781"/>
+<path pathLength="1" class="s266" d="M1209,804 1212,809 1212,813 1208,818 1210,817"/>
+<path pathLength="1" class="s268" d="M1213,841 1212,834 1217,812 1217,761 1218,761"/>
+<path pathLength="1" class="s265" d="M1102,851 1103,869 1106,869 1108,867 1109,867 1108,868"/>
+<path pathLength="1" class="s267" d="M1112,916 1101,927 1102,930 1099,933 1099,935 1098,936 1096,935 1100,930 1098,931"/>
+<path pathLength="1" class="s269" d="M1304 546Q1364 554 1393 580L1353 635 1319 602"/>
+<path pathLength="1" class="s270" d="M1114,474 1111,476 1106,486 1103,489 1103,491 1096,499 1095,503 1090,508 1090,510 1083,520 1071,533 1071,535 1057,549 1053,555 1027,581 1034,573"/>
+<path pathLength="1" class="s271" d="M1325,480 1326,481 1323,484 1323,491 1331,489 1331,486"/>
+<path pathLength="1" class="s271" d="M1421,487 1419,488 1419,490 1422,492 1425,492 1427,495 1417,494 1408,490"/>
+<path pathLength="1" class="s271" d="M1365,488 1368,491 1368,493 1366,493 1361,498 1354,498 1352,496 1341,492"/>
+<path pathLength="1" class="s271" d="M1038,498 1026,503 1010,513"/>
+<path pathLength="1" class="s270" d="M1055,501 1047,514 1045,521 1027,541 1020,541 1021,547 1016,547 1015,545 1016,543 1019,546"/>
+<path pathLength="1" class="s271" d="M1028,511 1008,522"/>
+<path pathLength="1" class="s272" d="M1303,586 1305,591 1305,601"/>
+<path pathLength="1" class="s273" d="M1231,593 1211,603 1175,613 1170,616 1160,626 1160,628"/>
+<path pathLength="1" class="s273" d="M1160,610 1157,622 1157,628 1161,632 1168,633 1169,635 1146,659 1136,671 1134,674 1135,674"/>
+<path pathLength="1" class="s274" d="M1221,631 1222,636 1208,659 1209,662 1206,671"/>
+<path pathLength="1" class="s272" d="M1423,655 1423,661 1420,664 1417,670 1418,670"/>
+<path pathLength="1" class="s273" d="M1365,689 1376,685 1380,682 1385,684 1395,685 1396,687 1394,693 1396,693 1396,695 1392,700 1390,709 1391,713"/>
+<path pathLength="1" class="s271" d="M1197,692 1189,687 1205,663 1207,662"/>
+<path pathLength="1" class="s273" d="M1166,715 1179,699 1180,694 1183,690 1183,687 1149,685 1147,683 1148,678 1140,680 1131,680 1132,673 1130,670 1125,652 1121,624 1121,594 1125,574 1127,572 1127,571 1126,572"/>
+<path pathLength="1" class="s275" d="M1067,733 1070,736 1070,741 1072,743 1074,741 1074,739 1071,738"/>
+<path pathLength="1" class="s275" d="M1016,782 1017,785 1013,792 1007,814"/>
+<path pathLength="1" class="s273" d="M1214,845 1216,852 1213,853 1178,852 1177,850 1177,847 1179,845 1178,840 1182,824 1184,807 1183,776 1175,756 1164,739 1163,735 1151,716 1145,703 1142,700 1136,687 1135,681"/>
+<path pathLength="1" class="s275" d="M1324,852 1332,870"/>
+<path pathLength="1" class="s275" d="M1046,873 1046,878 1041,893 1042,896"/>
+<path pathLength="1" class="s275" d="M1206,873 1231,874"/>
+<path pathLength="1" class="s272" d="M1251,876 1267,878"/>
+<path pathLength="1" class="s275" d="M1125,902 1125,904 1117,911 1115,915 1113,915 1113,913 1117,909 1114,911"/>
+<path pathLength="1" class="s275" d="M1215,904 1216,910 1213,923"/>
+<path pathLength="1" class="s275" d="M1098,914 1085,928"/>
+<path pathLength="1" class="s276" d="M1242,921 1241,937"/>
+<path pathLength="1" class="s271" d="M1022,684 1019,691 1004,708 1004,710"/>
+<path pathLength="1" class="s277" d="M1440,479 1437,484 1433,484 1433,487 1446,487 1453,485 1454,488 1445,492 1439,493 1431,490"/>
+<path pathLength="1" class="s278" d="M1124,488 1122,490 1118,501 1113,508 1109,521"/>
+<path pathLength="1" class="s279" d="M1057,489 1053,490 1048,497 1048,500 1046,503 1050,504 1051,502"/>
+<path pathLength="1" class="s279" d="M1116,491 1122,483 1121,485 1122,488 1114,497 1113,501 1114,506"/>
+<path pathLength="1" class="s277" d="M1041,496 1043,496 1043,498 1021,526 1021,528 1009,540 1007,540 1001,545 999,545 998,547 981,556"/>
+<path pathLength="1" class="s280" d="M1331,533 1329,538 1326,541 1325,544 1326,548 1324,550 1326,552 1334,553 1336,555 1347,558"/>
+<path pathLength="1" class="s279" d="M1085,539 1066,558"/>
+<path pathLength="1" class="s278" d="M1093,561 1091,570 1093,570 1097,566 1100,558 1100,554 1102,551"/>
+<path pathLength="1" class="s279" d="M1161,591 1161,593 1165,597 1165,604 1162,611"/>
+<path pathLength="1" class="s279" d="M1328,632 1331,638 1331,641 1334,644 1334,647 1336,648 1336,651"/>
+<path pathLength="1" class="s278" d="M1312,664 1313,669 1320,671 1329,677"/>
+<path pathLength="1" class="s281" d="M1269,681 1271,687 1273,689 1274,689 1273,687 1276,687 1275,688"/>
+<path pathLength="1" class="s278" d="M1223,696 1224,702 1218,708 1213,708 1210,704 1210,700"/>
+<path pathLength="1" class="s281" d="M1100,725 1087,742"/>
+<path pathLength="1" class="s281" d="M1078,729 1078,733 1081,737 1083,745"/>
+<path pathLength="1" class="s279" d="M1206,746 1211,750 1212,753 1212,758 1208,762 1211,760"/>
+<path pathLength="1" class="s280" d="M1441,790 1461,793 1477,799"/>
+<path pathLength="1" class="s278" d="M1511,839 1512,829 1519,818"/>
+<path pathLength="1" class="s281" d="M1098,859 1099,860 1098,864 1095,867 1097,874"/>
+<path pathLength="1" class="s277" d="M1192,897 1186,895 1176,897 1172,896 1151,897 1149,901 1146,903 1146,906 1138,916 1128,936 1125,934 1129,930 1128,927 1138,914 1138,912 1144,903"/>
+<path pathLength="1" class="s282" d="M1237,898 1248,900 1246,905 1246,910 1244,912 1245,916 1244,936"/>
+<path pathLength="1" class="s279" d="M1046,568 1036,577 1037,578 1036,580 1034,580 1033,578 1041,571"/>
+<path pathLength="1" class="s283" d="M1470,439 1470,443 1472,445 1472,450 1475,457 1476,466 1480,473 1479,475 1483,484 1483,488 1491,492 1510,511 1514,518 1521,540 1525,548 1529,552"/>
+<path pathLength="1" class="s284" d="M1355,467 1364,476 1364,478 1367,478 1368,486 1373,486 1375,488 1382,487 1382,485 1373,483"/>
+<path pathLength="1" class="s285" d="M1492,514 1498,514 1498,516 1503,518 1514,530"/>
+<path pathLength="1" class="s285" d="M1350,523 1347,526 1344,535 1351,532"/>
+<path pathLength="1" class="s286" d="M1106,525 1103,533 1095,541 1088,555"/>
+<path pathLength="1" class="s287" d="M1343,535 1338,544 1338,547 1341,546"/>
+<path pathLength="1" class="s285" d="M1187,544 1184,546 1178,547 1175,551 1172,551 1169,549 1164,550 1165,558"/>
+<path pathLength="1" class="s285" d="M1144,563 1131,570 1128,570 1128,567 1130,564"/>
+<path pathLength="1" class="s286" d="M1257,594 1256,597 1258,605 1258,613"/>
+<path pathLength="1" class="s285" d="M1320,606 1323,606 1336,615 1343,622 1345,622 1349,626 1351,631"/>
+<path pathLength="1" class="s288" d="M1032,616 1020,638 1005,653"/>
+<path pathLength="1" class="s289" d="M1218,621 1208,638"/>
+<path pathLength="1" class="s286" d="M1340,636 1349,644 1355,646 1358,650"/>
+<path pathLength="1" class="s286" d="M1048,682 1047,674 1049,665 1051,662"/>
+<path pathLength="1" class="s286" d="M1204,697 1207,701 1201,718"/>
+<path pathLength="1" class="s285" d="M1376,706 1379,684"/>
+<path pathLength="1" class="s286" d="M1113,815 1115,825 1120,831 1117,837"/>
+<path pathLength="1" class="s285" d="M1205,858 1205,873 1209,876 1220,876"/>
+<path pathLength="1" class="s283" d="M1068,862 1057,881 1055,887 1056,894 1059,900 1075,915 1085,918 1089,918 1094,913 1093,915"/>
+<path pathLength="1" class="s284" d="M1203,893 1203,896 1217,897 1223,896 1229,897 1233,901 1236,901 1236,898 1231,898"/>
+<path pathLength="1" class="s284" d="M1173,898 1160,921 1154,937"/>
+<path pathLength="1" class="s284" d="M1249,900 1250,899 1262,900 1266,901 1269,904 1271,917 1274,923 1275,937"/>
+<path pathLength="1" class="s285" d="M1074,916 1072,928 1073,929 1076,927 1077,927 1076,928"/>
+<path pathLength="1" class="s285" d="M1087,530 1068,550"/>
+<path pathLength="1" class="s287" d="M1118,531 1119,533 1109,543 1111,540"/>
+<path pathLength="1" class="s287" d="M1229,621 1224,633"/>
+<path pathLength="1" class="s286" d="M1446,706 1443,709"/>
+<path pathLength="1" class="s290" d="M1323,479 1327,481 1327,484 1332,484 1331,485 1335,487 1342,494 1343,499 1336,499"/>
+<path pathLength="1" class="s291" d="M1381,496 1372,498 1363,498 1363,497"/>
+<path pathLength="1" class="s292" d="M1346,509 1349,509 1345,498"/>
+<path pathLength="1" class="s293" d="M1355,513 1350,522 1355,524 1355,529 1350,534 1350,536"/>
+<path pathLength="1" class="s294" d="M1344,515 1341,518 1342,521 1339,521 1339,518 1340,518 1341,519 1340,520"/>
+<path pathLength="1" class="s291" d="M1033,519 1030,524 1030,526 1032,526 1038,519 1038,514 1039,514"/>
+<path pathLength="1" class="s293" d="M1134,520 1122,540"/>
+<path pathLength="1" class="s294" d="M1339,522 1332,531 1332,533 1334,533 1333,531"/>
+<path pathLength="1" class="s295" d="M1445,541 1426,560 1424,565 1421,567 1421,570 1412,582 1408,592 1403,599 1391,623 1392,628"/>
+<path pathLength="1" class="s291" d="M1307,563 1317,566 1322,570 1329,572"/>
+<path pathLength="1" class="s291" d="M1290,586 1292,597 1292,608"/>
+<path pathLength="1" class="s295" d="M1318,609 1320,632 1324,640 1327,653 1334,666 1334,669 1338,674 1339,681 1335,679 1335,675"/>
+<path pathLength="1" class="s291" d="M1189,635 1177,647 1177,651 1175,651 1176,649"/>
+<path pathLength="1" class="s293" d="M1159,668 1173,654"/>
+<path pathLength="1" class="s295" d="M1340,680 1354,683 1361,690 1364,690 1363,691 1366,694 1366,696 1374,704 1376,709 1378,709 1379,714 1385,726 1386,732 1388,734 1387,738 1392,757 1402,762 1408,762 1419,771 1421,771 1435,785 1439,787 1439,789 1446,798 1446,800 1451,805 1451,807 1482,838 1488,840 1490,836"/>
+<path pathLength="1" class="s293" d="M1217,737 1218,726 1224,711"/>
+<path pathLength="1" class="s293" d="M1455,784 1457,783 1457,781 1453,781 1439,785"/>
+<path pathLength="1" class="s290" d="M1251,815 1253,815 1267,829 1267,831 1280,843 1281,849"/>
+<path pathLength="1" class="s291" d="M1194,858 1198,857 1214,858"/>
+<path pathLength="1" class="s295" d="M1145,871 1145,869 1140,864 1139,856 1142,850 1148,844 1153,843 1158,845 1161,848 1163,862 1158,868 1160,867"/>
+<path pathLength="1" class="s293" d="M1106,899 1085,904 1078,909"/>
+<path pathLength="1" class="s291" d="M1293,915 1295,923 1298,926 1300,932 1300,936 1298,937 1296,925"/>
+<path pathLength="1" class="s294" d="M1111,918 1111,920 1102,929 1107,925"/>
+<path pathLength="1" class="s291" d="M1045,576 1031,589 1031,592 1028,595 1025,602"/>
+<path pathLength="1" class="s296" d="M1155,427 1154,431 1151,434 1149,434 1148,443 1141,453 1140,461 1142,464 1139,466 1137,480 1135,488 1133,490 1130,504 1121,516 1118,516 1119,508 1123,502 1129,482 1137,472"/>
+<path pathLength="1" class="s297" d="M1497,475 1498,483 1506,502"/>
+<path pathLength="1" class="s298" d="M1066,484 1064,484 1063,487 1058,487 1058,489 1060,488"/>
+<path pathLength="1" class="s299" d="M1322,492 1323,505 1327,504 1331,509 1345,510 1346,514 1344,514 1344,512"/>
+<path pathLength="1" class="s300" d="M1471,521 1467,523 1466,526 1460,527 1447,540 1453,533"/>
+<path pathLength="1" class="s301" d="M1089,538 1089,541 1086,545 1080,562 1073,571 1074,573 1068,579 1067,583 1074,581 1083,569 1083,566 1089,559 1091,559 1091,557"/>
+<path pathLength="1" class="s298" d="M1074,558 1068,571 1066,571 1066,569"/>
+<path pathLength="1" class="s296" d="M1408,607 1404,627 1397,644 1397,654 1394,656 1394,659 1392,661 1405,687 1404,689 1406,692"/>
+<path pathLength="1" class="s297" d="M1209,610 1198,612 1189,616 1184,616 1180,620 1182,617"/>
+<path pathLength="1" class="s300" d="M1192,636 1194,632 1198,632 1197,629 1208,617"/>
+<path pathLength="1" class="s297" d="M1033,669 1031,678 1032,687"/>
+<path pathLength="1" class="s298" d="M1286,672 1288,677 1293,673 1295,673 1293,676 1291,676"/>
+<path pathLength="1" class="s298" d="M1049,687 1050,698 1049,703"/>
+<path pathLength="1" class="s302" d="M1227,696 1226,708 1228,711"/>
+<path pathLength="1" class="s298" d="M1258,698 1263,694 1266,694 1270,690"/>
+<path pathLength="1" class="s299" d="M1486,830 1487,828 1482,821 1472,811 1459,806 1455,806"/>
+<path pathLength="1" class="s300" d="M1080,840 1080,846 1068,861 1070,863"/>
+<path pathLength="1" class="s299" d="M1232,842 1231,844 1228,842 1225,848 1225,852 1258,855"/>
+<path pathLength="1" class="s297" d="M1014,546 1010,551 1011,554 1013,554 1012,551 1014,553 1019,549"/>
+<path pathLength="1" class="s302" d="M1161,860 1161,862 1155,868 1146,869"/>
+<path pathLength="1" class="s303" d="M1294,463 1293,467 1294,475 1292,477 1291,489 1291,521 1293,535 1300,546 1303,556 1305,582 1313,584 1317,588 1319,609 1321,609 1329,619 1344,632 1354,636 1367,621 1369,613 1388,593 1392,584 1392,581 1384,574 1382,574 1371,567 1349,559 1347,557 1348,552 1361,527 1367,519 1367,517 1381,501 1381,499 1379,499 1371,503 1360,502"/>
+<path pathLength="1" class="s304" d="M1363,478 1359,480 1361,487 1357,493 1347,492"/>
+<path pathLength="1" class="s305" d="M1074,479 1072,482 1069,482 1064,487 1064,490 1061,493 1052,511 1052,515 1038,532"/>
+<path pathLength="1" class="s304" d="M1029,527 1027,531 1023,534 1024,538 1022,540 1022,536"/>
+<path pathLength="1" class="s306" d="M1127,551 1133,548 1140,547 1152,553 1157,554 1159,557 1152,561 1146,562 1141,561"/>
+<path pathLength="1" class="s303" d="M1182,565 1182,567 1176,573 1176,575 1182,576 1184,575 1183,572 1185,574 1188,572 1183,583 1189,584 1200,579 1206,572 1206,570 1210,566 1212,566 1216,561 1218,561 1220,570 1225,576 1225,579 1229,582 1230,588 1234,595 1234,600 1230,607 1230,616 1235,640 1234,659 1236,682 1234,697 1237,712 1239,713 1237,715"/>
+<path pathLength="1" class="s304" d="M1375,637 1383,646 1391,661"/>
+<path pathLength="1" class="s307" d="M1389,711 1388,724 1391,728 1388,733"/>
+<path pathLength="1" class="s307" d="M1046,755 1050,769 1063,788"/>
+<path pathLength="1" class="s308" d="M1166,776 1161,772 1157,772 1152,777 1152,779"/>
+<path pathLength="1" class="s307" d="M1218,892 1203,892 1204,879 1206,876"/>
+<path pathLength="1" class="s305" d="M1095,513 1085,525 1085,527 1061,553 1062,557 1059,557 1049,567 1047,567 1055,560"/>
+<path pathLength="1" class="s304" d="M1179,564 1178,566 1164,573 1162,576"/>
+<path pathLength="1" class="s307" d="M1032,579 1033,581 1032,583 1031,583 1032,582 1031,580 1022,589 1020,589 1020,587 1022,588"/>
+<path pathLength="1" class="s303" d="M1157,769 1164,769 1169,774 1171,778 1170,789 1164,794 1155,794 1150,789 1148,783 1149,776 1156,770"/>
+<path pathLength="1" class="s309" d="M1128,508 1128,513 1125,523"/>
+<path pathLength="1" class="s310" d="M1090,570 1088,573 1076,579"/>
+<path pathLength="1" class="s311" d="M1231,601 1225,607 1220,618"/>
+<path pathLength="1" class="s311" d="M1288,634 1290,650"/>
+<path pathLength="1" class="s312" d="M1280,689 1281,697 1277,698 1279,694"/>
+<path pathLength="1" class="s310" d="M1422,754 1422,757 1411,762"/>
+<path pathLength="1" class="s313" d="M1397,757 1418,732 1430,721"/>
+<path pathLength="1" class="s310" d="M1064,790 1091,824"/>
+<path pathLength="1" class="s311" d="M1220,855 1235,856"/>
+<path pathLength="1" class="s312" d="M1193,865 1191,865 1190,858 1176,858 1176,854 1177,853 1177,854"/>
+<path pathLength="1" class="s310" d="M1202,896 1194,896 1187,906 1186,911"/>
+<path pathLength="1" class="s313" d="M1235,713 1227,722 1223,730 1219,743 1219,748 1218,748"/>
+</g></svg>
