@@ -133,16 +133,29 @@
     pointer-events: none;
   }
 
-  /* 只在画面留白的一侧羽化边缘，让纸纹延伸到超宽屏和平板。 */
-  @media (min-aspect-ratio: 16/9) {
-    #yilena-intro span {
-      mask-image: linear-gradient(to right, transparent, black 3% 97%, transparent);
+  /* 正文继续加载和布局。上色完成后提前恢复绘制，给淡出留出准备时间。 */
+  html[data-yilena-intro] #yilena-intro.drawing ~ [data-app-shell] {
+    opacity: 0;
+  }
+
+  /* 用静态边缘覆盖留白接缝，避免把每一帧的 SVG 和晕染一起送入全屏遮罩。 */
+  #yilena-intro span::after {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  @media (aspect-ratio > 16/9) {
+    #yilena-intro span::after {
+      content: '';
+      background: linear-gradient(to right, #fff6ea, transparent 3% 97%, #fff6ea);
     }
   }
 
-  @media (orientation: landscape) and (max-aspect-ratio: 169/100) {
-    #yilena-intro span {
-      mask-image: linear-gradient(transparent, black 4% 95%, transparent);
+  @media (orientation: landscape) and (aspect-ratio < 169/100) {
+    #yilena-intro span::after {
+      content: '';
+      background: linear-gradient(#fff6ea, transparent 4% 95%, #fff6ea);
     }
   }
 
@@ -168,6 +181,10 @@
 
   #yilena-intro img:last-child {
     opacity: 0;
+  }
+
+  /* 完成上色后释放遮罩，淡出时只需合成完整彩稿。 */
+  html[data-yilena-intro] #yilena-intro img:last-child {
     /* 前三处落色，随后在圆日、字标和花枝附近补色。 */
     --edge: var(--yilena-wash);
     --late: calc(var(--edge) - 18%);
