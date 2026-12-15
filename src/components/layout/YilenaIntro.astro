@@ -16,16 +16,7 @@
     const root = document.documentElement;
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const orientation = matchMedia('(orientation: portrait)');
-    const sessionKey = 'yilena-intro-seen';
-    if (root.dataset.motion !== 'lively' || reduced.matches || root.classList.contains('motion-off')) return;
-
-    try {
-      if (sessionStorage.getItem(sessionKey)) return;
-      sessionStorage.setItem(sessionKey, '1');
-    } catch {
-      // 禁用存储时无法保证只播一次，直接进入博客。
-      return;
-    }
+    if (!root.hasAttribute('data-yilena-intro')) return;
 
     const [sketch, color] = intro.querySelectorAll('img');
     const assets = orientation.matches ? '/intro/portrait' : '/intro/landscape';
@@ -46,7 +37,13 @@
       clearTimeout(timeout);
       cancelAnimationFrame(frame);
       controller.abort();
+      revealPage();
       intro.remove();
+    }
+
+    /** 完成上色后还原页面主题，留出完整插画停留的时间准备淡出。 */
+    function revealPage() {
+      root.removeAttribute('data-yilena-intro');
     }
 
     /** 收到键盘事件时，让 Esc 和键盘导航立即回到正文。 */
@@ -61,6 +58,11 @@
       intro.classList.add('drawing');
     }
 
+    if (reduced.matches) {
+      dismiss();
+      return;
+    }
+    color.addEventListener('animationend', revealPage, options);
     intro.addEventListener('click', dismiss, options);
     /** 晕染开始时若彩稿仍未加载，结束播放，避免半途突然切成彩色。 */
     color.addEventListener('animationstart', function checkColor() {
@@ -95,8 +97,10 @@
     position: fixed;
     inset: 0;
     z-index: 2147483100;
-    width: 100%;
-    height: 100%;
+    width: 100vw;
+    height: 100dvh;
+    min-height: 100%;
+    appearance: none;
     display: block;
     overflow: hidden;
     padding: 0;

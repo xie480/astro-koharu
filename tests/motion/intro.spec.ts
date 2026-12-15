@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test';
 const intro = '#yilena-intro';
 
 test('首次访问只绘制当前方向的插画，退出后刷新不重播', async ({ page, isMobile }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
   const requests: string[] = [];
   // 只计入插画资源，避免把页面上的其他图片当作重播。
   page.on('request', (request) => {
@@ -12,6 +13,7 @@ test('首次访问只绘制当前方向的插画，退出后刷新不重播', as
   await page.goto('/', { waitUntil: 'commit' });
   const overlay = page.locator(intro);
   await expect(overlay).toHaveClass(/drawing/);
+  await expect(page.locator('html')).toHaveCSS('background-color', 'rgb(255, 246, 234)');
   // 从画框的淡出动画读取完整时长，排除网络加载和浏览器启动耗时。
   const endTime = await overlay.evaluate((element) => element.getAnimations()[0].effect?.getComputedTiming().endTime);
   expect(endTime).toBe(3000);
@@ -21,9 +23,12 @@ test('首次访问只绘制当前方向的插画，退出后刷新不重播', as
   const viewport = page.viewportSize();
   if (!frame || !viewport) throw new Error('无法读取启动画框或视口尺寸');
   const [left, right] = isMobile ? [154 / 941, 808 / 941] : [82 / 1672, 827 / 1672];
+  const paper = await overlay.boundingBox();
+  expect(paper).toEqual({ x: 0, y: 0, ...viewport });
   expect(frame.x + frame.width * left).toBeGreaterThan(0);
   expect(frame.x + frame.width * right).toBeLessThan(viewport.width);
   await expect(overlay).toHaveCount(0);
+  await expect(page.locator('html[data-yilena-intro]')).toHaveCount(0);
   const art = isMobile ? 'portrait' : 'landscape';
   expect(requests.sort()).toEqual([`/intro/${art}.svg`, `/intro/${art}.webp`]);
 
@@ -40,6 +45,7 @@ test('触屏点击或 Esc 可立即结束动画', async ({ page, isMobile }) => 
   else await page.keyboard.press('Escape');
   await expect(overlay).toHaveCount(0, { timeout: 800 });
   await expect(page.locator('main')).toBeVisible();
+  await expect(page.locator('html[data-yilena-intro]')).toHaveCount(0);
 });
 
 test('减少动态效果时不请求启动插画', async ({ page }) => {
@@ -55,4 +61,5 @@ test('线稿加载失败时立即移除遮罩', async ({ page }) => {
   await page.goto('/', { waitUntil: 'commit' });
   await expect(page.locator('main')).toBeVisible();
   await expect(page.locator(intro)).toHaveCount(0);
+  await expect(page.locator('html[data-yilena-intro]')).toHaveCount(0);
 });

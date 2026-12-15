@@ -58,6 +58,29 @@ const isPostPage = stripLocaleFromPath(Astro.url.pathname).startsWith('/post/');
     <Tooltips interactive={false} />
 
     <BootScripts />
+    <!-- 编辑器也使用 BootScripts，只有挂载 AppShell 的页面才预铺启动纸面。 -->
+    <style is:inline>
+      html[data-yilena-intro] {
+        background: #fff6ea;
+        color-scheme: light;
+      }
+    </style>
+    <script is:inline>
+      /** 在正文到达前铺满视口和滚动条预留区，避免暗色主题先露出底色。 */
+      (function prepareIntro() {
+        const root = document.documentElement;
+        if (root.dataset.motion !== 'lively' || root.classList.contains('motion-off')) return;
+        const sessionKey = 'yilena-intro-seen';
+        try {
+          if (sessionStorage.getItem(sessionKey)) return;
+          sessionStorage.setItem(sessionKey, '1');
+        } catch {
+          // 无法保证只播放一次时保留原主题，直接进入博客。
+          return;
+        }
+        root.setAttribute('data-yilena-intro', '');
+      })();
+    </script>
 
     <!-- 子页面可通过 slot="head" 注入额外的 head 内容（如 JSON-LD） -->
     <slot name="head" />
