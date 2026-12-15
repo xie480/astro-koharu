@@ -16,7 +16,8 @@
     const root = document.documentElement;
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const orientation = matchMedia('(orientation: portrait)');
-    if (!root.hasAttribute('data-yilena-intro')) return;
+    const sessionKey = root.dataset.yilenaIntro;
+    if (!sessionKey) return;
 
     const artwork = intro.querySelector('span');
     const [sketch, color] = artwork.querySelectorAll('img');
@@ -26,41 +27,65 @@
     const assets = orientation.matches ? '/intro/portrait' : '/intro/landscape';
     const controller = new AbortController();
     const options = { signal: controller.signal };
-    const paperLimit = 650;
+    const fallbackDelay = 650;
+    const loadLimit = 3200;
     const playbackLimit = 3200;
+    let fallbackTimer;
     let timeout;
-    /** 首帧到达后只启动一种素材，避免冷启动时提前消耗时间线。 */
-    const frame = requestAnimationFrame(function startArtwork() {
-      timeout = setTimeout(dismiss, paperLimit);
-      if (!useFilm) {
-        sketch.src = assets + '.svg';
+
+    /** 只在开始绘制或用户主动跳过时记住选择，网络超时后刷新仍可重试。 */
+    function remember() {
+      try {
+        sessionStorage.setItem(sessionKey, '1');
+      } catch {
+        // 隐私设置可能允许读取却禁止写入，不阻断当前页面。
         return;
       }
+    }
 
+    /** 取消仍在回源的视频请求，避免与已选中的插画争用带宽。 */
+    function releaseFilm() {
+      if (!film.isConnected) return;
+      film.remove();
+      film.removeAttribute('src');
+      film.load();
+    }
+
+    /** 视频首帧较慢时并行请求原画，保留先就绪的一条时间线。 */
+    function loadIllustration() {
+      if (sketch.hasAttribute('src')) return;
+      color.src = assets + '.webp';
+      sketch.src = assets + '.svg';
+    }
+
+    /** 视频不可用时立即启用插画，已经开播则直接放行正文。 */
+    function filmFailed() {
+      if (!film.isConnected) return;
+      releaseFilm();
+      if (sketch.isConnected) loadIllustration();
+      else dismiss();
+    }
+
+    /** 提前发起视频请求，不用等待页面下一次绘制。 */
+    function loadFilm() {
+      fallbackTimer = setTimeout(loadIllustration, fallbackDelay);
       film.muted = true;
       film.playsInline = true;
       film.disablePictureInPicture = true;
       film.addEventListener('playing', draw, { ...options, once: true });
       film.addEventListener('ended', revealPage, options);
-      film.addEventListener('error', dismiss, options);
-      artwork.replaceChildren(film);
+      film.addEventListener('error', filmFailed, options);
+      artwork.prepend(film);
       film.src = assets + '.webm';
-      // 自动播放被浏览器拦截时直接放行正文。
-      film.play().catch(function skipBlockedPlayback() {
-        // 主动跳过时 load() 也会中止播放，不要再清理下一页。
-        if (!controller.signal.aborted) dismiss();
-      });
-    });
+      film.play().catch(filmFailed);
+    }
 
     /** 结束本次播放并释放监听，不修改页面焦点、滚动或路由状态。 */
     function dismiss() {
       clearTimeout(timeout);
-      cancelAnimationFrame(frame);
+      clearTimeout(fallbackTimer);
       controller.abort();
-      if (film.hasAttribute('src')) {
-        film.removeAttribute('src');
-        film.load();
-      }
+      releaseFilm();
       root.removeAttribute('data-yilena-intro');
       intro.remove();
     }
@@ -70,13 +95,29 @@
       intro.classList.add('painted');
     }
 
+    /** 用户主动跳过后，本标签页不再重复展示。 */
+    function skipIntro() {
+      remember();
+      dismiss();
+    }
+
     /** 收到键盘事件时，让 Esc 和键盘导航立即回到正文。 */
     function skip(event) {
-      if (event.key === 'Escape' || event.key === 'Tab') dismiss();
+      if (event.key === 'Escape' || event.key === 'Tab') skipIntro();
     }
 
     /** 从视频开始播放或线稿就绪时统一启动三秒退出时间线。 */
-    function draw() {
+    function draw(event) {
+      // 两个加载事件可能已在同一轮任务中排队，迟到的资源不得重启退出计时。
+      if (!event.target.isConnected) return;
+      clearTimeout(fallbackTimer);
+      if (event.target === film) {
+        sketch.remove();
+        color.remove();
+      } else {
+        releaseFilm();
+      }
+      remember();
       clearTimeout(timeout);
       timeout = setTimeout(dismiss, playbackLimit);
       root.dataset.yilenaIntro = 'playing';
@@ -88,7 +129,7 @@
       return;
     }
     color.addEventListener('animationend', revealPage, options);
-    intro.addEventListener('click', dismiss, options);
+    intro.addEventListener('click', skipIntro, options);
     /** 晕染开始时若彩稿仍未加载，结束播放，避免半途突然切成彩色。 */
     color.addEventListener('animationstart', function checkColor() {
       if (!color.complete || !color.naturalWidth) dismiss();
@@ -104,10 +145,16 @@
     orientation.addEventListener('change', dismiss, options);
     reduced.addEventListener('change', dismiss, options);
     sketch.addEventListener('load', draw, options);
-    sketch.addEventListener('error', dismiss, options);
-    color.addEventListener('error', dismiss, options);
-    if (!useFilm) color.src = assets + '.webp';
+    /** 已经选中视频时，迟到的插画错误与当前播放无关。 */
+    function illustrationFailed() {
+      if (sketch.isConnected) dismiss();
+    }
+    sketch.addEventListener('error', illustrationFailed, options);
+    color.addEventListener('error', illustrationFailed, options);
     intro.hidden = false;
+    timeout = setTimeout(dismiss, loadLimit);
+    if (useFilm) loadFilm();
+    else loadIllustration();
   })();
 </script>
 
@@ -132,6 +179,24 @@
     border: 0;
     cursor: pointer;
     background: linear-gradient(#fff9ef99, #fff9ef99), #fff6ea url('/intro/paper.webp');
+  }
+
+  /* 首帧等待较久时显示一笔淡墨，实际起笔后立即让出画面。 */
+  #yilena-intro:not(.drawing)::before {
+    content: '';
+    display: block;
+    margin: auto;
+    width: 64px;
+    height: 2px;
+    border-radius: 50%;
+    background: #a45955;
+    opacity: 0;
+    animation: yilena-wait 1.1s ease-in-out 450ms infinite alternate;
+  }
+
+  @keyframes yilena-wait {
+    from { opacity: 0; transform: scaleX(0.2); }
+    to { opacity: 0.6; transform: scaleX(1); }
   }
 
   #yilena-intro span {

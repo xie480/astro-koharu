@@ -66,3 +66,35 @@ test('线稿或预渲染动画加载失败时立即移除遮罩', async ({ page 
   await expect(page.locator(intro)).toHaveCount(0);
   await expect(page.locator('html[data-yilena-intro]')).toHaveCount(0);
 });
+
+test('冷缓存首帧超过 650ms 仍可播放，横屏视频停滞时改用线稿', async ({ page, isMobile }) => {
+  // 模拟静态站首次回源，竖屏线稿晚到，横屏视频一直没有首帧。
+  await page.route('**/intro/*.{webm,svg}', async (route) => {
+    if (route.request().url().endsWith('.webm')) return;
+    await new Promise((resolve) => setTimeout(resolve, 900));
+    await route.continue();
+  });
+  await page.goto('/', { waitUntil: 'commit' });
+  const overlay = page.locator(intro);
+  await expect(overlay).toHaveClass(/drawing/);
+  await expect(overlay.locator('img').first()).toHaveAttribute(
+    'src',
+    isMobile ? '/intro/portrait.svg' : '/intro/landscape.svg',
+  );
+  await expect(overlay.locator('video')).toHaveCount(0);
+  await expect(overlay).toHaveClass(/painted/);
+  await expect(overlay).toHaveCount(0);
+});
+
+test('素材超时后释放页面，刷新可重新尝试', async ({ page }) => {
+  // 故意挂起两种启动素材，确保退出计时不依赖网络事件。
+  await page.route('**/intro/*.{webm,svg}', () => undefined);
+  await page.goto('/', { waitUntil: 'commit' });
+  const overlay = page.locator(intro);
+  await expect(overlay).toBeVisible();
+  await expect(overlay).toHaveCount(0, { timeout: 4500 });
+  await expect(page.locator('main')).toBeVisible();
+  await page.unrouteAll();
+  await page.reload({ waitUntil: 'commit' });
+  await expect(overlay).toHaveClass(/drawing/);
+});

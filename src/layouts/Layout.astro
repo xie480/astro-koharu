@@ -73,12 +73,12 @@ const isPostPage = stripLocaleFromPath(Astro.url.pathname).startsWith('/post/');
         const sessionKey = 'yilena-intro-seen';
         try {
           if (sessionStorage.getItem(sessionKey)) return;
-          sessionStorage.setItem(sessionKey, '1');
         } catch {
           // 无法保证只播放一次时保留原主题，直接进入博客。
           return;
         }
-        root.setAttribute('data-yilena-intro', '');
+        // 仅传递待记录的键，素材未到达时不能算作已经播放。
+        root.dataset.yilenaIntro = sessionKey;
       })();
     </script>
 
