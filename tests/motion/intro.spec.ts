@@ -27,6 +27,9 @@ test('首次访问只绘制当前方向的插画，退出后刷新不重播', as
   expect(paper).toEqual({ x: 0, y: 0, ...viewport });
   expect(frame.x + frame.width * left).toBeGreaterThan(0);
   expect(frame.x + frame.width * right).toBeLessThan(viewport.width);
+  // 彩稿停留时，根背景仍须覆盖滚动条预留区，直到画框开始淡出。
+  await page.waitForFunction(() => document.querySelector('#yilena-intro.painted') !== null);
+  await expect(page.locator('html')).toHaveCSS('background-color', 'rgb(255, 246, 234)');
   await expect(overlay).toHaveCount(0);
   await expect(page.locator('html[data-yilena-intro]')).toHaveCount(0);
   const art = isMobile ? 'portrait' : 'landscape';

@@ -37,13 +37,13 @@
       clearTimeout(timeout);
       cancelAnimationFrame(frame);
       controller.abort();
-      revealPage();
+      root.removeAttribute('data-yilena-intro');
       intro.remove();
     }
 
-    /** 完成上色后还原页面主题，留出完整插画停留的时间准备淡出。 */
+    /** 只恢复正文绘制。滚动条预留区必须与插画一起淡出。 */
     function revealPage() {
-      root.removeAttribute('data-yilena-intro');
+      intro.classList.add('painted');
     }
 
     /** 收到键盘事件时，让 Esc 和键盘导航立即回到正文。 */
@@ -55,6 +55,7 @@
     function draw() {
       clearTimeout(timeout);
       timeout = setTimeout(dismiss, playbackLimit);
+      root.dataset.yilenaIntro = 'playing';
       intro.classList.add('drawing');
     }
 
@@ -134,7 +135,7 @@
   }
 
   /* 正文继续加载和布局。上色完成后提前恢复绘制，给淡出留出准备时间。 */
-  html[data-yilena-intro] #yilena-intro.drawing ~ [data-app-shell] {
+  #yilena-intro.drawing:not(.painted) ~ [data-app-shell] {
     opacity: 0;
   }
 
@@ -184,7 +185,7 @@
   }
 
   /* 完成上色后释放遮罩，淡出时只需合成完整彩稿。 */
-  html[data-yilena-intro] #yilena-intro img:last-child {
+  #yilena-intro:not(.painted) img:last-child {
     /* 前三处落色，随后在圆日、字标和花枝附近补色。 */
     --edge: var(--yilena-wash);
     --late: calc(var(--edge) - 18%);
@@ -201,8 +202,18 @@
     animation: yilena-bloom 800ms linear 1500ms forwards;
   }
 
+  /* 固定定位元素覆盖不到系统滚动条。让根背景和画框共用同一条退出时间线。 */
+  html[data-yilena-intro='playing'] {
+    --intro-exit-delay: 2680ms;
+    animation: yilena-gutter var(--dur-base) var(--ease-out-quart) var(--intro-exit-delay) forwards;
+  }
+
   #yilena-intro.drawing {
-    animation: yilena-exit var(--dur-base) var(--ease-out-quart) 2680ms forwards;
+    animation: yilena-exit var(--dur-base) var(--ease-out-quart) var(--intro-exit-delay) forwards;
+  }
+
+  @keyframes yilena-gutter {
+    to { background-color: var(--gradient-bg-start); }
   }
 
   @keyframes yilena-bloom {
