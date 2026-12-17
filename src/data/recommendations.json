@@ -1488,5 +1488,31 @@
     "tags": ["恐怖", "心理", "解谜", "剧情", "冒险"],
     "addedAt": "2026-11-14",
     "order": 125
+  },
+  {
+    "id": "novel-054",
+    "title": "마약 소꿉친구가 되었다",
+    "category": "小说",
+    "demo": false,
+    "author": "무시야",
+    "description": "注射药物后的心理描写很细腻，也准确呈现出混乱的心理状态。可惜中后期有些用力过猛，结局为了落到 HE 显得生硬，部分逻辑也难以自洽；主角二人之外的角色同样缺少塑造。",
+    "url": "https://novelpia.com/novel/72761",
+    "rating": 8,
+    "tags": ["纯爱", "致郁", "青梅竹马"],
+    "addedAt": "2026-12-17",
+    "order": 126
+  },
+  {
+    "id": "novel-053",
+    "title": "계모가 키운 백설공주",
+    "category": "小说",
+    "demo": false,
+    "author": "강지갑",
+    "description": "前期的育儿剧情很有看点，但中期开始有些失衡，整体节奏也没能稳住。除主角三人外，其他角色基本没有得到充分塑造。",
+    "url": "https://novelpia.com/novel/203739",
+    "rating": 7,
+    "tags": ["百合", "育儿"],
+    "addedAt": "2026-12-17",
+    "order": 127
   }
 ]
