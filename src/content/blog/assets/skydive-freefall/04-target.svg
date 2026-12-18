@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" width="900" height="440" role="img" aria-labelledby="title desc" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-weight="600" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">窗口挪动后，旧坐标还准吗？</title>
+  <desc id="desc">搜索框下移后，重查 AX 引用能定位新位置。旧像素坐标若校验失败，就放弃点击。</desc>
+  <defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#172e46"/></marker></defs>
+  <rect x="1" y="1" width="898" height="438" rx="22" fill="#fffaf0" stroke="#dfd9cb" stroke-width="2"/>
+  <text x="38" y="58" font-size="34" fill="#172e46" text-anchor="start">窗口挪动后，旧坐标还准吗？</text>
+  <text x="860" y="55" font-size="19" fill="#00766c" text-anchor="end">FREEFALL   /   04</text>
+  <path d="M38 84H862" stroke="#172e46" stroke-width="2" fill="none" />
+  <rect x="52" y="125" width="356" height="194" rx="12" fill="#fff" stroke="#172e46" stroke-width="2"/>
+  <path d="M52 164h356" stroke="#172e46" stroke-width="3" fill="none" />
+  <text x="230" y="153" font-size="23" fill="#172e46" text-anchor="middle">规划时</text>
+  <rect x="76" y="180" width="308" height="52" rx="8" fill="#b5efda" stroke="#00766c" stroke-width="2"/>
+  <text x="156" y="215" font-size="24" fill="#00766c" text-anchor="middle">搜索</text>
+  <path d="M308 206l34 18-14 4 6 15-9 4-7-15-10 10Z" stroke="#fff" stroke-width="2" fill="#172e46" />
+  <text x="230" y="371" font-size="25" fill="#172e46" text-anchor="middle">记录控件引用和坐标</text>
+  <rect x="492" y="125" width="356" height="194" rx="12" fill="#fff" stroke="#172e46" stroke-width="2"/>
+  <path d="M492 164h356" stroke="#172e46" stroke-width="3" fill="none" />
+  <text x="670" y="153" font-size="23" fill="#172e46" text-anchor="middle">执行前</text>
+  <rect x="516" y="180" width="308" height="52" rx="8" fill="#ffdbca" stroke="#b23c27" stroke-width="2"/>
+  <rect x="516" y="248" width="308" height="52" rx="8" fill="#b5efda" stroke="#00766c" stroke-width="2"/>
+  <text x="596" y="283" font-size="24" fill="#00766c" text-anchor="middle">搜索</text>
+  <path d="M748 206l34 18-14 4 6 15-9 4-7-15-10 10Z" stroke="#fff" stroke-width="2" fill="#172e46" />
+  <text x="596" y="215" font-size="22" fill="#b23c27" text-anchor="middle">新提示条</text>
+  <path d="M717 213v58" stroke="#172e46" stroke-width="3" fill="none" marker-end="url(#tip)"/>
+  <text x="670" y="371" font-size="25" fill="#172e46" text-anchor="middle">AX 重查 → 找到新位置</text>
+  <text x="670" y="407" font-size="23" fill="#b23c27" text-anchor="middle">旧坐标失效 → 停止点击</text>
+</svg>

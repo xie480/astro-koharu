@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" width="900" height="440" role="img" aria-labelledby="title desc" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-weight="600" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">同一张桌面，三种操作路径</title>
+  <desc id="desc">固定命令可走规则匹配，复杂任务按轮规划，实时对话使用 Live 并发收发。</desc>
+  <defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#172e46"/></marker></defs>
+  <rect x="1" y="1" width="898" height="438" rx="22" fill="#fffaf0" stroke="#dfd9cb" stroke-width="2"/>
+  <text x="38" y="58" font-size="34" fill="#172e46" text-anchor="start">同一张桌面，三种操作路径</text>
+  <text x="860" y="55" font-size="19" fill="#00766c" text-anchor="end">FREEFALL   /   01</text>
+  <path d="M38 84H862" stroke="#172e46" stroke-width="2" fill="none" />
+  <rect x="40" y="116" width="224" height="60" rx="12" fill="#fff" stroke="#172e46" stroke-width="2"/>
+  <text x="152" y="155" font-size="26" fill="#172e46" text-anchor="middle">往下滚</text>
+  <path d="M276 146h68" stroke="#172e46" stroke-width="3" fill="none" marker-end="url(#tip)"/>
+  <rect x="358" y="116" width="158" height="60" rx="12" fill="#b5efda" stroke="#172e46" stroke-width="2"/>
+  <text x="437" y="155" font-size="26" fill="#172e46" text-anchor="middle">Instant</text>
+  <text x="700" y="155" font-size="26" fill="#172e46" text-anchor="middle">命中规则，省去规划</text>
+  <rect x="40" y="206" width="224" height="60" rx="12" fill="#fff" stroke="#172e46" stroke-width="2"/>
+  <text x="152" y="245" font-size="26" fill="#172e46" text-anchor="middle">搜索 Freefall</text>
+  <path d="M276 236h68" stroke="#172e46" stroke-width="3" fill="none" marker-end="url(#tip)"/>
+  <rect x="358" y="206" width="158" height="60" rx="12" fill="#d7e6ff" stroke="#172e46" stroke-width="2"/>
+  <text x="437" y="245" font-size="26" fill="#172e46" text-anchor="middle">Planner</text>
+  <text x="700" y="245" font-size="26" fill="#172e46" text-anchor="middle">逐行检查，依次执行</text>
+  <rect x="40" y="296" width="224" height="60" rx="12" fill="#fff" stroke="#172e46" stroke-width="2"/>
+  <text x="152" y="335" font-size="26" fill="#172e46" text-anchor="middle">等等，换个词</text>
+  <path d="M276 326h68" stroke="#172e46" stroke-width="3" fill="none" marker-end="url(#tip)"/>
+  <rect x="358" y="296" width="158" height="60" rx="12" fill="#ffdbca" stroke="#172e46" stroke-width="2"/>
+  <text x="437" y="335" font-size="26" fill="#172e46" text-anchor="middle">Live</text>
+  <text x="700" y="335" font-size="26" fill="#172e46" text-anchor="middle">持续收听，允许打断</text>
+  <text x="450" y="407" font-size="24" fill="#00766c" text-anchor="middle">三种场景各走一条路，真正动手前都要过安全检查。</text>
+</svg>

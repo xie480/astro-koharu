@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" width="900" height="440" role="img" aria-labelledby="title desc" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-weight="600" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">画面没变，就少传一帧</title>
+  <desc id="desc">FrameGate 跳过静止画面。窗口变化时发送完整 JPEG 和变化区域信息，Brain 从 FrameRing 取近帧。</desc>
+  <defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#172e46"/></marker></defs>
+  <rect x="1" y="1" width="898" height="438" rx="22" fill="#fffaf0" stroke="#dfd9cb" stroke-width="2"/>
+  <text x="38" y="58" font-size="34" fill="#172e46" text-anchor="start">画面没变，就少传一帧</text>
+  <text x="860" y="55" font-size="19" fill="#00766c" text-anchor="end">FREEFALL   /   02</text>
+  <path d="M38 84H862" stroke="#172e46" stroke-width="2" fill="none" />
+  <rect x="44" y="131" width="170" height="122" rx="12" fill="#fff" stroke="#172e46" stroke-width="2"/>
+  <path d="M44 159h170" stroke="#172e46" stroke-width="3" fill="none" />
+  <path d="M60 145h1m12 0h1m12 0h1" stroke="#00766c" stroke-width="7" fill="none" />
+  <path d="M64 182h115m-115 21h76m-76 21h108" stroke="#9fb2c5" stroke-width="7" fill="none" />
+  <text x="129" y="295" font-size="25" fill="#00766c" text-anchor="middle">基线帧</text>
+  <rect x="258" y="131" width="170" height="122" rx="12" fill="#fff" stroke="#172e46" stroke-width="2"/>
+  <path d="M258 159h170" stroke="#172e46" stroke-width="3" fill="none" />
+  <path d="M274 145h1m12 0h1m12 0h1" stroke="#00766c" stroke-width="7" fill="none" />
+  <path d="M278 182h115m-115 21h76m-76 21h108" stroke="#9fb2c5" stroke-width="7" fill="none" />
+  <text x="343" y="295" font-size="25" fill="#b23c27" text-anchor="middle">静止</text>
+  <rect x="472" y="131" width="170" height="122" rx="12" fill="#fff" stroke="#172e46" stroke-width="2"/>
+  <path d="M472 159h170" stroke="#172e46" stroke-width="3" fill="none" />
+  <path d="M488 145h1m12 0h1m12 0h1" stroke="#00766c" stroke-width="7" fill="none" />
+  <path d="M492 182h115m-115 21h76m-76 21h108" stroke="#9fb2c5" stroke-width="7" fill="none" />
+  <rect x="537" y="188" width="88" height="46" rx="6" fill="#b5efda" stroke="#00766c" stroke-width="2"/>
+  <text x="557" y="295" font-size="25" fill="#00766c" text-anchor="middle">局部变化</text>
+  <path d="M654 191h48" stroke="#172e46" stroke-width="3" fill="none" marker-end="url(#tip)"/>
+  <rect x="742" y="130" width="106" height="89" rx="8" fill="#d7e6ff" stroke="#172e46" stroke-width="2"/>
+  <rect x="732" y="142" width="106" height="89" rx="8" fill="#d7e6ff" stroke="#172e46" stroke-width="2"/>
+  <rect x="722" y="154" width="106" height="89" rx="8" fill="#b5efda" stroke="#172e46" stroke-width="2"/>
+  <text x="782" y="295" font-size="23" fill="#172e46" text-anchor="middle">FrameRing</text>
+  <path d="M46 329H854" stroke="#b8c1bf" stroke-width="2" fill="none" />
+  <text x="450" y="390" font-size="25" fill="#172e46" text-anchor="middle">变化区域用来标注位置，传输的通常仍是完整 JPEG。</text>
+</svg>

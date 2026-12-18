@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" width="900" height="440" role="img" aria-labelledby="title desc" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-weight="600" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">喊停时，哪些动作还拦得住？</title>
+  <desc id="desc">Live 收到打断信号后可停止后续派发并清空排队语音，已交给系统的点击无法撤回。</desc>
+  <defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#172e46"/></marker></defs>
+  <rect x="1" y="1" width="898" height="438" rx="22" fill="#fffaf0" stroke="#dfd9cb" stroke-width="2"/>
+  <text x="38" y="58" font-size="34" fill="#172e46" text-anchor="start">喊停时，哪些动作还拦得住？</text>
+  <text x="860" y="55" font-size="19" fill="#00766c" text-anchor="end">FREEFALL   /   05</text>
+  <path d="M38 84H862" stroke="#172e46" stroke-width="2" fill="none" />
+  <path d="M64 153v8" stroke="#00766c" stroke-width="5" fill="none" />
+  <path d="M74 145v24" stroke="#00766c" stroke-width="5" fill="none" />
+  <path d="M84 133v48" stroke="#00766c" stroke-width="5" fill="none" />
+  <path d="M94 147v20" stroke="#00766c" stroke-width="5" fill="none" />
+  <path d="M104 126v62" stroke="#00766c" stroke-width="5" fill="none" />
+  <path d="M114 140v34" stroke="#00766c" stroke-width="5" fill="none" />
+  <path d="M124 152v10" stroke="#00766c" stroke-width="5" fill="none" />
+  <path d="M134 148v18" stroke="#00766c" stroke-width="5" fill="none" />
+  <path d="M144 135v44" stroke="#00766c" stroke-width="5" fill="none" />
+  <path d="M154 151v12" stroke="#00766c" stroke-width="5" fill="none" />
+  <path d="M164 153v8" stroke="#00766c" stroke-width="5" fill="none" />
+  <path d="M174 145v24" stroke="#00766c" stroke-width="5" fill="none" />
+  <path d="M184 133v48" stroke="#00766c" stroke-width="5" fill="none" />
+  <path d="M194 147v20" stroke="#00766c" stroke-width="5" fill="none" />
+  <path d="M204 126v62" stroke="#00766c" stroke-width="5" fill="none" />
+  <path d="M214 140v34" stroke="#00766c" stroke-width="5" fill="none" />
+  <path d="M224 152v10" stroke="#00766c" stroke-width="5" fill="none" />
+  <path d="M234 148v18" stroke="#00766c" stroke-width="5" fill="none" />
+  <path d="M244 135v44" stroke="#00766c" stroke-width="5" fill="none" />
+  <path d="M254 151v12" stroke="#00766c" stroke-width="5" fill="none" />
+  <path d="M264 153v8" stroke="#00766c" stroke-width="5" fill="none" />
+  <path d="M274 145v24" stroke="#00766c" stroke-width="5" fill="none" />
+  <path d="M284 133v48" stroke="#00766c" stroke-width="5" fill="none" />
+  <path d="M294 147v20" stroke="#00766c" stroke-width="5" fill="none" />
+  <path d="M304 126v62" stroke="#00766c" stroke-width="5" fill="none" />
+  <path d="M314 140v34" stroke="#00766c" stroke-width="5" fill="none" />
+  <path d="M324 152v10" stroke="#00766c" stroke-width="5" fill="none" />
+  <text x="438" y="166" font-size="28" fill="#b23c27" text-anchor="middle">“先别点”</text>
+  <path d="M540 107V358" stroke="#b23c27" stroke-width="4" fill="none" />
+  <text x="692" y="165" font-size="26" fill="#b23c27" text-anchor="middle">收到打断信号</text>
+  <path d="M58 218H842" stroke="#172e46" stroke-width="3" fill="none" marker-end="url(#tip)"/>
+  <rect x="55" y="262" width="195" height="60" rx="12" fill="#b5efda" stroke="#172e46" stroke-width="2"/>
+  <text x="152.5" y="301" font-size="26" fill="#172e46" text-anchor="middle">点击已发出</text>
+  <rect x="292" y="262" width="195" height="60" rx="12" fill="#fff" stroke="#172e46" stroke-width="2"/>
+  <text x="389.5" y="301" font-size="26" fill="#172e46" text-anchor="middle">等待回执</text>
+  <rect x="584" y="262" width="252" height="60" rx="12" fill="#ffdbca" stroke="#172e46" stroke-width="2"/>
+  <text x="710" y="301" font-size="26" fill="#172e46" text-anchor="middle">后续动作待派发</text>
+  <path d="M697 208l20 20m-20 0 20-20" stroke="#b23c27" stroke-width="6" fill="none" />
+  <text x="270" y="392" font-size="25" fill="#00766c" text-anchor="middle">已交给系统的点击无法撤回</text>
+  <text x="708" y="392" font-size="23" fill="#b23c27" text-anchor="middle">停止派发，清空待播语音</text>
+</svg>

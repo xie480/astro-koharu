@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" width="900" height="440" role="img" aria-labelledby="title desc" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-weight="600" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">下一行还在生成，上一行已在检查</title>
+  <desc id="desc">以搜索为例，完整命令逐行交给风控。派发顺序固定，输入前要等点击的回执。</desc>
+  <defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#172e46"/></marker></defs>
+  <rect x="1" y="1" width="898" height="438" rx="22" fill="#fffaf0" stroke="#dfd9cb" stroke-width="2"/>
+  <text x="38" y="58" font-size="34" fill="#172e46" text-anchor="start">下一行还在生成，上一行已在检查</text>
+  <text x="860" y="55" font-size="19" fill="#00766c" text-anchor="end">FREEFALL   /   03</text>
+  <path d="M38 84H862" stroke="#172e46" stroke-width="2" fill="none" />
+  <text x="83" y="156" font-size="26" fill="#172e46" text-anchor="middle">生成</text>
+  <text x="83" y="241" font-size="26" fill="#172e46" text-anchor="middle">风控</text>
+  <text x="83" y="326" font-size="26" fill="#172e46" text-anchor="middle">执行</text>
+  <rect x="154" y="116" width="174" height="56" rx="7" fill="#d7e6ff" stroke="#172e46" stroke-width="2"/>
+  <text x="241" y="153" font-size="23" fill="#172e46" text-anchor="middle">点搜索框</text>
+  <path d="M328 172v29" stroke="#172e46" stroke-width="3" fill="none" />
+  <rect x="328" y="201" width="96" height="56" rx="7" fill="#ffdbca" stroke="#172e46" stroke-width="2"/>
+  <text x="376" y="238" font-size="22" fill="#172e46" text-anchor="middle">检查 1</text>
+  <path d="M424 257v29" stroke="#172e46" stroke-width="3" fill="none" />
+  <rect x="424" y="286" width="83" height="56" rx="7" fill="#b5efda" stroke="#172e46" stroke-width="2"/>
+  <text x="465" y="323" font-size="22" fill="#172e46" text-anchor="middle">点击</text>
+  <path d="M513 314h76" stroke="#172e46" stroke-width="3" fill="none" marker-end="url(#tip)"/>
+  <rect x="328" y="116" width="174" height="56" rx="7" fill="#d7e6ff" stroke="#172e46" stroke-width="2"/>
+  <text x="415" y="153" font-size="23" fill="#172e46" text-anchor="middle">输入 Freefall</text>
+  <path d="M502 172v29" stroke="#172e46" stroke-width="3" fill="none" />
+  <rect x="502" y="201" width="96" height="56" rx="7" fill="#ffdbca" stroke="#172e46" stroke-width="2"/>
+  <text x="550" y="238" font-size="22" fill="#172e46" text-anchor="middle">检查 2</text>
+  <path d="M598 257v29" stroke="#172e46" stroke-width="3" fill="none" />
+  <rect x="598" y="286" width="83" height="56" rx="7" fill="#b5efda" stroke="#172e46" stroke-width="2"/>
+  <text x="639" y="323" font-size="22" fill="#172e46" text-anchor="middle">输入</text>
+  <path d="M687 314h76" stroke="#172e46" stroke-width="3" fill="none" marker-end="url(#tip)"/>
+  <rect x="502" y="116" width="174" height="56" rx="7" fill="#d7e6ff" stroke="#172e46" stroke-width="2"/>
+  <text x="589" y="153" font-size="23" fill="#172e46" text-anchor="middle">回车</text>
+  <path d="M676 172v29" stroke="#172e46" stroke-width="3" fill="none" />
+  <rect x="676" y="201" width="96" height="56" rx="7" fill="#ffdbca" stroke="#172e46" stroke-width="2"/>
+  <text x="724" y="238" font-size="22" fill="#172e46" text-anchor="middle">检查 3</text>
+  <path d="M772 257v29" stroke="#172e46" stroke-width="3" fill="none" />
+  <rect x="772" y="286" width="83" height="56" rx="7" fill="#b5efda" stroke="#172e46" stroke-width="2"/>
+  <text x="813" y="323" font-size="22" fill="#172e46" text-anchor="middle">回车</text>
+  <text x="150" y="397" font-size="21" fill="#00766c" text-anchor="middle">示意图，非实测耗时</text>
+  <path d="M288 390H789" stroke="#172e46" stroke-width="3" fill="none" marker-end="url(#tip)"/>
+  <text x="832" y="397" font-size="21" fill="#172e46" text-anchor="middle">时间</text>
+</svg>
