@@ -84,6 +84,15 @@ const isPostPage = stripLocaleFromPath(Astro.url.pathname).startsWith('/post/');
         }
         // 仅传递待记录的键，素材未到达时不能算作已经播放。
         root.dataset.yilenaIntro = sessionKey;
+        // 在正文和样式表到达前开始缓冲，交给启动组件复用同一个解码器和请求。
+        const film = document.createElement('video');
+        if (matchMedia('(orientation: landscape)').matches && film.canPlayType('video/webm; codecs="vp9"')) {
+          film.muted = true;
+          film.playsInline = true;
+          film.preload = 'auto';
+          film.src = '/intro/landscape.webm';
+          window.yilenaIntroFilm = film;
+        }
       })();
     </script>
 
