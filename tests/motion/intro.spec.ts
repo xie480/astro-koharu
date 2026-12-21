@@ -34,9 +34,7 @@ test('首次访问只绘制当前方向的插画，退出后刷新不重播', as
   await expect(overlay).toHaveClass(/drawing/);
   if (!isMobile) await page.clock.resume();
   await expect(page.locator('html')).toHaveCSS('background-color', 'rgb(255, 246, 234)');
-  // 从画框的淡出动画读取完整时长，排除网络加载和浏览器启动耗时。
-  const endTime = await overlay.evaluate((element) => element.getAnimations()[0].effect?.getComputedTiming().endTime);
-  expect(endTime).toBe(3000);
+  const started = await page.evaluate(() => performance.now());
   await expect(page.locator('main')).toBeAttached();
   // 字标左右边界来自两张原图，防止超宽画框从左边缘开始布局而截断末尾。
   const frame = await overlay.locator('span').boundingBox();
@@ -52,18 +50,24 @@ test('首次访问只绘制当前方向的插画，退出后刷新不重播', as
   await expect(page.locator('html')).toHaveCSS('background-color', 'rgb(255, 246, 234)');
   await expect(overlay).toHaveCount(0);
   await expect(page.locator('html[data-yilena-intro]')).toHaveCount(0);
+  expect((await page.evaluate(() => performance.now())) - started).toBeGreaterThan(2500);
   const expected = isMobile ? ['/intro/portrait.svg', '/intro/portrait.webp'] : ['/intro/landscape.webm'];
   expect([...requests].sort()).toEqual(expected);
   await expectNoReplay(page, requests);
 });
 
-test('触屏点击或 Esc 可立即结束动画', async ({ page, isMobile }) => {
+test('触屏点击、Esc 和键盘导航不能提前进入正文', async ({ page, isMobile }) => {
   await page.goto('/', { waitUntil: 'commit' });
   const overlay = page.locator(intro);
   await expect(overlay).toBeVisible();
   if (isMobile) await page.touchscreen.tap(160, 240);
   else await page.keyboard.press('Escape');
-  await expect(overlay).toHaveCount(0, { timeout: 800 });
+  await page.keyboard.press('Tab');
+  await expect(overlay).toHaveClass(/drawing/);
+  expect(await overlay.evaluate((node) => node.matches(':modal'))).toBe(true);
+  expect(await page.evaluate(() => sessionStorage.getItem('yilena-intro-seen'))).toBeNull();
+  await expect(overlay).toHaveCount(0);
+  expect(await page.evaluate(() => sessionStorage.getItem('yilena-intro-seen'))).toBe('1');
   await expect(page.locator('main')).toBeVisible();
   await expect(page.locator('html[data-yilena-intro]')).toHaveCount(0);
 });
@@ -112,7 +116,7 @@ test('素材超时后释放页面，刷新可重新尝试', async ({ page }) => 
   await page.goto('/', { waitUntil: 'commit' });
   const overlay = page.locator(intro);
   await expect(overlay).toBeVisible();
-  await expect(overlay).toHaveCount(0, { timeout: 4500 });
+  await expect(overlay).toHaveCount(0, { timeout: 9500 });
   await expect(page.locator('main')).toBeVisible();
   await page.unrouteAll();
   await page.reload({ waitUntil: 'commit' });
@@ -177,7 +181,7 @@ test('会话存储可读但配额已满时首访和刷新都不播放', async ({
   await expectNoReplay(page, requests);
 });
 
-for (const action of ['跳过', '超时']) {
+for (const action of ['减少动效', '超时']) {
   test(`备用图片加载中${action}会取消两张图片的下载`, async ({ page, isMobile }) => {
     test.skip(isMobile, '仅横屏存在并行请求');
     const cancelled: string[] = [];
@@ -192,9 +196,22 @@ for (const action of ['跳过', '超时']) {
     await pending;
     const images = await page.locator(`${intro} img`).elementHandles();
     expect(images).toHaveLength(2);
-    if (action === '跳过') await page.keyboard.press('Escape');
-    await expect(page.locator(intro)).toHaveCount(0);
+    if (action === '减少动效') await page.emulateMedia({ reducedMotion: 'reduce' });
+    await expect(page.locator(intro)).toHaveCount(0, { timeout: 9500 });
     for (const image of images) expect(await image.getAttribute('src')).toBeNull();
     await expect.poll(() => [...cancelled].sort()).toEqual(['/intro/landscape.svg', '/intro/landscape.webp']);
   });
 }
+
+test('首帧超过旧时限仍完整播放', async ({ page }) => {
+  await page.route('**/intro/*.{webm,svg}', async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 3800));
+    await route.continue();
+  });
+  await page.goto('/', { waitUntil: 'commit' });
+  const overlay = page.locator(intro);
+  await expect(overlay).toHaveClass(/drawing/, { timeout: 8200 });
+  await page.waitForFunction(() => document.querySelector('#yilena-intro.painted') !== null);
+  await expect(overlay).toHaveCount(0);
+  expect(await page.evaluate(() => sessionStorage.getItem('yilena-intro-seen'))).toBe('1');
+});
