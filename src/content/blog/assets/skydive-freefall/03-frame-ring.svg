@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 335" role="img" aria-labelledby="title desc">
+<title id="title">持续抓屏与帧缓冲</title><desc id="desc">Freefall 的观察任务与模型调度分离</desc>
+<defs><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M 32 0 H 0 V 32" fill="none" stroke="#27354d" stroke-width=".75" opacity=".55"/></pattern><marker id="arrow-cyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#22d3ee"/></marker><marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#34d399"/></marker><marker id="arrow-violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#a78bfa"/></marker><marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#fbbf24"/></marker><marker id="arrow-rose" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#fb7185"/></marker><marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#fb923c"/></marker><marker id="arrow-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8"/></marker><marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#60a5fa"/></marker></defs>
+<style>text{font-family:"Noto Sans CJK SC","Noto Sans SC","Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;letter-spacing:.15px} </style>
+<rect width="1200" height="335" rx="20" fill="#0f172a"/><rect width="1200" height="335" rx="20" fill="url(#grid)"/>
+<rect x="28" y="25" width="50" height="34" rx="8" fill="#1b344d" stroke="#426580"/><text x="53" y="48" font-size="17" font-weight="700" fill="#67e8f9" text-anchor="middle">03</text>
+<text x="92" y="49" font-size="27" font-weight="700" fill="#f8fafc">持续抓屏与帧缓冲</text>
+<text x="30" y="81" font-size="16" fill="#9baec7">Freefall 的观察任务与模型调度分离</text>
+<path d="M30 103 H1170" stroke="#34455d" stroke-width="1"/>
+<path d="M 290 201 L 333 201" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-slate)"/>
+<path d="M 578 201 L 621 201" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-slate)"/>
+<path d="M 866 201 L 909 201" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-slate)"/>
+<path d="M 743 245 L 743 296 L 1031 296 L 1031 245" fill="none" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#arrow-violet)"/>
+<rect x="45" y="157" width="245" height="88" rx="12" fill="#0f172a"/>
+<rect x="45" y="157" width="245" height="88" rx="12" fill="#164454" stroke="#22d3ee" stroke-width="1.6"/>
+<rect x="333" y="157" width="245" height="88" rx="12" fill="#0f172a"/>
+<rect x="333" y="157" width="245" height="88" rx="12" fill="#13453d" stroke="#34d399" stroke-width="1.6"/>
+<rect x="621" y="157" width="245" height="88" rx="12" fill="#0f172a"/>
+<rect x="621" y="157" width="245" height="88" rx="12" fill="#362c60" stroke="#a78bfa" stroke-width="1.6"/>
+<rect x="909" y="157" width="245" height="88" rx="12" fill="#0f172a"/>
+<rect x="909" y="157" width="245" height="88" rx="12" fill="#1e3b68" stroke="#60a5fa" stroke-width="1.6"/>
+<text x="167.5" y="196.0" font-size="21" font-weight="650" fill="#f5f7ff" text-anchor="middle">抓屏回调</text>
+<text x="167.5" y="223.0" font-size="15" font-weight="450" fill="#b6c4d8" text-anchor="middle">ScreenCaptureKit</text>
+<text x="455.5" y="196.0" font-size="21" font-weight="650" fill="#f5f7ff" text-anchor="middle">FrameGate</text>
+<text x="455.5" y="223.0" font-size="15" font-weight="450" fill="#b6c4d8" text-anchor="middle">筛掉静止画面</text>
+<text x="743.5" y="196.0" font-size="21" font-weight="650" fill="#f5f7ff" text-anchor="middle">FrameRing</text>
+<text x="743.5" y="223.0" font-size="15" font-weight="450" fill="#b6c4d8" text-anchor="middle">保存近期帧与时间戳</text>
+<text x="1031.5" y="196.0" font-size="21" font-weight="650" fill="#f5f7ff" text-anchor="middle">Brain / Planner</text>
+<text x="1031.5" y="223.0" font-size="15" font-weight="450" fill="#b6c4d8" text-anchor="middle">读取最近的有效帧</text>
+<text x="1029" y="272" font-size="15" font-weight="500" fill="#60a5fa" text-anchor="middle">也可等待动作后的新帧</text></svg>

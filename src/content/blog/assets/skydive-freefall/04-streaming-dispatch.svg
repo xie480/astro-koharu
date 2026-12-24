@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 515" role="img" aria-labelledby="title desc">
+<title id="title">流式命令的执行流水线</title><desc id="desc">生成、解析与评估可重叠；实际桌面操作按依赖顺序派发</desc>
+<defs><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M 32 0 H 0 V 32" fill="none" stroke="#27354d" stroke-width=".75" opacity=".55"/></pattern><marker id="arrow-cyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#22d3ee"/></marker><marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#34d399"/></marker><marker id="arrow-violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#a78bfa"/></marker><marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#fbbf24"/></marker><marker id="arrow-rose" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#fb7185"/></marker><marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#fb923c"/></marker><marker id="arrow-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8"/></marker><marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#60a5fa"/></marker></defs>
+<style>text{font-family:"Noto Sans CJK SC","Noto Sans SC","Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;letter-spacing:.15px} </style>
+<rect width="1200" height="515" rx="20" fill="#0f172a"/><rect width="1200" height="515" rx="20" fill="url(#grid)"/>
+<rect x="28" y="25" width="50" height="34" rx="8" fill="#1b344d" stroke="#426580"/><text x="53" y="48" font-size="17" font-weight="700" fill="#67e8f9" text-anchor="middle">04</text>
+<text x="92" y="49" font-size="27" font-weight="700" fill="#f8fafc">流式命令的执行流水线</text>
+<text x="30" y="81" font-size="16" fill="#9baec7">生成、解析与评估可重叠；实际桌面操作按依赖顺序派发</text>
+<path d="M30 103 H1170" stroke="#34455d" stroke-width="1"/>
+<rect x="28" y="158" width="1144" height="65" rx="10" fill="#17243a" stroke="#34455d" stroke-width="1"/>
+<rect x="28" y="241" width="1144" height="65" rx="10" fill="#17243a" stroke="#34455d" stroke-width="1"/>
+<rect x="28" y="324" width="1144" height="65" rx="10" fill="#17243a" stroke="#34455d" stroke-width="1"/>
+<rect x="28" y="407" width="1144" height="65" rx="10" fill="#17243a" stroke="#34455d" stroke-width="1"/>
+<path d="M 302 134 L 1138 134" fill="none" stroke="#94a3b8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-slate)"/>
+<path d="M 337.5 214 L 337.5 231.5 L 425.0 231.5 L 425.0 249" fill="none" stroke="#a78bfa" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-violet)"/>
+<path d="M 425.0 297 L 425.0 314.5 L 477.5 314.5 L 477.5 332" fill="none" stroke="#fb7185" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-rose)"/>
+<path d="M 477.5 380 L 477.5 397.5 L 592.5 397.5 L 592.5 415" fill="none" stroke="#60a5fa" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+<path d="M 562.5 214 L 562.5 231.5 L 650.0 231.5 L 650.0 249" fill="none" stroke="#a78bfa" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-violet)"/>
+<path d="M 650.0 297 L 650.0 314.5 L 702.5 314.5 L 702.5 332" fill="none" stroke="#fb7185" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-rose)"/>
+<path d="M 702.5 380 L 702.5 397.5 L 832.5 397.5 L 832.5 415" fill="none" stroke="#60a5fa" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+<path d="M 787.5 214 L 787.5 231.5 L 875.0 231.5 L 875.0 249" fill="none" stroke="#a78bfa" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-violet)"/>
+<path d="M 875.0 297 L 875.0 314.5 L 927.5 314.5 L 927.5 332" fill="none" stroke="#fb7185" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-rose)"/>
+<path d="M 927.5 380 L 927.5 397.5 L 1070.0 397.5 L 1070.0 415" fill="none" stroke="#60a5fa" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+<path d="M 665 439 L 760 439" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+<path d="M 905 439 L 1000 439" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+<rect x="245" y="166" width="185" height="48" rx="8" fill="#0f172a"/>
+<rect x="245" y="166" width="185" height="48" rx="8" fill="#13453d" stroke="#34d399" stroke-width="1.6"/>
+<rect x="470" y="166" width="185" height="48" rx="8" fill="#0f172a"/>
+<rect x="470" y="166" width="185" height="48" rx="8" fill="#13453d" stroke="#34d399" stroke-width="1.6"/>
+<rect x="695" y="166" width="185" height="48" rx="8" fill="#0f172a"/>
+<rect x="695" y="166" width="185" height="48" rx="8" fill="#13453d" stroke="#34d399" stroke-width="1.6"/>
+<rect x="365" y="249" width="120" height="48" rx="8" fill="#0f172a"/>
+<rect x="365" y="249" width="120" height="48" rx="8" fill="#362c60" stroke="#a78bfa" stroke-width="1.6"/>
+<rect x="590" y="249" width="120" height="48" rx="8" fill="#0f172a"/>
+<rect x="590" y="249" width="120" height="48" rx="8" fill="#362c60" stroke="#a78bfa" stroke-width="1.6"/>
+<rect x="815" y="249" width="120" height="48" rx="8" fill="#0f172a"/>
+<rect x="815" y="249" width="120" height="48" rx="8" fill="#362c60" stroke="#a78bfa" stroke-width="1.6"/>
+<rect x="410" y="332" width="135" height="48" rx="8" fill="#0f172a"/>
+<rect x="410" y="332" width="135" height="48" rx="8" fill="#4b2438" stroke="#fb7185" stroke-width="1.6"/>
+<rect x="635" y="332" width="135" height="48" rx="8" fill="#0f172a"/>
+<rect x="635" y="332" width="135" height="48" rx="8" fill="#4b2438" stroke="#fb7185" stroke-width="1.6"/>
+<rect x="860" y="332" width="135" height="48" rx="8" fill="#0f172a"/>
+<rect x="860" y="332" width="135" height="48" rx="8" fill="#4b2438" stroke="#fb7185" stroke-width="1.6"/>
+<rect x="520" y="415" width="145" height="48" rx="8" fill="#0f172a"/>
+<rect x="520" y="415" width="145" height="48" rx="8" fill="#1e3b68" stroke="#60a5fa" stroke-width="1.6"/>
+<rect x="760" y="415" width="145" height="48" rx="8" fill="#0f172a"/>
+<rect x="760" y="415" width="145" height="48" rx="8" fill="#1e3b68" stroke="#60a5fa" stroke-width="1.6"/>
+<rect x="1000" y="415" width="140" height="48" rx="8" fill="#0f172a"/>
+<rect x="1000" y="415" width="140" height="48" rx="8" fill="#1e3b68" stroke="#60a5fa" stroke-width="1.6"/>
+<text x="249" y="139" font-size="15" font-weight="600" fill="#94a3b8" text-anchor="start">时间</text>
+<text x="49" y="197" font-size="18" font-weight="600" fill="#dbeafe" text-anchor="start">模型生成</text>
+<text x="49" y="280" font-size="18" font-weight="600" fill="#dbeafe" text-anchor="start">完整命令解析</text>
+<text x="49" y="363" font-size="18" font-weight="600" fill="#dbeafe" text-anchor="start">风险评估</text>
+<text x="49" y="446" font-size="18" font-weight="600" fill="#dbeafe" text-anchor="start">Dispatcher</text>
+<text x="337.5" y="197.0" font-size="17" font-weight="650" fill="#f5f7ff" text-anchor="middle">点击搜索框</text>
+<text x="562.5" y="197.0" font-size="17" font-weight="650" fill="#f5f7ff" text-anchor="middle">输入关键词</text>
+<text x="787.5" y="197.0" font-size="17" font-weight="650" fill="#f5f7ff" text-anchor="middle">回车</text>
+<text x="425.0" y="280.0" font-size="17" font-weight="650" fill="#f5f7ff" text-anchor="middle">入队</text>
+<text x="650.0" y="280.0" font-size="17" font-weight="650" fill="#f5f7ff" text-anchor="middle">入队</text>
+<text x="875.0" y="280.0" font-size="17" font-weight="650" fill="#f5f7ff" text-anchor="middle">入队</text>
+<text x="477.5" y="363.0" font-size="17" font-weight="650" fill="#f5f7ff" text-anchor="middle">风险检查</text>
+<text x="702.5" y="363.0" font-size="17" font-weight="650" fill="#f5f7ff" text-anchor="middle">风险检查</text>
+<text x="927.5" y="363.0" font-size="17" font-weight="650" fill="#f5f7ff" text-anchor="middle">风险检查</text>
+<text x="592.5" y="446.0" font-size="17" font-weight="650" fill="#f5f7ff" text-anchor="middle">点击</text>
+<text x="832.5" y="446.0" font-size="17" font-weight="650" fill="#f5f7ff" text-anchor="middle">输入</text>
+<text x="1070.0" y="446.0" font-size="17" font-weight="650" fill="#f5f7ff" text-anchor="middle">回车</text>
+<text x="712.5" y="430" font-size="12" font-weight="500" fill="#60a5fa" text-anchor="middle">回执</text>
+<text x="952.5" y="430" font-size="12" font-weight="500" fill="#60a5fa" text-anchor="middle">回执</text>
+<text x="1170" y="493" font-size="14" font-weight="500" fill="#94a3b8" text-anchor="end">先点击，再输入，最后回车</text></svg>

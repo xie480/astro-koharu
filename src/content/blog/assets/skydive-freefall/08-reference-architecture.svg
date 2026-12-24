@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 990" role="img" aria-labelledby="title desc">
+<title id="title">实时桌面 Agent 的架构推演</title><desc id="desc">基于公开交互行为与 Freefall 模块设计整理的一种可行架构</desc>
+<defs><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M 32 0 H 0 V 32" fill="none" stroke="#27354d" stroke-width=".75" opacity=".55"/></pattern><marker id="arrow-cyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#22d3ee"/></marker><marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#34d399"/></marker><marker id="arrow-violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#a78bfa"/></marker><marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#fbbf24"/></marker><marker id="arrow-rose" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#fb7185"/></marker><marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#fb923c"/></marker><marker id="arrow-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8"/></marker><marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#60a5fa"/></marker></defs>
+<style>text{font-family:"Noto Sans CJK SC","Noto Sans SC","Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;letter-spacing:.15px} </style>
+<rect width="1200" height="990" rx="20" fill="#0f172a"/><rect width="1200" height="990" rx="20" fill="url(#grid)"/>
+<rect x="28" y="25" width="50" height="34" rx="8" fill="#1b344d" stroke="#426580"/><text x="53" y="48" font-size="17" font-weight="700" fill="#67e8f9" text-anchor="middle">08</text>
+<text x="92" y="49" font-size="27" font-weight="700" fill="#f8fafc">实时桌面 Agent 的架构推演</text>
+<text x="30" y="81" font-size="16" fill="#9baec7">基于公开交互行为与 Freefall 模块设计整理的一种可行架构</text>
+<path d="M30 103 H1170" stroke="#34455d" stroke-width="1"/>
+<rect x="252" y="125" width="650" height="346" rx="19" fill="#121d32" fill-opacity=".55" stroke="#22d3ee" stroke-opacity=".5" stroke-dasharray="7 6"/>
+<path d="M 418 232 L 418 250 L 477 250 L 477 271" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-cyan)"/>
+<path d="M 735 232 L 735 250 L 677 250 L 677 271" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-cyan)"/>
+<path d="M 577 339 L 577 380" fill="none" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-violet)"/>
+<path d="M 465 450 L 465 480 L 418 480 L 418 511" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+<path d="M 689 450 L 689 480 L 735 480 L 735 511" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-green)"/>
+<path d="M 418 584 L 418 606 L 577 606 L 577 631" fill="none" stroke="#fb923c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-orange)"/>
+<path d="M 735 584 L 735 606 L 577 606" fill="none" stroke="#fb923c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 577 693 L 577 739" fill="none" stroke="#fb923c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-orange)"/>
+<path d="M 577 805 L 577 851" fill="none" stroke="#fb7185" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-rose)"/>
+<path d="M 920 884 L 762 884" fill="none" stroke="#fb7185" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#arrow-rose)"/>
+<path d="M 392 884 L 150 884 L 150 415 L 365 415" fill="none" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#arrow-violet)"/>
+<rect x="291" y="172" width="255" height="60" rx="12" fill="#0f172a"/>
+<rect x="291" y="172" width="255" height="60" rx="12" fill="#164454" stroke="#22d3ee" stroke-width="1.6"/>
+<rect x="608" y="172" width="255" height="60" rx="12" fill="#0f172a"/>
+<rect x="608" y="172" width="255" height="60" rx="12" fill="#164454" stroke="#22d3ee" stroke-width="1.6"/>
+<rect x="392" y="271" width="370" height="68" rx="12" fill="#0f172a"/>
+<rect x="392" y="271" width="370" height="68" rx="12" fill="#362c60" stroke="#a78bfa" stroke-width="1.6"/>
+<rect x="365" y="380" width="424" height="70" rx="12" fill="#0f172a"/>
+<rect x="365" y="380" width="424" height="70" rx="12" fill="#13453d" stroke="#34d399" stroke-width="1.6"/>
+<rect x="291" y="511" width="255" height="73" rx="12" fill="#0f172a"/>
+<rect x="291" y="511" width="255" height="73" rx="12" fill="#1e3b68" stroke="#60a5fa" stroke-width="1.6"/>
+<rect x="608" y="511" width="255" height="73" rx="12" fill="#0f172a"/>
+<rect x="608" y="511" width="255" height="73" rx="12" fill="#13453d" stroke="#34d399" stroke-width="1.6"/>
+<rect x="392" y="631" width="370" height="62" rx="12" fill="#0f172a"/>
+<rect x="392" y="631" width="370" height="62" rx="12" fill="#4b3226" stroke="#fb923c" stroke-width="1.6"/>
+<rect x="392" y="739" width="370" height="66" rx="12" fill="#0f172a"/>
+<rect x="392" y="739" width="370" height="66" rx="12" fill="#4b2438" stroke="#fb7185" stroke-width="1.6"/>
+<rect x="392" y="851" width="370" height="66" rx="12" fill="#0f172a"/>
+<rect x="392" y="851" width="370" height="66" rx="12" fill="#1e3b68" stroke="#60a5fa" stroke-width="1.6"/>
+<rect x="920" y="851" width="227" height="66" rx="12" fill="#0f172a"/>
+<rect x="920" y="851" width="227" height="66" rx="12" fill="#4b2438" stroke="#fb7185" stroke-width="1.6"/>
+<text x="271" y="153" font-size="15" font-weight="600" fill="#22d3ee" text-anchor="start">感知与推理</text>
+<text x="418.5" y="209.0" font-size="22" font-weight="650" fill="#f5f7ff" text-anchor="middle">屏幕</text>
+<text x="735.5" y="209.0" font-size="22" font-weight="650" fill="#f5f7ff" text-anchor="middle">麦克风</text>
+<text x="577.0" y="300.0" font-size="22" font-weight="650" fill="#f5f7ff" text-anchor="middle">连续采集与传输</text>
+<text x="577.0" y="327.0" font-size="15" font-weight="450" fill="#b6c4d8" text-anchor="middle">视觉流 / 音频流</text>
+<text x="577.0" y="410.0" font-size="22" font-weight="650" fill="#f5f7ff" text-anchor="middle">实时多模态推理会话</text>
+<text x="577.0" y="437.0" font-size="15" font-weight="450" fill="#b6c4d8" text-anchor="middle">流式意图与工具调用</text>
+<text x="418.5" y="542.5" font-size="22" font-weight="650" fill="#f5f7ff" text-anchor="middle">目标定位</text>
+<text x="418.5" y="569.5" font-size="15" font-weight="450" fill="#b6c4d8" text-anchor="middle">简单动作</text>
+<text x="735.5" y="542.5" font-size="22" font-weight="650" fill="#f5f7ff" text-anchor="middle">多步规划器</text>
+<text x="735.5" y="569.5" font-size="15" font-weight="450" fill="#b6c4d8" text-anchor="middle">复杂任务</text>
+<text x="577.0" y="669.0" font-size="22" font-weight="650" fill="#f5f7ff" text-anchor="middle">动作队列</text>
+<text x="577.0" y="779.0" font-size="22" font-weight="650" fill="#f5f7ff" text-anchor="middle">状态检查 / 安全审核</text>
+<text x="577.0" y="879.0" font-size="22" font-weight="650" fill="#f5f7ff" text-anchor="middle">桌面执行器</text>
+<text x="577.0" y="906.0" font-size="15" font-weight="450" fill="#b6c4d8" text-anchor="middle">鼠标、键盘、操作系统接口</text>
+<text x="1033.5" y="879.0" font-size="22" font-weight="650" fill="#f5f7ff" text-anchor="middle">用户中断</text>
+<text x="1033.5" y="906.0" font-size="15" font-weight="450" fill="#b6c4d8" text-anchor="middle">抢占 / 停止</text>
+<text x="142" y="630" font-size="16" font-weight="500" fill="#a78bfa" text-anchor="end">新画面</text>
+<text x="142" y="653" font-size="16" font-weight="500" fill="#a78bfa" text-anchor="end">执行反馈</text>
+<text x="1170" y="956" font-size="14" font-weight="500" fill="#94a3b8" text-anchor="end">候选架构示意 · 非 Skydive 内部实现图</text></svg>

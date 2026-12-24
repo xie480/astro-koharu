@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 735" role="img" aria-labelledby="title desc">
+<title id="title">混合定位：无障碍优先，视觉兜底</title><desc id="desc">Freefall Resolver 的目标查找路径</desc>
+<defs><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M 32 0 H 0 V 32" fill="none" stroke="#27354d" stroke-width=".75" opacity=".55"/></pattern><marker id="arrow-cyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#22d3ee"/></marker><marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#34d399"/></marker><marker id="arrow-violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#a78bfa"/></marker><marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#fbbf24"/></marker><marker id="arrow-rose" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#fb7185"/></marker><marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#fb923c"/></marker><marker id="arrow-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8"/></marker><marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#60a5fa"/></marker></defs>
+<style>text{font-family:"Noto Sans CJK SC","Noto Sans SC","Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;letter-spacing:.15px} </style>
+<rect width="1200" height="735" rx="20" fill="#0f172a"/><rect width="1200" height="735" rx="20" fill="url(#grid)"/>
+<rect x="28" y="25" width="50" height="34" rx="8" fill="#1b344d" stroke="#426580"/><text x="53" y="48" font-size="17" font-weight="700" fill="#67e8f9" text-anchor="middle">05</text>
+<text x="92" y="49" font-size="27" font-weight="700" fill="#f8fafc">混合定位：无障碍优先，视觉兜底</text>
+<text x="30" y="81" font-size="16" fill="#9baec7">Freefall Resolver 的目标查找路径</text>
+<path d="M30 103 H1170" stroke="#34455d" stroke-width="1"/>
+<path d="M 600 190 L 600 234" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-cyan)"/>
+<path d="M 600 304 L 600 326" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-green)"/>
+<path d="M 600 446 L 600 491" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-green)"/>
+<path d="M 730 386 L 850 386" fill="none" stroke="#fb7185" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-rose)"/>
+<path d="M 994 420 L 994 491" fill="none" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-violet)"/>
+<path d="M 600 559 L 600 608" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+<path d="M 994 559 L 994 644 L 745 644" fill="none" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-violet)"/>
+<rect x="455" y="125" width="290" height="65" rx="12" fill="#0f172a"/>
+<rect x="455" y="125" width="290" height="65" rx="12" fill="#164454" stroke="#22d3ee" stroke-width="1.6"/>
+<rect x="455" y="234" width="290" height="70" rx="12" fill="#0f172a"/>
+<rect x="455" y="234" width="290" height="70" rx="12" fill="#13453d" stroke="#34d399" stroke-width="1.6"/>
+<polygon points="600,326.0 730.0,386 600,446.0 470.0,386" fill="#4d391b" stroke="#fbbf24" stroke-width="1.6"/>
+<rect x="455" y="491" width="290" height="68" rx="12" fill="#0f172a"/>
+<rect x="455" y="491" width="290" height="68" rx="12" fill="#1e3b68" stroke="#60a5fa" stroke-width="1.6"/>
+<rect x="850" y="352" width="288" height="68" rx="12" fill="#0f172a"/>
+<rect x="850" y="352" width="288" height="68" rx="12" fill="#362c60" stroke="#a78bfa" stroke-width="1.6"/>
+<rect x="850" y="491" width="288" height="68" rx="12" fill="#0f172a"/>
+<rect x="850" y="491" width="288" height="68" rx="12" fill="#362c60" stroke="#a78bfa" stroke-width="1.6"/>
+<rect x="455" y="608" width="290" height="72" rx="12" fill="#0f172a"/>
+<rect x="455" y="608" width="290" height="72" rx="12" fill="#4b3226" stroke="#fb923c" stroke-width="1.6"/>
+<text x="600.0" y="164.5" font-size="22" font-weight="650" fill="#f5f7ff" text-anchor="middle">find：搜索框</text>
+<text x="600.0" y="276.0" font-size="19" font-weight="650" fill="#f5f7ff" text-anchor="middle">查询 Accessibility 元素表</text>
+<text x="600" y="391" font-size="19" font-weight="650" fill="#f5f7ff" text-anchor="middle">匹配成功？</text>
+<text x="600.0" y="532.0" font-size="22" font-weight="650" fill="#f5f7ff" text-anchor="middle">元素所在位置</text>
+<text x="994.0" y="381.0" font-size="22" font-weight="650" fill="#f5f7ff" text-anchor="middle">视觉 Grounding</text>
+<text x="994.0" y="408.0" font-size="15" font-weight="450" fill="#b6c4d8" text-anchor="middle">定位当前图像目标</text>
+<text x="994.0" y="532.0" font-size="22" font-weight="650" fill="#f5f7ff" text-anchor="middle">图像坐标</text>
+<text x="600.0" y="651.0" font-size="22" font-weight="650" fill="#f5f7ff" text-anchor="middle">坐标映射与校验</text>
+<text x="627" y="474" font-size="15" font-weight="500" fill="#34d399" text-anchor="start">是</text>
+<text x="790" y="374" font-size="15" font-weight="500" fill="#fb7185" text-anchor="middle">否</text></svg>

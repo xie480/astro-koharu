@@ -21,189 +21,255 @@ keywords:
 draft: false
 ---
 
-# 从 Skydive 到 Freefall：桌面 Agent 是怎么边听边动的？
+# Skydive 凭什么又快又准？从 Freefall 源码推演实时桌面 Agent 的架构
 
-2026 年 12 月 14 日，OpenAI 发布了 [Skydive](https://openai.com/index/meet-skydive/)。在 ChatGPT 的 macOS 应用里，它展示了一种和过去完全不同的桌面操控节奏：屏幕画面和语音不再等一轮结束再截一张图送给模型，而是持续流向模型；动作还在执行时，系统依然在看、在听，中途随时可以改方向。配套的[安全说明](https://deploymentsafety.openai.com/gpt-6-1-terra/skydive)也提了一句，为了扛住这种实时动作，团队重写了执行连接和安全机制。
+2026 年 12 月 14 日，OpenAI [发布了 Skydive](https://openai.com/index/meet-skydive/)。它可以一边听用户说话，一边观察屏幕、操作软件。用户临时改变主意时，也可以直接打断当前操作。
 
-公告抛出了两组口径截然不同的数字。第一组测的是单段动作反应：同样用 GPT-6.1 Terra 模型，Skydive 的 Default 档和 Fastest 档从看到画面变化到点下去，分别比既有 ChatGPT Computer Use 的 GPT-6.1 Terra Fast 档快 17× 和 26×。第二组跑的是任务级基准 OSWorld 2.1：官方报告完成耗时大概是 2 分钟对 11 分钟，准确率相近。前者卡的是观察到点击这一小段，后者算的是整项任务跑完，别把 26× 当成做完整件事也快 26 倍，更别拿这两组数字去和开源项目直接比跑分。
+最让我感兴趣的是发布公告里的两组数据。在同样采用 GPT-6.1 Terra 的条件下，Skydive 的 Default 和 Fastest 档对应的动作响应速度分别达到原方案的 17 倍和 26 倍；OSWorld 2.1 的单任务耗时则从约 11 分钟缩短到了 2 分钟，准确率与原先的 Computer Use 相近。
 
-看完发布会，我脑子里最先冒出来的工程疑问其实挺朴素：大家调用的都是大模型，凭什么有的桌面 Agent 能在人还没说完话时就动起来，有的却永远卡在截图、思考、点击、再截图的循环里？OpenAI 没公开 Skydive 的模块拆分、队列、协议或帧率，我们没法从任何第三方代码里去猜它内部怎么写。好在开源项目 [Freefall](https://github.com/walidboulanouar/freefall/tree/8fc22dd0255aebf05d1aa777dd2920ebdcdd472a) 把桌面 Agent 的延迟拆解摊在了明面上。
+同一个模型，为什么换了一套 Computer Use 架构就能有这么大的速度差距？
 
-这篇拆解固定看 Freefall v0.3.0，重点落在它的原生 macOS Swift 客户端和 Python Brain。先把边界交代清楚：Freefall 跟 Skydive 没关系，既不是开源平替，也不是同一套代码。下面用来讲逻辑的三个场景只是帮着顺清代码路径，我没在实体 Mac 上重跑过交互基准，所有毫秒数都来自官方公告或者项目维护者公开的基准文档。
+OpenAI 没有公开 Skydive 的源码，但开源项目 [Freefall](https://github.com/walidboulanouar/freefall) 已经实现了类似的实时交互能力。它的普通规划模式和 Live 模式恰好提供了两个可以对照研究的实现。这里选取 Freefall v0.3.0 的[固定源码版本](https://github.com/walidboulanouar/freefall/tree/8fc22dd0255aebf05d1aa777dd2920ebdcdd472a)，从实时交互、响应速度、操作精度以及推理成本四个角度拆解这类桌面 Agent。
 
-翻完代码，你会发现 Freefall 压低延迟的思路并不花哨。它没指望换个更猛的模型硬顶，而是干脆承认不同动作压根不该挤在一条流水线上。于是系统分出了三条各自独立的路径：确定性极强的老熟人命令，直接绕过 Planner；真得看懂屏幕再动手的复合任务，就把看图、吐字、查风险、发动作在时间上错开叠起来；真要在同一个会话里边听、边看、边改主意，才另开一套持续运行的 Live 并发管线。这三条路是按场景各走各的，别把它们看成同一个模式的三个步骤。
+## Live 模式到底是什么？
 
-![固定命令可走规则匹配，复杂任务按轮规划，实时对话使用 Live 并发收发。](./assets/skydive-freefall/01-routes.svg)
+### 从截图循环到持续感知
 
-## 公共骨架：Swift 负责看和点，Brain 负责想和管
+传统 Computer Use 的基本运行方式是一轮轮调用视觉模型。用户要求在文档中查找某个词，Agent 先截屏，模型从截图里找到搜索框，执行点击后再取一张图。下一轮，模型根据新的截图判断输入框是否获得了焦点，然后继续输入文字。
 
-顺着场景往下看之前，得先摸清 Freefall 把系统切成了哪两半。在 macOS 主线上，一边是原生 Swift 客户端，一边是 Python Brain，每次会话靠一条本地 WebSocket 牵着线，本地部署默认只监听回环地址。
+![传统 Computer Use 的回合制循环](./assets/skydive-freefall/01-turn-based-loop.svg)
 
-```text
-                                本地 WebSocket
-原生桌面客户端  ── 带时间戳的 JPEG / 音频 / 元素表 ──> Python Brain
-抓屏、麦克风、  <── 动作、语音/文字、指向、确认请求 ── 理解意图、路由、规划、
-系统输入、Overlay   ── 动作回执、更新的画面 ─────────> 检查、任务状态
-                                                      │
-                                     可选：STT / Planner / Decider / Live 后端
+即使客户端抓屏很快，模型每次想知道自己的操作产生了什么结果，都需要新的观察。推理期间屏幕可能已经发生变化，但这一轮模型还在处理之前的截图。
 
-```
+Live 模式改变的是这个交互过程。按照 OpenAI 的介绍，Skydive 的屏幕画面以实时视频流形式持续送往模型，语音也直接以音频 Token 流输入。模型执行动作时仍然可以接收画面，用户在这段时间内依旧可以继续说话。
 
-这么切挺符合直觉。抓屏、收音、往操作系统里注入键鼠事件、画悬浮层，全得贴着 macOS 原生 API 走；路由、解析模型输出流、风控门控、维护任务状态机，放在 Python 里改起来快得多。按 [protocol/README.md](https://www.google.com/search?q=https://github.com/walidboulanouar/freefall/blob/8fc22dd0255aebf05d1aa777dd2920ebdcdd472a/protocol/README.md) 的规矩，控制消息、状态和执行结果走 JSON，图片和音频这类二进制数据前面拼一个 13 字节的头，用来装时间戳和帧元数据。别小看这个小包头，屏幕画面和麦克风音频挤在同一条 WebSocket 上往后端跑，没有干净的时间戳和类型标记，后面想把某一段语音和当时屏幕上的画面严丝合缝对上，或者在动作发出后精准挑出变化之后的新帧，代码很快就会写得一团糟。
+普通 Agent 的交互是间歇性的，Live 会话则维持输入与输出通道。屏幕、语音以及工具执行结果不必等到某个固定的对话回合结束，才由系统统一交给模型。
 
-聊到本地 WebSocket，很容易顺嘴误会成数据完全不出本机。代码里其实没这回事。本地 Brain 只代表客户端和调度进程之间在本机通信，音频和截图到底会不会飞到云端，全看你走哪条路径、配了哪些后端。STT、Planner、Decider 还是 Live 后端，只要挂的是外部 API，媒体或者转出来的文字该发还是得发。
+![Live 模式的持续多模态交互](./assets/skydive-freefall/02-live-multimodal.svg)
 
-先看客户端怎么当眼睛。`ScreenCapturer` 走的是 macOS 的 ScreenCaptureKit，抓到屏幕画面后按配置尺寸缩小，代码在 [Capture.swift](https://www.google.com/search?q=https://github.com/walidboulanouar/freefall/blob/8fc22dd0255aebf05d1aa777dd2920ebdcdd472a/app/Sources/FreefallClient/Capture.swift%23L585-L642)。帧抓下来并没有每次都往 Brain 硬塞，中间拦着一层 [FrameGate](https://www.google.com/search?q=https://github.com/walidboulanouar/freefall/blob/8fc22dd0255aebf05d1aa777dd2920ebdcdd472a/app/Sources/FreefallClient/FrameGate.swift%23L12-L56)。它会拿灰度抽样格跟上一张基线帧比一比，看看画面变没变、大概变在哪一片。屏幕静止的时候，它压根不重复推废帧，只留必要的心跳。你可以想象一下，用户在读一篇文档，十分钟没动鼠标，要是抓屏回调每秒六十次原封不动往 Python 进程里倒 JPEG，光编解码和序列化就能把笔记本风扇吹起飞。这里还有个很容易被写歪的细节：就算标出了变化区域元数据，客户端发出去的通常还是完整 JPEG，不是视频编码那种逐像素差分流。后面取景和做坐标映射都得认准这一帧带过来的几何信息，不然分辨率一换或者窗口一拖，鼠标准点偏。
+流式输出与全双工交互有区别。传统 LLM 也可以流式输出 Token，但典型的文本推理请求仍需先构造输入。实时交互的输入和输出都有持续运行的通道，在系统回复或执行动作的过程中，用户的新输入还能够影响接下来要做的事。
 
-光看像素还是太瞎。操作系统自己其实清楚界面上摆着哪些按钮、输入框和标签。Swift 客户端在 [ClientSession.swift](https://www.google.com/search?q=https://github.com/walidboulanouar/freefall/blob/8fc22dd0255aebf05d1aa777dd2920ebdcdd472a/app/Sources/FreefallClient/ClientSession.swift%23L1291-L1335) 里会调 macOS 的 Accessibility API，也就是常说的 AX，把可访问控件的角色、标签、位置打包成元素表，和对应画面配成对送过去。轮到模型出手的时候，Brain 能把图和元素表一块递过去。像原生文档工具、访达或者规范的网页表单，只要目标控件能用元素引用指出来，就省得视觉模型每次苦哈哈猜像素坐标。当然 AX 也有瞎的时候，遇到自绘菜单、游戏画布或者控件树写得稀烂的应用，最后还是得靠眼睛看图。至于 Private 模式，它把抓屏和元素查询锁在绑定的目标应用进程里，但协议和代码都没敢打包票说截图里的敏感信息会自动隐身，安全输入框和被遮挡区域的处理终究是产品边界，变不出魔法。
+### Freefall 如何建立 Live 会话
 
-画面和元素表穿过 WebSocket 钻进 Python Brain，会先躺进环形缓冲区 [FrameRing](https://www.google.com/search?q=https://github.com/walidboulanouar/freefall/blob/8fc22dd0255aebf05d1aa777dd2920ebdcdd472a/src/freefall/capture/ring.py)。Brain 随时能摸出最新一帧、等某个特定时间戳的帧，或者动作发出去后蹲在那里等画面变一下。这种带时间戳的短历史缓冲，让客户端抓屏和 Brain 调度彻底解了耦，谁也不用因为对方慢半拍就把自己卡住。
+Freefall 在 macOS 上由原生 Swift 客户端与 Python Brain 组成。客户端负责 ScreenCaptureKit 抓屏、麦克风采集、无障碍接口 Accessibility 查询和系统输入，Brain 则负责会话调度、模型调用以及动作检查。
 
-![FrameGate 跳过静止画面。窗口变化时发送完整 JPEG 和变化区域信息，Brain 从 FrameRing 取近帧。](./assets/skydive-freefall/02-frames.svg)
+双方通过本地 WebSocket 通信。[协议说明](https://github.com/walidboulanouar/freefall/blob/8fc22dd0255aebf05d1aa777dd2920ebdcdd472a/protocol/README.md) 将控制事件封装在包含会话、事件 ID、时间戳等字段的 JSON 中，屏幕图片和音频则采用带 13 字节头部的二进制消息。客户端与 Brain 有各自的运行节奏，模型调用也不会阻塞本地抓屏。
 
-控制面上还有个很干净的职责切分：Planner 负责看图读任务、吐出下一步或一整串动作；Decider 定义在 [decide/base.py](https://www.google.com/search?q=https://github.com/walidboulanouar/freefall/blob/8fc22dd0255aebf05d1aa777dd2920ebdcdd472a/src/freefall/decide/base.py)，专干狭义的判断题，比如这一步成没成、老计划是不是废了、这个动作风险高不高。Decider 背后既可能是远程决策接口或结构化输出模型，也可以干脆是本地启发式规则，所以千万别把它想成每点一下鼠标都得多烧两次大模型。不管指令是哪路神仙吐出来的，最后真正动键盘鼠标的都是客户端执行器，模型吐出来的文字从来不会直接拿去执行。
+进入 Live 模式后，[LiveAgent.start()](https://github.com/walidboulanouar/freefall/blob/8fc22dd0255aebf05d1aa777dd2920ebdcdd472a/src/freefall/live/agent.py) 先与实时模型后端建立连接，再分别启动三个 asyncio 任务。
 
-## 场景一：往下滚——确定性快速通道
+| 任务 | 职责 |
+| --- | --- |
+| `_audio()` | 从队列读取麦克风 PCM 音频，送往实时模型 |
+| `_frames()` | 从屏幕帧缓冲区选择新画面，按变化和活动状态控制发送频率 |
+| `_events()` | 接收模型输出、工具调用和中断事件 |
 
-设想你正在看一篇长文档，顺口说了句往下滚。放在老派回合制 Agent 里，哪怕任务简单到只剩滚轮动一下，照样得走完一套全套礼仪：等你讲完、转成字、截屏、把图和话打包甩给视觉模型、等模型想完吐出指令，最后客户端才滚一下。真正干活也就几毫秒，大头全耗在请大模型确认你要不要往下滚上了。更要命的是这种高频微操作，用户一天要说几十回，每次都干等一秒多，谁用谁抓狂。
+音频接收端通过有界队列与网络发送解耦。队列满时，`feed_audio()` 会丢弃新来的片段，避免阻塞客户端的接收循环。
 
-Freefall 的第一条路径就是专治这种大炮打蚊子的。代码里的语法示例是英文的 `scroll down`。先打个预防针：中文只是我写这篇文章用的语言，仓库里这套有限语法并不能保证你说中文也一定能命中同样的快车道。
+Freefall 默认接入 Gemini Live，也提供 OpenAI Realtime 适配器。v0.3.0 时 Live 尚处于预览阶段，OpenAI 适配器也没有完成真实 API 验证。实时模型收到连续的多模态输入后，可以调用工具，由 Brain 接管实际操作。
 
-沿着源码一路顺下去，入口链条一眼就能看穿：`Session.start() → instant.match() → start_instant() → run_instant() → instant.plan() → Brain.raw()`。
+- `find`：根据目标描述查找控件。
+- `act`：执行点击、输入或滚动等操作。
+- `check`：判断屏幕是否满足指定条件。
+- `task`：把比较长的多步骤任务委派给普通 Planner。
+- `say` 和 `draw`：在屏幕上展示文字或标注。
 
-```text
-用户输入（如 "scroll down"）
-  │
-  ▼
-Session.start()          [适用条件判断]
-  │
-  ├─ 命中有限语法 ──> instant.match() ──> start_instant() / run_instant()
-  │                                            │
-  │                                            ▼
-  │                                      instant.plan() 生成规范动作
-  │                                            │
-  │                                            ▼
-  │                                      Brain.raw() ──> 观察、模式与安全检查 ──> 客户端执行并回执
-  │
-  └─ 未命中 / 不适用 ──> 进入普通 Planner 规划路径
+Live 模型不直接持有操作系统的鼠标、键盘权限，它通过这些接口描述要做的事。Brain 负责调度工具，客户端才是实际的执行端。这样即便替换实时模型，执行层也不需要一起重写。
 
-```
+Freefall 的音频输入还存在另外两条路径。桌面端按住快捷键讲话时，`EarlyTranscriber` 可以根据短暂停顿提前开始语音转写，默认静默门槛为 250 ms，通常仍在松开快捷键后提交文本任务。Python CLI 的 `VoicePipeline` 则能根据部分语音转写提前触发意图处理。它们可以减少语音输入阶段的等待，但都不同于真正的 Live 模型会话。
 
-打开 [session.py](https://www.google.com/search?q=https://github.com/walidboulanouar/freefall/blob/8fc22dd0255aebf05d1aa777dd2920ebdcdd472a/src/freefall/server/session.py%23L1089-L1139)，`Session.start()` 在条件合适时会先把文本递给 [instant.match()](https://www.google.com/search?q=https://github.com/walidboulanouar/freefall/blob/8fc22dd0255aebf05d1aa777dd2920ebdcdd472a/src/freefall/instant.py%23L190-L366)。碰到 `scroll down` 以及部分标签页切换、缩放指令，只要撞上了白名单语法，流程立马拐进 [start_instant() / run_instant()](https://www.google.com/search?q=https://github.com/walidboulanouar/freefall/blob/8fc22dd0255aebf05d1aa777dd2920ebdcdd472a/src/freefall/server/session.py%23L1316-L1371)，由 `instant.plan()` 直接拼出规范动作，再通过 `Brain.raw()` 扔进执行通道。有些快捷方式会先瞧一眼前台或目标应用对不对，免得本来想切浏览器标签页，结果当前焦点在终端里，盲发快捷键直接把人家命令行给弄乱了；滚动动作也能跟着当前指针位置走。所以它远算不上什么放之四海而皆准的万能宏，某些任务启动方式干脆就不会拐进这条分支。
+## Skydive 如何做到超快响应？
 
-讲到这种快车道，有两个地方特别容易吹过头。头一个，不问 Planner 只省掉了规划模型请求和第一条动作生成，不代表免转写。只要你是动嘴发指令，前面的录音、端点检测和语音转写照样可能先跑一遍，音频也照样可能发去你配的转写后端。第二个，走快车道不代表跳过风控。顺着 `Brain.raw()` 往下走，系统照旧得拿到有效观察、过一遍模式限制和安全门，等客户端真执行完吐回回执。要是语法没撞上，或者话里带着得动脑筋的条件，比如往下滚到看见表格为止，它就会老老实实退回下一节的普通规划路线。
+### 把观察从串行任务中拆出去
 
-说白了，Freefall 把固定命令语法和开放自然语言理解彻底分了家。很多团队写桌面 Agent 时，习惯把用户吐出的每个字都塞给 LLM 走一遍，结果最常用的高频小动作反而卡得最让人烦躁。快速通道谈不上多聪明，但它特别诚实：能用规则秒掉的活儿，就别去打扰大模型了。
+假设 Agent 需要打开文档里的查找栏。在传统实现中，执行完快捷键，还要等待客户端重新抓屏，上传图像，然后调用模型判断查找栏有没有出现。这样一来，每次动作都可能触发一次独立的截图和推理请求。
 
-## 场景二：在文档里搜索 Freefall——让生成、检查与执行部分重叠
+Freefall 在 macOS 客户端中持续采集屏幕画面，并通过 `FrameGate` 检测画面变化。静止画面不必反复发送；有变化的帧在 Brain 中放入 `FrameRing` 环形缓冲区。Planner 可以直接拿最近的画面，也可以根据动作时间戳等待更新的帧。
 
-接下来换个没法靠正则蒙混过关的活儿。假设文档应用已经开着，界面暴露了能用的搜索框，你说：在文档里搜索 Freefall。这回系统得先认清界面长啥样、搜索框在哪、该先点还是直接打字、打完要不要敲回车，最后还得瞟一眼搜索结果到底出没出来。我们拿这个例子把链路串一遍，但没说模型每次都会吐出分毫不差的一套动作。
+![Freefall 持续抓屏与帧缓冲](./assets/skydive-freefall/03-frame-ring.svg)
 
-按老办法跑，每一步都得排排坐等前一步彻底咽气：传完图、等模型把整段计划想完吐干净、统一做风控评估、执行第一步、等软件响应、再截新图。哪怕模型生成第一行只要几百毫秒，后面的解释或者多余动作拖了两秒，整只鼠标也得陪着在半空中干等两秒。Freefall 的第二条路虽然还是一轮一轮调 Planner，但它死活不肯干等模型把整份计划写完才动第一根手指。
+这套观察机制同时服务普通规划与 Live 会话。原先需要 Agent 主动发起的观察任务，现在可以由独立的感知任务完成。Skydive 官方所说的连续桌面视频输入也是类似的方向，只是 Freefall 公开版采用变化检测后的图像帧发送，Skydive 的视频编解码与推理接入方式没有公布。
 
-先看这一轮到底喂给了模型什么料。在 [Brain._turn()](https://www.google.com/search?q=https://github.com/walidboulanouar/freefall/blob/8fc22dd0255aebf05d1aa777dd2920ebdcdd472a/src/freefall/brain/loop.py%23L1706-L1775) 里，Brain 从 `FrameRing` 捞出近帧，配上对应的 AX 元素表，再把用户任务、已经确认执行过的动作和上一轮反馈一股脑拼起来，调用 `[invalid URL](...)`。这里得把话说死：普通模式压根不是把实时视频流持续灌给 Planner。默认主轮只抽 1 张近帧，偶尔多附带一两张，本质上还是按轮次看静态快照。
+这样一来，模型开始推理时通常已经有屏幕画面可用。动作下发之后，持续更新的画面也可以直接参与后续判断。原先排在执行之后的抓屏过程，有一部分与前面的工作在时间上重叠了。
 
-真正把等待叠起来的地方，在模型开始往外流式吐字那一刻。Planner 按 [commands.py](https://www.google.com/search?q=https://github.com/walidboulanouar/freefall/blob/8fc22dd0255aebf05d1aa777dd2920ebdcdd472a/src/freefall/commands.py) 定好的行语法，一行一行往外蹦指令。到 [loop.py](https://www.google.com/search?q=https://github.com/walidboulanouar/freefall/blob/8fc22dd0255aebf05d1aa777dd2920ebdcdd472a/src/freefall/brain/loop.py%23L1796-L1950) 里，Brain 拿 `LineParser` 兜着字符流。它不会傻到刚拿到第一个 token 就往屏幕上瞎戳，半个坐标哪能执行啊；而是等到凑齐完整的一行命令，确认参数齐活了，立刻给这条动作起个风险评估任务丢进队列，后面的 Dispatcher 再按死顺序一条条往外派。
+### 提前处理语音
 
-```text
-模型流式输出:  [第 1 行: 点搜索框] ── [第 2 行: 输入 Freefall] ── [第 3 行: 回车]
-LineParser:           └─ 完整行入队         └─ 完整行入队            └─ 完整行入队
-风控评估任务:            ├─ 异步检查           ├─ 异步检查              ├─ 异步检查
-Dispatcher 顺序执行:        └─ 最终检查→执行     (等前一步回执) → 执行    (等前一步回执) → 执行
+用户提出打开浏览器并搜索 Freefall 的 GitHub 仓库，前半句就包含了一个相对明确的动作。只要没有后续否定或限制，系统可以开始准备打开浏览器，同时继续接收剩下的语音。
 
-```
+传统语音 Agent 往往先等待录音结束，再通过 ASR 转写语音，再将文本交给规划器。Freefall 的提前转写机制可以将部分 ASR 耗时藏在说话阶段。Live 模式走得更远，语音作为实时多模态模型的输入，模型可以根据当前听到的内容判断是否需要调用工具。
 
-这么一排，模型还在慢悠悠吐第二行输入 Freefall 时，第一行点搜索框可能已经进风控评估甚至准备好了。不过话得说回来，异步重叠绝不代表能乱序并发。桌面操作前后咬得死紧，搜索框还没拿到焦点，把 Freefall 敲下去多半会直接写进正文甚至触发一堆莫名其妙的快捷键。所以 Dispatcher 必须保住先后顺序，部分检查还是得在真发下去之前收尾。一旦模型流半道被拒或者断了，依赖前面那步的后续命令得立马作废，不能头铁继续往下敲。
+Skydive 在发布公告中明确提到，系统经常在人说完完整请求之前就开始处理第一个步骤。提前行动的难点是用户还可能补充条件。例如用户刚要求打开一个文件，就改口要打开旁边的文件，实时 Agent 必须接收修正，必要时停止后续动作。
 
-![以搜索为例，完整命令逐行交给风控。派发顺序固定，输入前要等点击的回执。](./assets/skydive-freefall/03-overlap.svg)
+### 普通 Planner 也可以做流水线
 
-落实到点搜索框这个动作上，代码里有两条截然不同的落点。运气好拿到无障碍元素引用时，Swift 客户端真动手前会再读一次 AX 元素，确认它还是原来那个控件，不用干信半秒前的老坐标。这种执行前重查特别值钱：就算页面刚好微调了几十像素，只要控件本身没变，操作依然能稳稳命中。碰到某些普通文本框上的单行输入，还能顺手走 [gate.py](https://www.google.com/search?q=https://github.com/walidboulanouar/freefall/blob/8fc22dd0255aebf05d1aa777dd2920ebdcdd472a/src/freefall/safety/gate.py%23L1837-L2099) 里的本地快速风险检查，省掉一次远程判断。别误会，元素操作一样得过风控，只不过低风险单行输入有时能走本地快检，碰到敏感条件或者需要最终把关，照样得停下来。
+Freefall 源码里最值得参考的部分之一是[普通 Planner 的执行循环](https://github.com/walidboulanouar/freefall/blob/8fc22dd0255aebf05d1aa777dd2920ebdcdd472a/src/freefall/brain/loop.py)。
 
-要是碰上没暴露 AX 节点的自绘控件，那就只能退回像素点击了。像素点击最怕遇到旧坐标过期：Planner 盯着的是半秒前的老画面，等你生成完、查完风控真准备按下去，页面没准刚弹了个广告条，或者窗口顺手滚了两行，原本那个位置现在正好压在删除按钮上。[WireSink](https://github.com/walidboulanouar/freefall/blob/8fc22dd0255aebf05d1aa777dd2920ebdcdd472a/src/freefall/server/dispatch.py) 在必要时会比对目标点附近的像素变化和帧几何信息，底图对不上就判定坐标失效，绝不闭着眼盲点。这里的取舍很清楚：宁可多花一次校验放弃这次点击、回头重看新画面，也不拿错位误点去赌运气。但也别以讹传讹写成所有像素点击都固定多等 400 ms，真花多少时间得看配了啥检查策略、要不要走远程判断。
+每一轮，Planner 读取最近的屏幕快照和任务上下文，然后流式生成命令。Freefall 定义了一套逐行命令语法，由 `LineParser` 接收文本增量。一旦一行命令完整且可解析，就可以交给后面的派发队列。
 
-![搜索框下移后，重查 AX 引用能定位新位置。旧像素坐标若校验失败，就放弃点击。](./assets/skydive-freefall/04-target.svg)
+以查找操作为例：
 
-动作真落到 macOS 上，客户端会给回一条回执。可在 Freefall 的词典里，回执和成功压根不是一码事。回执顶多证明系统执行层把鼠标事件发出去了，至于搜索框到底开没开、结果出没出，还得靠新帧说了算。Brain 在 [loop.py](https://www.google.com/search?q=https://github.com/walidboulanouar/freefall/blob/8fc22dd0255aebf05d1aa777dd2920ebdcdd472a/src/freefall/brain/loop.py%23L2035-L2278) 里养着观察任务，专门盯动作完事后的新画面和元素表。要是变化不对劲就重新规划，哪怕模型嘴里自己吐了个 `done`，也不能全信。
+![Freefall 流式命令执行流水线](./assets/skydive-freefall/04-streaming-dispatch.svg)
 
-边做边看马上会撞上一个烦心事：如果文档里嵌着加载圈、动图或者轮播横幅，画面每秒都在动，观察器岂不是要疯了一样不断重规划？重规划 watcher 在这儿做了个挺务实的妥协：它会尽量跳过已知动画区域里、且元素表压根没变的画面刷新，免得被噪音折腾死。但反过来，如果屏幕另一个角落突然蹦出个新弹窗，或者元素树变了，那就绝不能装看不见，必须重审手头计划。这种局部去噪加上全局兜底的设计，比一刀切关掉画面监测稳妥得多。
+模型生成第二条命令时，第一条命令可能已经完成解析并开始风险评估。Dispatcher 会按照依赖顺序执行动作：点击搜索框之前不能输入内容，输入过程中也不能随意切换焦点。
 
-流式生成直接怼上真实桌面，还得吞下一笔聊天机器人不用操心的账：万一断线重连或者触发重试怎么办？聊天框把同一句话刷两遍，最多让用户皱一下眉；桌面 Agent 把同一行命令重放一遍，那可是点两下、删两行、提交两次订单。为了堵住这个坑，Freefall 写了 [StreamGuard](https://www.google.com/search?q=https://github.com/walidboulanouar/freefall/blob/8fc22dd0255aebf05d1aa777dd2920ebdcdd472a/src/freefall/brain/stream_guard.py)，拿偏移量和尝试编号给 `Delta` 片段去重、暂存乱序包，并在重试时核对前缀。一旦重试吐出来的前半截跟已经产生副作用的那段对不上，当机立断停手看新帧，死也不能把两份打架的计划拼一块儿。同时客户端和会话层也会给每个动作发 ID 追回执，见 [ClientSession.swift](https://www.google.com/search?q=https://github.com/walidboulanouar/freefall/blob/8fc22dd0255aebf05d1aa777dd2920ebdcdd472a/app/Sources/FreefallClient/ClientSession.swift%23L1330-L1388)。但咱们聊工程得讲常识：不带位置信息的普通字符串流没这层去重保证；真要是动作已经发给系统、偏偏回执半道丢了，没有任何框架能凭空变出绝对的 exactly-once 或者事务回滚。
+流式处理缩短了首个动作等待模型输出的时间。它并不要求一次推理必须生成完整的任务计划，也不要求所有桌面动作都并发执行。依赖前一步结果的操作仍然要等待反馈。
 
-## 场景三：等等，先别点，换个词——Live 是一条持续的并发管线
+用一个粗略的延迟模型描述，传统串行链路的耗时包含观察、传输、推理、检查、执行及应用响应之和。流水线化之后，能重叠的部分只需要等待其中耗时最长的工作。实际加速幅度取决于这些阶段的依赖关系，应用本身的加载与渲染时间仍然存在。
 
-要是你话说一半突然改口：等等，先别点，换个词。这时候前两条路都显得木讷。快速通道只认死理；普通规划路线就算把生成、风控、执行错开叠起来，骨子里还是交完一句话再跑一轮。真想在同一个会话里边听你说话、边盯着屏幕、随时能喊停，就得切到第三条路。
+### 把不同复杂度的操作交给不同路径
 
-翻 Live 代码前，得先把仓库里三种很容易搅和到一起的提前启动捋顺，免得把不同入口的能力张冠李戴：
+在文档里滚动一页，与定位一个自绘按钮并判断点击是否安全，需要的计算量相差很大。
 
-| 路径 | 何时可以开始 | 此处“实时”指什么 |
-| --- | --- | --- |
-| 桌面按住说话 | 可在说话停顿中开始转写；这条按键链路通常仍等松键后才把文本交给任务入口 | 让 STT 与等待松键重叠，不是默认在说话时就执行动作 |
-| Python CLI `VoicePipeline` | 合适的部分转写被判定是在对助手说话时，可通过 `on_intent` 提前交给 Brain；完整转写随后进入任务上下文 | 部分语音结果提前触发规划，仍有独立的 STT 和意图判断 |
-| macOS Live 预览 | 实时模型会话保持连接，可在连续接收音视频期间返回工具调用 | 音频、画面、模型事件并发流动，不要求用户每句话都松开按键 |
+Freefall 将这两类操作分开处理。碰到有限语法中的 `scroll down` 等固定命令时，可以由 `instant.match()` 匹配并转成规范动作，经过 `Brain.raw()` 进入执行通道，无需调用 Planner。若需要向下滚动直到找到表格，则必须根据画面持续判断，普通 Planner 更适合承担这类任务。
 
-顺着源码看，这仨的界线其实一清二楚。桌面按住说话里挂的提前转写 [EarlyTranscriber](https://www.google.com/search?q=https://github.com/walidboulanouar/freefall/blob/8fc22dd0255aebf05d1aa777dd2920ebdcdd472a/src/freefall/audio/early.py%23L55-L184)，默认把静默门槛卡在 250 ms，停顿那么一下就先把快照送去转写，见 [[invalid URL]](https://www.google.com/search?q=https://github.com/walidboulanouar/freefall/blob/8fc22dd0255aebf05d1aa777dd2920ebdcdd472a/src/freefall/server/session.py%23L610-L668)。要是你喘口气接着说，早先那份快照多半就作废了，老老实实退回完整录音重转。况且这套机制得看策略开没开，不是换个语音后端就自动白给。Python CLI 里的 `VoicePipeline` 在 [cli.py](https://www.google.com/search?q=https://github.com/walidboulanouar/freefall/blob/8fc22dd0255aebf05d1aa777dd2920ebdcdd472a/src/freefall/cli.py%23L1127-L1172)，完全是另一摊实现：它靠部分转写判断你是不是在跟助手说话，命中了就通过 `on_intent` 提前通知 Brain，完整转写随后补进上下文。别拿 CLI 的行为去推论 macOS 桌面端默认就能边说边干。顺手再避个坑，有些命令行里的 `--live` 参数纯粹是用来取消 dry-run、动真格执行的，跟这里讲的 Live 实时会话八竿子打不着。
+Freefall 的 [README 延迟测试](https://github.com/walidboulanouar/freefall/blob/8fc22dd0255aebf05d1aa777dd2920ebdcdd472a/README.md#latency) 中，在模拟应用、固定模型延迟的离线测试条件下，三种操作从松开快捷键到首动作回执的中位数分别为：
 
-真正的 Live 预览见 [README#live-mode-preview](https://www.google.com/search?q=https://github.com/walidboulanouar/freefall/blob/8fc22dd0255aebf05d1aa777dd2920ebdcdd472a/README.md%23live-mode-preview)，直接改成了长连接双工玩法。[LiveAgent.start()](https://www.google.com/search?q=https://github.com/walidboulanouar/freefall/blob/8fc22dd0255aebf05d1aa777dd2920ebdcdd472a/src/freefall/live/agent.py%23L318-L423) 连上实时后端后，并排拉起三个互不阻塞的异步循环：
+| 操作 | p50 |
+| --- | ---: |
+| 固定滚动命令 | 24 ms |
+| 通过元素定位输入文字 | 1,232 ms |
+| 需要安全判断的像素点击 | 1,678 ms |
 
-```text
-麦克风 PCM 音频 ──> _audio() ──(有界队列，满则丢弃新片段)──┐
-                                                             ▼
-新屏幕帧差异检测 ──> _frames() ──(按后端与活动状态限速)───> 实时模型后端
-                                                             │
-工具调用 / 语音 / 打断 <── _events() <──(模型事件流)─────────┘
-      │
-      ├─ find   ──> 最近元素表 / 必要时视觉定位
-      ├─ act    ──> 同一安全门 ──> 会话动作互斥入口 ──> 客户端执行
-      ├─ check  ──> 狭义判断交给 Decider
-      └─ task   ──> 委托普通 Planner 跑较长步骤
+滚动不含 Planner 的等待时间，另外两项需要规划或安全判断。这三组数据均不含真实 STT 耗时。
 
-```
+Freefall 还有独立的 Decider，适合处理范围较窄的问题，例如当前状态是否满足条件、旧计划是否仍然有效；Live 模型可以继续对话，通过 `task` 把较复杂的任务交给普通 Planner。
 
-`_audio()` 专门把麦克风里的 PCM 音频往后端送。这儿的设计特别有实时系统的脾气：入队绝不卡死客户端收音，队列一满，宁可扔掉新进来的音频片段，也不把陈年旧音频越攒越厚。实时聊天抢的是当下那一秒，听着三秒前的残音回话，比偶尔漏半拍糟心多了；要是硬保每包必达，网络一抖延迟就会滚雪球一样越攒越大，最后彻底没法对话。
+如果要设计一套类似 Skydive 的系统，也可以采用这种按复杂度分流的方式。简单、意图明确的动作不需要启动完整的长程任务规划；复杂的桌面任务保留较强的模型推理能力。Skydive 是否采用独立的动作模型或者专门的路由器，目前没有公开资料。
 
-`_frames()` 负责紧盯画面变化并卡着节奏送帧。持续抓屏不等于把 60 fps 的全屏视频生吞活剥传上云。它会先做差异检测，再看后端类型和当前是不是活跃交互状态来动态限速，永远挑最新帧。v0.3.0 的默认配置见 [config.py](https://www.google.com/search?q=https://github.com/walidboulanouar/freefall/blob/8fc22dd0255aebf05d1aa777dd2920ebdcdd472a/src/freefall/config.py%23L267)，默认接的是 Gemini Live。翻开 [gemini.py](https://www.google.com/search?q=https://github.com/walidboulanouar/freefall/blob/8fc22dd0255aebf05d1aa777dd2920ebdcdd472a/src/freefall/live/gemini.py%23L51-L117) 能看到，活动状态下发送上限大概卡在 1 fps 量级，闲着的时候还会继续降频，部分后端遇到小变动也能只发裁剪图。所以别随手写成固定每秒推 1 帧，更别脑补成 60 fps 直播。桌面软件的节奏本来就跟打游戏不一样，大半时间根本不需要每秒几十帧地烧带宽和 token。
+### 安全审查也在延迟预算里
 
-`_events()` 则专门接住后端吐回来的语音、文字、工具调用和打断信号，代码在 [agent.py](https://www.google.com/search?q=https://github.com/walidboulanouar/freefall/blob/8fc22dd0255aebf05d1aa777dd2920ebdcdd472a/src/freefall/live/agent.py%23L450-L595)。比较讨巧的是，Live 模式没傻乎乎重写第二套执行和安全框架，而是把老家底包成了四个工具：
+真正控制桌面的 Agent 必须对动作进行审查。模型生成了一条删除文件或发送消息的指令，不能直接把它当成普通键鼠事件发给操作系统。
 
-* `find`：优先翻最近的 AX 元素表找控件，实在找不着再走 [resolve.py](https://www.google.com/search?q=https://github.com/walidboulanouar/freefall/blob/8fc22dd0255aebf05d1aa777dd2920ebdcdd472a/src/freefall/live/resolve.py%23L349) 做视觉定位；
-* `act`：老老实实穿过和普通路径同一道安全门再去点，不因为换了实时模型就开后门；
-* `check`：把干完了没、画面对不对这类小判断甩给 Decider；
-* `task`：真碰到长步骤复杂活儿，反手委派回普通 Planner 去拆。
+OpenAI 在 [GPT-6.1 Terra 系统卡的 Skydive 附录](https://deploymentsafety.openai.com/gpt-6-1-terra/introducing-skydive) 中披露了两级监控机制：第一层探针以较低开销筛查输出及动作，触发风险后交给第二层推理系统判断。最终安全检查同步约束动作派发，能够在不合适的动作实际发生之前拦截它。
 
-这套复用思路相当老辣。实时语音模型长项在于反应快、能随时插话，真让它独自扛下多步精密桌面规划既费劲又没必要，更不能放它绕开安全门。收发虽然并发，鼠标可只有一只，[session.py](https://www.google.com/search?q=https://github.com/walidboulanouar/freefall/blob/8fc22dd0255aebf05d1aa777dd2920ebdcdd472a/src/freefall/server/session.py%23L1551-L1598) 里死守着会话级动作互斥入口，防的就是一边听一边乱点。你总不想看到模型刚刚还在跑上一句委派的 `task`，新插进来的一句又顺手抢过光标去点别的按钮吧。
+Freefall 的规则检查与逐行风险评估也提供了参考：可以提前评估已经成形的命令，执行时再确认当前条件是否仍满足。模型继续生成命令与风险评估可以重叠，尚未完成检查的动作不能提前执行。
 
-回到那句喊停的话。在 Live 里，打断可能来自后端听出来的语音抢占，也可能是你本地摁了 Esc 或又发了新指令。系统收到信号会取消还没跑完的工具调用，掐断队列里排着队的回复语音，拦住后面的动作不往下发。当然代码也没法包票每个后端都能在你吐出第一个音节时瞬间刹车。更硬的底线在于：可打断不等于能回滚。异步协程在等待点一掐就停，可要是一记物理点击已经顺着系统 API 交给了 macOS，哪有取消键能把那一下点击吸回来？聊桌面 Agent，稳妥的说法永远是停住后续动作，不是所有操作都能安全撤回。
+## Skydive 如何做到精准？
 
-![Live 收到打断信号后可停止后续派发并清空排队语音，已交给系统的点击无法撤回。](./assets/skydive-freefall/05-interrupt.svg)
+响应速度解决了 Agent 什么时候可以动手的问题，操作是否准确还取决于它对界面结构和状态变化的理解。一个准确点击了按钮的 Agent，也可能最终没有完成用户要求的任务。
 
-顺带把 v0.3.0 的两块边界挑明。头一块，仓库里确实躺着 OpenAI Realtime 适配器，但这个版本的 [README](https://www.google.com/search?q=https://github.com/walidboulanouar/freefall/blob/8fc22dd0255aebf05d1aa777dd2920ebdcdd472a/README.md%23live-mode-preview) 说得很坦白，当时还没在正式 Live API 上跑过验证；有文件不等于能顺畅上生产，也不代表随便拿个视觉模型就能玩双工实时。第二块，Windows 和 Linux 客户端在 v0.3.0 还是预览版，像 [clients/windows/README.md](https://www.google.com/search?q=https://github.com/walidboulanouar/freefall/blob/8fc22dd0255aebf05d1aa777dd2920ebdcdd472a/clients/windows/README.md) 走的是另一套原生抓屏和 UI Automation 路子，别把 macOS Swift 客户端的按住说话、Live 预览和交互成熟度一股脑平移过去。
+### 目标识别与坐标定位
 
-## 用正确的钟看速度：哪些毫秒是真实的，哪些是台架的
+模型通过截图操作软件，一般需要解决两个问题：识别用户描述的目标，再把目标所在位置映射到操作系统可以执行的坐标。
 
-聊延迟不先对齐表盘起点，所有毫秒数都容易变味。把 OpenAI 公告、Freefall README 和 `[invalid URL]` 原表摆一块儿，就能一眼分清各自量的到底是什么东西。
+假设用户要求在某个软件中打开搜索框。纯视觉模型可以识别放大镜图标，并输出图像中的坐标。可是软件界面缩放、窗口移动、不同显示器的 DPI 都会影响图像坐标与实际屏幕坐标之间的对应关系。
 
-| 数据来源 | 实验条件与计时口径 | 公开数值 | 能支持的结论 |
-| --- | --- | --- | --- |
-| OpenAI Skydive 公告 | 同模型 GPT-6.1 Terra 对比既有 ChatGPT Computer Use Fast 档，观察变化到点击响应 | 17× Default / 26× Fastest | 官方指定对照与测量窗口内的单段响应加速 |
-| OpenAI OSWorld 2.1 | 任务级基准，官方称准确率相近 | 约 2 分钟 vs. 11 分钟 | 官方报告的任务耗时差异；不是与 Freefall 的对比 |
-| Freefall README 按住说话 | 模拟 App，M1 Pro，每场景 20 次，代入实测模型与决策延迟，不含 STT，从松键到首动作回执 p50 | 滚动 24 ms / 元素输入 1,232 ms / 像素点击 1,678 ms | 不同路径承担的 Planner 与风控等待差异 |
-| Freefall [invalid URL] 原表 | 同组实验，从录音最后一个有声时刻计时到首动作回执 p50 / p95 | 滚动 6 / 14 ms；元素输入 1,194 / 1,370 ms；像素点击 1,660 / 1,796 ms | 与 README 起点不同，不能混用 |
-| Freefall 动画干扰模拟 | Search 场景存在持续动画干扰 | 每轮发图 6.8 → 5.4；完成耗时 p50 3,064 → 3,056 ms | 减少无效发图首先省负载，未必等比例提速 |
+操作系统本身又提供了另一种描述界面的方式。macOS 的 Accessibility API 能够读取应用暴露的控件角色、文字标签和边界框；Windows 有 UI Automation。若搜索框已经作为可访问元素暴露，系统可以直接利用这些结构化信息定位它。
 
-这张表里有三个坑特别容易踩。
+Freefall 的 [Resolver](https://github.com/walidboulanouar/freefall/blob/8fc22dd0255aebf05d1aa777dd2920ebdcdd472a/src/freefall/live/resolve.py) 采用无障碍元素优先、视觉定位兜底的策略。Live 模型调用 `find` 时描述要找的控件，Resolver 先查询元素表。匹配失败才使用最新截图调用 Grounding 模型，寻找图像里对应的目标。
 
-第一，Freefall 这组数不是每回都真去戳云端大模型。翻开 [README#latency](https://www.google.com/search?q=https://github.com/walidboulanouar/freefall/blob/8fc22dd0255aebf05d1aa777dd2920ebdcdd472a/README.md%23latency)、[BENCHMARKS.md](https://www.google.com/search?q=https://github.com/walidboulanouar/freefall/blob/8fc22dd0255aebf05d1aa777dd2920ebdcdd472a/BENCHMARKS.md%23push-to-talk-freefalls-own-time-and-with-a-real-models-timings) 和原始 JSON [speed-release-measured-model.json](https://www.google.com/search?q=https://github.com/walidboulanouar/freefall/blob/8fc22dd0255aebf05d1aa777dd2920ebdcdd472a/benchmarks/speed-release-measured-model.json)，里面用的是模拟 App 来回回执、刷画面，再用替身往里塞了实测的模型耗时参数：Planner 首 token 大约 1.2 秒，安全决策大约 0.4 秒带点抖动。README 上还另有一列 23 ms 的滚动成绩，那是即时模型响应条件下的数，反正滚动压根不问 Planner，两列贴得很近。无论哪一列，这些数字全不含真实语音转写时间，不是 Live 模式的实测，也不是真实桌面任务端到端跑完的总耗时。看台架数据时顺手扫一眼 p95 也很有必要，它能帮你看出尾延迟抖不抖，但别指望它直接预测你家里 Wi-Fi 或者任意第三方软件的表现。
+![混合目标定位流程](./assets/skydive-freefall/05-target-resolver.svg)
 
-第二，留心 `[invalid URL]` 原表为啥总比 README 少那么几十毫秒。原表打从录音里最后一个有声时刻就摁下了秒表，README 则是等手指松开快捷键才开始走表。说完最后一个字到松开按键之间本来就空着一小段停顿。光扫数字不看表头，很容易错觉 6 ms 比 24 ms 快四倍，甚至在某些行看到负的 endpoint 数值时，真以为系统在人说完前就把活干完了。
+这也减轻了实时模型的工作。它可以专注于理解用户想找什么，具体目标由局部解析模块处理。游戏画面、自绘菜单和某些画布类应用往往缺少完整的无障碍树，这时视觉定位仍然不可缺少。
 
-第三，动画干扰模拟泼了盆挺清醒的冷水：Search 场景跳过动画区域的无效刷新后，每轮发给模型的图确实从 6.8 张降到了 5.4 张，可任务完成耗时 p50 只从 3,064 ms 挪到了 3,056 ms。少传图帮网络和模型喘了口气，但只要真正的瓶颈还卡在关键路径的推理和风控等待上，整件事就不可能跟着发图数量等比例变快。
+Skydive 具体如何实现视觉 Grounding，以及是否结合操作系统的无障碍信息，OpenAI 没有披露。Freefall 展示的是一种可行的混合定位架构；Skydive 的定位能力也可能更多来自模型本身。
 
-自己写桌面 Agent 想测速度时，别死盯着一个糊里糊涂的端到端毫秒数。倒是可以抄一下 Freefall 在 [clock.py](https://www.google.com/search?q=https://github.com/walidboulanouar/freefall/blob/8fc22dd0255aebf05d1aa777dd2920ebdcdd472a/src/freefall/clock.py%23L51-L79) 里拆诊断时钟的手法，把观察、传输、推理、成型、派发、应用响应、反馈全分开记账。落到动手测，找个没敏感数据的本地编辑器或测试页，把滚动、明确 AX 控件、纯像素目标分成三组；卡死同一台机器、同一版应用、同一种后端模式、是不是热启动以及算不算 STT，在同一条起跑线上对比普通模式和 Live 模式。至少掐住四个肉眼好认的点：松开按键、屏幕头一回给反馈、首动作拿回回执、应用状态验明正身。失败样本全留着，顺手专门试一把说到一半叫停到底还会不会继续点下去。这么测确实没发布会大屏燃，但干工程心里踏实多了，也省得把自个儿的小实验硬说成跟 Skydive 的官方跑分对垒。
+### 旧坐标在实时操作中会过期
 
-## 把等待拆开之后
+更棘手的情况是模型已经找到了目标，但真正执行点击时，目标所在的位置发生了变化。
 
-兜了一大圈，还是回头看最开始的疑问：为什么有的桌面 Agent 动起来利索得像边听边做，有的却总慢半拍？
+假设模型在上一帧里找到了搜索框，等待推理和风险评估的过程中，界面弹出一个提示窗口，把搜索框挤到下面。如果执行器继续使用旧坐标，就可能点击另一个控件。
 
-翻完 Freefall v0.3.0 的代码，其实没什么玄学。它没指望靠一两个神奇参数把延迟抹平，而是老老实实承认桌面操作里混着三种密度完全不同的活儿：规则死板的小命令，根本不配排队等大模型；得看懂屏幕的复合步骤，就把看图、流式吐字、风控检查、顺序执行尽量叠起来跑；随时可能插话纠偏的长对话，才值得扛起双工长连接的成本，并行养着音频、画面和事件三条管线。真正决定桌面手感的，往往不是单个模块飙到多快，而是关键路径上还串着多少本来能拆开的等待。
+Freefall 的普通规划流程保留帧与控件表的关联。[WireSink](https://github.com/walidboulanouar/freefall/blob/8fc22dd0255aebf05d1aa777dd2920ebdcdd472a/src/freefall/server/dispatch.py) 中有一个 `stale()` 检查。对于超过 1.5 秒的旧帧，如果目标仍由像素坐标指定，系统会比对新旧帧的尺寸、显示器标识及目标附近的图像。判断坐标已经过期时，它返回 `stale_target`，随后由 Planner 根据新画面调整。
 
-同样扎心的是那些不太性感、却决定东西能不能真上桌面的硬边界：回执不算成功，新帧验过才算数；老坐标会过期，乱重放会闯祸；收发能并发，动作不能抢鼠标；本地 WebSocket 不等于数据不出门；喊停只能拦住接下来那一步，扯不回已经按下去的鼠标。自己上手写桌面 Agent 之前，先把这几笔账算明白，比多盯几张延迟柱状图管用多了。
+有无障碍元素时，也可以利用控件标识重新定位当前目标；仅有像素坐标时，就需要判断生成动作时所依据的画面与当前画面是否仍然相符。
+
+![旧坐标过期后的处理](./assets/skydive-freefall/06-stale-target.svg)
+
+持续视觉流的价值也在这里体现出来。系统能够在等待模型输出的时候就捕捉界面变化，并更早发现旧计划可能失效。不过持续输入本身并不能保证模型永远使用最新状态，执行器仍需知道某个动作依据的是哪次观察。
+
+### 动作回执不能代替结果验证
+
+客户端返回点击成功，通常只能说明输入事件已经发出，无法证明应用实现了用户预期的状态变化。
+
+例如点击搜索按钮，应用可能卡住，搜索词可能输入到了错误的文本框，页面也可能因为权限问题拒绝加载搜索结果。只有观察到实际结果，才能判断任务是否完成。
+
+Freefall Live 提供的 `check` 工具就是为这种判断设计的。调用 `tool_check()` 时，如果之前刚执行过动作，它会尝试等待时间戳晚于该动作 150 ms 的画面，最多等待 1.2 秒，再将最近的画面和验证问题交给 Decider。这比仅依赖模型返回的完成标记更可靠。
+
+普通 Planner 中也存在观察器。它利用新画面与控件信息检查计划是否仍适用，并尽量忽略已识别的动画区域造成的无意义变化。如果屏幕出现新弹窗或预期控件消失，继续运行原先的动作队列就不合适了。
+
+可以把桌面 Agent 看作一个执行反馈闭环：
+
+![动作执行与结果验证](./assets/skydive-freefall/07-feedback-loop.svg)
+
+实时 Agent 的关键优势在于反馈更及时。至于模型如何利用时序视觉来判断应用状态，仍与模型的多模态理解能力有关。Skydive 在 OSWorld 2.1 上维持与既有方案相近的准确率，说明提速没有在该项评测中明显牺牲任务成功率。
+
+### 避免重复执行和抢占时的误操作
+
+网络重连是实时工具调用必须面对的问题。聊天系统重复显示一段文字影响不大，桌面 Agent 重复执行一次点击，却可能创建两个对象或者提交两次操作。
+
+Freefall 的 [StreamGuard](https://github.com/walidboulanouar/freefall/blob/8fc22dd0255aebf05d1aa777dd2920ebdcdd472a/src/freefall/brain/stream_guard.py) 对带偏移和尝试编号的文本增量去重，重试时校验已经生成的前缀。如果重试的计划与已执行部分出现冲突，就停止继续使用该流。工具调用另外也有调用 ID，Live 会话能够识别部分重连后重复送达的调用。
+
+用户中途改口同样需要处理。Freefall 的 Live 会话会停止尚未完成的工具任务，清理等待播放的语音，并通过会话级的动作互斥保护执行入口。Skydive 官方也支持物理鼠标输入优先和手动停止。
+
+已经交给操作系统的动作无法依靠取消协程撤回。如果输入事件已发出但执行回执丢失，系统需要重新观察当前状态才能决定是否重试。实时操作的中断机制必须考虑这种不确定状态，而不是直接重新执行上一条指令。
+
+## Skydive 如何节省 Token？
+
+Live 模式还有一个很自然的疑问：以前一个任务可能只需要十几张截图，现在一整个会话都在听语音和观察画面，模型岂不是要消耗更多 Token？
+
+假如以每秒一张图像的频率持续输入 10 分钟，模型就可能接收 600 张图像。对于一段静止的文档阅读时间，其中很多帧可能没有任何新信息。
+
+### 从画面变化入手
+
+Freefall 的视觉管线分出了客户端捕获与模型输入两个层次。前面提到的 `FrameGate` 会在客户端检查屏幕变化。到了 LiveAgent 的 `_frames()`，还会根据后端允许的发送频率和当前活动情况进一步筛选画面。
+
+Freefall v0.3.0 对 Gemini Live 的活跃状态发送频率大约是每秒一帧，空闲时会降低频率。它还会在某些按图片计费的后端中针对小范围变化发送裁剪区域。界面上只有一处光标在动时，没有必要持续把整张相同的桌面送进模型。
+
+普通规划过程也进行了类似优化。[Freefall 基准测试](https://github.com/walidboulanouar/freefall/blob/8fc22dd0255aebf05d1aa777dd2920ebdcdd472a/BENCHMARKS.md) 的动画干扰实验中，筛掉无意义的画面刷新后，Search 场景每次任务发给模型的平均帧数从 6.8 降到了 5.4，任务完成耗时的中位数则从 3,064 ms 降到 3,056 ms。减少发图主要省下了视觉处理开销，并没有在这项实验中带来相应的响应提速。
+
+变化检测可以结合任务状态来调度。鼠标操作期间，系统需要及时观察反馈；应用处于稳定状态时，则可以降低观察频率。如果画面只发生局部变化，也可以优先保留变化区域的信息。这些机制在 Freefall 中已有对应实现，可以作为研究 Skydive 的出发点。
+
+### 视频压缩与视觉 Token 压缩是两回事
+
+这里需要把传输层和模型输入层拆开。JPEG 质量调低之后，图片所占的字节数会减少，但如果模型仍然按照相同分辨率、相同的视觉编码方式处理图片，视觉 Token 数未必减少。
+
+视频编解码也有类似情况。相邻两帧的画面往往很接近，视频编码器可以利用帧间冗余来缩小传输量。接收端若恢复完整帧再逐张输入视觉编码器，节约的是网络资源；模型可能仍然需要处理每一帧。
+
+真正能降低视觉序列开销的设计，应该发生在模型输入或视觉编码阶段。例如减少实际送进模型的画面数量、动态调整图像分辨率，或让编码器利用前后帧的重复内容。
+
+| 方法 | 主要减少的资源 |
+| --- | --- |
+| JPEG / 视频编码压缩 | 网络传输字节数 |
+| 跳过不变画面、降低输入帧率 | 实际参与视觉编码的帧数 |
+| 降低视觉输入分辨率或区域裁剪 | 可能减少视觉输入 Token |
+| 时序特征复用、关键帧与视觉摘要 | 可能减少重复视觉计算和上下文占用 |
+
+屏幕与普通视频不同，背景通常长时间保持静止，局部变化却可能有很高的信息价值。例如鼠标点开下拉菜单，只需了解新增菜单及其与原界面的空间关系。如果模型支持时序特征复用，就有机会保留上一帧的视觉状态，只处理这次新出现的部分。
+
+OpenAI 公告确认了持续桌面视频输入，但没有说明视觉编码器如何处理时序冗余。帧间特征复用、动态分辨率和 感兴趣区域编码都可以作为可能的设计方向，具体采用了哪种还无法判断。
+
+### 长会话的上下文如何管理？
+
+普通桌面 Agent 的每轮请求可能需要携带任务描述、最新截图、历史动作和结果。会话越长，累计的上下文越多。Live 模式如果将所有音频、历史图像和事件永久保留在模型的有效上下文中，同样会面临窗口容量与推理成本问题。
+
+在 Freefall 的普通规划模式中，`FrameRing` 保存短期画面历史，Planner 默认主要取最近的画面。相对稳定的任务状态、已执行的命令与反馈则以结构化信息维护。这种做法可以避免模型为了理解一小段任务进度而反复处理大量旧截图。
+
+实时模型还需要处理更连续的音视频历史。一种可行的方式是让近期画面保持较高的信息精度，将较早的屏幕变化压缩成关键状态或事件记录。如果后续任务需要之前的详细信息，再重新获取或检索对应状态。
+
+与长会话成本有关的另一项机制是缓存。LLM 推理通常分成 Prefill 与 Decode 两个阶段，Prefill 负责处理输入序列，Decode 逐步生成输出。对于已经计算过的上下文，KV Cache 能够复用对应的注意力键值，避免重复计算历史部分。跨请求的 Prompt Cache 则可以让重复输入的公共前缀享受缓存带来的计算或计费收益。
+
+[OpenAI Realtime API 的成本优化文档](https://developers.openai.com/api/docs/guides/voice-latency-cost) 提到了自动 Prompt Caching，以及通过限制上下文窗口、批量截断或摘要旧消息管理长会话的方法。频繁改变前缀可能降低缓存命中率，过度保留旧上下文又会占用更多资源。
+
+对实时桌面 Agent 来说，系统规则与工具定义通常比屏幕内容稳定，可以把它们作为较固定的上下文；历史动作和任务条件按需保留，最新画面、语音及状态事件持续更新。这样的结构有利于复用计算，但缓存不会让原有的输入 Token 凭空消失，也不代表每次新图像都可以缓存。
+
+### 减少不必要的完整模型推理
+
+还可以回到 Freefall 的设计：简单命令可以不调用 Planner，明确的界面元素优先由无障碍树定位，状态判断可交给 Decider，复杂工作才交给常规规划器。每条路径实际需要处理的上下文不同。
+
+如果一次滚动只需要简单命令和少量状态信息，没必要每次都将大量历史画面交给规划模型。持续感知和持续进行高成本推理也不完全等价，系统可以依据有效的语音输入、屏幕变化和任务状态决定何时进一步分析。
+
+Skydive 的实际 Token 消耗尚未公开，不能仅根据 17 倍或 26 倍的响应速度推导成本下降了多少。实时架构可能降低单个任务的重复观察及规划开销，但长时间保持监听和观察也会额外消耗资源。
+
+## 实时桌面 Agent 的架构推演
+
+根据 Freefall 的实现与 Skydive 已公开的交互行为，可以把一种实时桌面 Agent 设计成下面的结构。
+
+![实时桌面 Agent 的推演架构](./assets/skydive-freefall/08-reference-architecture.svg)
+
+实时会话、感知管线与动作执行器可以有不同的更新频率。普通 Planner 适合长时间执行包含多个依赖步骤的任务，实时模型则适合随时接收用户的追加指令。两者共享观察、定位与执行机制，也可以共同维护任务状态。
+
+## 结语
+
+Freefall 的作者用 Skydive 驱动 AI 模型研究它自身的运行方式，还借助 [REA 分析客户端请求](https://x.com/GianPaJ/status/2132871283779981711)，很快做出了一个可运行的开源版本。可实际用下来，Freefall 和 Skydive 的体验仍然差了一大截。
+
+AI 能在很短的时间内完成软件原型，但实现功能和打磨产品之间还有一段很长的距离。模型与基础设施的差异固然存在，性能优化、异常处理和交互细节也离不开开发者积累的工程经验。至少现在，还不能因为 AI 可以快速写出软件，就认为软件开发的经验不再重要。
