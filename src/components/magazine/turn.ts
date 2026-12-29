@@ -1,7 +1,3 @@
-const CROSS_MS = 1680;
-const LEAD_MS = 130;
-const TRAVEL = 1.96;
-const OVERLAP = 0.38;
 const EDGE_MARGIN = 8;
 
 /** 根据封面的原始撕边生成双倍高度的纸。背沿采用另一张纸的轮廓，反向退出后仍有纤维起伏。 */
@@ -21,36 +17,33 @@ function paperPolygon(front: string, back: string, down: boolean) {
   return 'polygon(' + [...points(front, false), ...points(back, true).reverse()].join(',') + ')';
 }
 
-/** 首页挂载稳定后才开始。交错时仅隐藏画芯，原有纸层始终连续运动。 */
-export function crossSheets(cover: HTMLElement) {
+/** 只等待当前阶段的两条纸面动画，忽略旁边持续飘落的花瓣。 */
+async function moveSheets(cover: HTMLElement, phase: 'closing' | 'covered') {
+  cover.dataset.cross = phase;
+  const sheets = cover.querySelector('.sheets');
+  const motion = sheets?.getAnimations({ subtree: true }) ?? [];
+  await Promise.allSettled(motion.map((animation) => animation.finished));
+}
+
+/** 点击后先合纸，让首页挂载的长帧落在完全遮挡区间内。 */
+export async function closeSheets(cover: HTMLElement) {
   const style = getComputedStyle(cover);
   const upper = style.getPropertyValue('--upper');
   const lower = style.getPropertyValue('--lower');
   cover.style.setProperty('--down-edge', paperPolygon(upper, lower, true));
   cover.style.setProperty('--up-edge', paperPolygon(lower, upper, false));
-  cover.dataset.cross = 'closing';
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let previous = performance.now() + LEAD_MS;
-  let elapsed = 0;
-  return new Promise<void>((resolve) => {
-    /** 限制掉帧时的单步推进，避免跳过完全遮挡的交接区间。 */
-    function advance(now: number) {
-      if (!cover.isConnected || reduced.matches) {
-        resolve();
-        return;
-      }
-      if (now >= previous) {
-        elapsed += Math.min(now - previous, 48);
-        previous = now;
-      }
-      const t = Math.min(1, elapsed / CROSS_MS);
-      const offset = TRAVEL * t * t * (3 - 2 * t);
-      cover.style.setProperty('--travel', offset * 50 + '%');
-      // 两条边最宽的间距不足 42% 屏高，此时双向合拢已达 76%，背沿也尚未相遇。
-      if (offset >= OVERLAP && cover.dataset.cross === 'closing') cover.dataset.cross = 'covered';
-      if (t === 1) resolve();
-      else requestAnimationFrame(advance);
-    }
-    requestAnimationFrame(advance);
-  });
+  await moveSheets(cover, 'closing');
+  cover.dataset.cross = 'waiting';
+}
+
+/** 首页首图准备好后沿原方向退出。等待态与退出首帧共用同一位移。 */
+export function crossSheets(cover: HTMLElement) {
+  // 首页就绪时只读一次合成层当前位置，避免重新从闭合点开始或逐帧触发布局。
+  const sheet = cover.querySelector('.sheets');
+  if (sheet) {
+    const style = getComputedStyle(sheet, '::before');
+    const offset = new DOMMatrixReadOnly(style.transform).m42;
+    cover.style.setProperty('--cross-stop', (offset * 100) / Number.parseFloat(style.height) + '%');
+  }
+  return moveSheets(cover, 'covered');
 }

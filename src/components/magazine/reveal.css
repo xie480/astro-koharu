@@ -197,7 +197,7 @@ html .holding .folio :is(.enter, h1, .petal) {
 .opening .folio .silk path {
   animation: unwind 720ms ease-in both;
 }
-.opening .folio .mast {
+[data-edition="line"] .opening .folio .mast {
   animation: leave-print 420ms ease-in both;
 }
 [data-edition="line"] .opening .folio {
@@ -209,29 +209,104 @@ html .holding .folio :is(.enter, h1, .petal) {
 [data-edition="slit"] .opening .folio {
   animation: none;
 }
+/* 两张纸只在起点计算一次撕边。浏览器独立合成位移，不逐帧改写继承变量。 */
 .folio[data-cross] :is(.sheets, #yilena-intro.painted)::before {
   inset: -100% 0 0;
   clip-path: var(--down-edge);
-  transform: translateY(var(--travel, 0%));
+  --overlap: 19%;
+  --coast: 45%;
+  --resume: var(--cross-stop, 19%);
+  --end: 98%;
   z-index: 1;
 }
 .folio[data-cross] :is(.sheets, #yilena-intro.painted)::after {
   inset: 0 0 -100%;
   clip-path: var(--up-edge);
-  transform: translateY(calc(-1 * var(--travel, 0%)));
+  --overlap: -19%;
+  --coast: -45%;
+  --resume: calc(-1 * var(--cross-stop, 19%));
+  background: linear-gradient(#80422c12, #80422c08), var(--stock);
+  --end: -98%;
 }
-.folio[data-cross] :is(.silk, .petal) {
+.folio[data-cross] .sheets::before,
+.folio[data-cross] .sheets::after {
+  will-change: transform;
+  transform: translateY(var(--overlap));
+}
+.folio[data-cross="closing"] .sheets::before,
+.folio[data-cross="closing"] .sheets::after {
+  animation: meet-paper 520ms cubic-bezier(0.38, 0.06, 0.35, 1) both;
+}
+.folio[data-cross="covered"] .sheets::before,
+.folio[data-cross="covered"] .sheets::after {
+  animation: pass-paper 1020ms cubic-bezier(0.34, 0.32, 0.28, 1) both;
+}
+@keyframes meet-paper {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(var(--overlap));
+  }
+}
+.holding .folio[data-cross="waiting"] .sheets::before,
+.holding .folio[data-cross="waiting"] .sheets::after {
+  animation: coast-paper 1350ms cubic-bezier(0.2, 0.42, 0.32, 1) both;
+}
+@keyframes coast-paper {
+  from {
+    transform: translateY(var(--overlap));
+  }
+  to {
+    transform: translateY(var(--coast));
+  }
+}
+@keyframes pass-paper {
+  from {
+    transform: translateY(var(--resume));
+  }
+  to {
+    transform: translateY(var(--end));
+  }
+}
+.folio[data-cross] :is(.silk, .petal, .mast) {
   opacity: 0;
-  transition: opacity 360ms ease-in;
+  transition: opacity 300ms ease-out;
 }
 .folio[data-cross] .sheets {
-  filter: drop-shadow(0 4px 7px #47242142) drop-shadow(0 -3px 4px #36181229);
+  filter: none;
+}
+.dark .folio[data-cross] :is(.sheets, #yilena-intro.painted)::after {
+  background: linear-gradient(#f9ab8f12, #f9ab8f06), var(--stock);
+  background-blend-mode: normal, multiply, normal;
 }
 .folio[data-cross="covered"] {
   background: transparent;
 }
 .folio[data-cross="covered"] > :not(.sheets) {
   visibility: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-edition="line"] .pulling:not(.opening) .mast {
+    opacity: 0.42;
+    translate: 0 8px;
+    transition:
+      opacity 420ms ease-out,
+      translate 420ms ease-out;
+  }
+  [data-edition="line"] .pulling:not(.opening) .silk {
+    transform: translate3d(2%, -1%, 0);
+    transition: transform 480ms ease-out;
+  }
+  [data-edition="line"] .pulling.opening .silk {
+    transform: translate3d(2%, -1%, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .folio[data-cross] .sheets::before,
+  .folio[data-cross] .sheets::after {
+    animation: none;
+  }
 }
 @media (orientation: portrait) {
   [data-edition="line"] .opening .folio {
@@ -287,6 +362,10 @@ html .holding .folio :is(.enter, h1, .petal) {
   }
 }
 @keyframes leave-print {
+  from {
+    opacity: 0.42;
+    translate: 0 8px;
+  }
   to {
     opacity: 0;
     translate: 0 16px;

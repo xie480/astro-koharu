@@ -1,6 +1,6 @@
 import { navigate } from 'astro:transitions/client';
 import { paintMoon } from './moon';
-import { crossSheets } from './turn';
+import { closeSheets, crossSheets } from './turn';
 
 const HOME = '/';
 const ENTRY_TIMEOUT = 8000;
@@ -176,6 +176,12 @@ function mountCover() {
         status.textContent = '首页加载失败，请再次点击';
         prepared = undefined;
         return;
+      }
+      const cover = stage.querySelector<HTMLElement>('.folio');
+      if (cover && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        stage.classList.add('pulling');
+        if (root.dataset.edition === 'slit') await closeSheets(cover);
+        if (signal.aborted) return;
       }
       // 交给 Astro 原生交换与历史管理，避免再次请求同一份首页。
       document.addEventListener(
