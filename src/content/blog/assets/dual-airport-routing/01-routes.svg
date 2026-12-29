@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 430" width="680" height="430" role="img">
+<title>分流去向</title>
+<defs><pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M0 28V0H28" fill="none" stroke="#21304a"/></pattern></defs>
+<rect width="100%" height="100%" fill="#101a2d"/><rect width="100%" height="100%" fill="url(#grid)"/>
+<g font-family="Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle">
+<text x="61" y="52" fill="#62e5cb" font-size="24" font-weight="600">01</text>
+<text x="355" y="54" fill="#edf3ff" font-size="30" font-weight="600">一份配置，三条去路</text>
+<rect x="20" y="100" width="174" height="66" rx="14" stroke="#62e5cb" stroke-width="2" fill="#192842"/><text x="107" y="142" fill="#62e5cb" font-size="25" font-weight="600">AI · Google</text>
+<path fill="#62e5cb" d="M200 131h44v-7l14 9-14 9v-7h-44z"/><rect x="265" y="100" width="155" height="66" rx="14" stroke="#62e5cb" stroke-width="2" fill="#192842"/><text x="342.5" y="142" fill="#62e5cb" font-size="25" font-weight="600">AI-Fixed</text>
+<path fill="#62e5cb" d="M426 131h44v-7l14 9-14 9v-7h-44z"/><rect x="490" y="100" width="170" height="66" rx="14" stroke="#62e5cb" stroke-width="2" fill="#192842"/><text x="575" y="142" fill="#62e5cb" font-size="25" font-weight="600">Airport-A</text>
+<rect x="20" y="207" width="174" height="66" rx="14" stroke="#80baff" stroke-width="2" fill="#192842"/><text x="107" y="249" fill="#80baff" font-size="25" font-weight="600">视频 · 其余</text>
+<path fill="#80baff" d="M200 238h44v-7l14 9-14 9v-7h-44z"/><rect x="265" y="207" width="155" height="66" rx="14" stroke="#80baff" stroke-width="2" fill="#192842"/><text x="342.5" y="249" fill="#80baff" font-size="25" font-weight="600">General</text>
+<path fill="#80baff" d="M426 238h44v-7l14 9-14 9v-7h-44z"/><rect x="490" y="207" width="170" height="66" rx="14" stroke="#80baff" stroke-width="2" fill="#192842"/><text x="575" y="249" fill="#80baff" font-size="25" font-weight="600">Airport-B</text>
+<rect x="20" y="314" width="174" height="66" rx="14" stroke="#f7c878" stroke-width="2" fill="#192842"/><text x="107" y="356" fill="#f7c878" font-size="25" font-weight="600">国内 · 内网</text>
+<path fill="#f7c878" d="M200 345h44v-7l14 9-14 9v-7h-44z"/><rect x="265" y="314" width="155" height="66" rx="14" stroke="#f7c878" stroke-width="2" fill="#192842"/><text x="342.5" y="356" fill="#f7c878" font-size="25" font-weight="600">DIRECT</text>
+<path fill="#f7c878" d="M426 345h44v-7l14 9-14 9v-7h-44z"/><rect x="490" y="314" width="170" height="66" rx="14" stroke="#f7c878" stroke-width="2" fill="#192842"/><text x="575" y="356" fill="#f7c878" font-size="25" font-weight="600">本地网络</text>
+</g></svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 410" width="680" height="410" role="img">
+<title>刷新与回滚</title>
+<defs><pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M0 28V0H28" fill="none" stroke="#21304a"/></pattern></defs>
+<rect width="100%" height="100%" fill="#101a2d"/><rect width="100%" height="100%" fill="url(#grid)"/>
+<g font-family="Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle">
+<text x="61" y="52" fill="#62e5cb" font-size="24" font-weight="600">04</text>
+<text x="355" y="54" fill="#edf3ff" font-size="30" font-weight="600">一次只刷新一份订阅</text>
+<rect x="24" y="95" width="245" height="66" rx="14" stroke="#80baff" stroke-width="2" fill="#192842"/><text x="146.5" y="137" fill="#80baff" font-size="25" font-weight="600">更新 A，保留 B</text>
+<path fill="#80baff" d="M304 126h44v-7l14 9-14 9v-7h-44z"/><rect x="396" y="95" width="260" height="66" rx="14" stroke="#80baff" stroke-width="2" fill="#192842"/><text x="526" y="137" fill="#80baff" font-size="25" font-weight="600">核对节点和选择</text>
+<path d="M526 161v45H156v43l-9 -10m9 10l9 -10" fill="none" stroke="#62e5cb" stroke-width="4"/><rect x="24" y="265" width="260" height="66" rx="14" stroke="#62e5cb" stroke-width="2" fill="#192842"/><text x="154" y="307" fill="#62e5cb" font-size="25" font-weight="600">新连接核对路由</text>
+<path fill="#62e5cb" d="M310 296h44v-7l14 9-14 9v-7h-44z"/><rect x="396" y="265" width="260" height="66" rx="14" stroke="#62e5cb" stroke-width="2" fill="#192842"/><text x="526" y="307" fill="#62e5cb" font-size="25" font-weight="600">等统计更新再对账</text>
+<text x="340" y="381" fill="#f7c878" font-size="24" font-weight="600">加载失败 → 切回原配置，恢复客户端开关</text>
+</g></svg>

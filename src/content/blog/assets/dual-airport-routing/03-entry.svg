@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 440" width="680" height="440" role="img">
+<title>两端入口</title>
+<defs><pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M0 28V0H28" fill="none" stroke="#21304a"/></pattern></defs>
+<rect width="100%" height="100%" fill="#101a2d"/><rect width="100%" height="100%" fill="url(#grid)"/>
+<g font-family="Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle">
+<text x="61" y="52" fill="#62e5cb" font-size="24" font-weight="600">03</text>
+<text x="355" y="54" fill="#edf3ff" font-size="30" font-weight="600">先看请求从哪里进来</text>
+<text x="145" y="112" fill="#62e5cb" font-size="25" font-weight="600">Android</text>
+<text x="527" y="112" fill="#80baff" font-size="25" font-weight="600">Windows</text>
+<rect x="25" y="142" width="245" height="66" rx="14" stroke="#62e5cb" stroke-width="2" fill="#192842"/><text x="147.5" y="184" fill="#62e5cb" font-size="25" font-weight="600">微信 · QQ</text>
+<rect x="410" y="142" width="245" height="66" rx="14" stroke="#80baff" stroke-width="2" fill="#192842"/><text x="532.5" y="184" fill="#80baff" font-size="25" font-weight="600">TUN 接管的连接</text>
+<path d="M148 208v72l-10 -12m10 12l10 -12" fill="none" stroke="#62e5cb" stroke-width="4"/><path d="M532 208v72l-10 -12m10 12l10 -12" fill="none" stroke="#80baff" stroke-width="4"/><rect x="25" y="296" width="245" height="66" rx="14" stroke="#62e5cb" stroke-width="2" fill="#192842"/><text x="147.5" y="338" fill="#62e5cb" font-size="25" font-weight="600">绕过 VPN</text>
+<rect x="410" y="296" width="245" height="66" rx="14" stroke="#80baff" stroke-width="2" fill="#192842"/><text x="532.5" y="338" fill="#80baff" font-size="25" font-weight="600">进入规则表</text>
+<text x="340" y="409" fill="#edf3ff" font-size="24" font-weight="600">Android 其他被接管的应用也会进入规则表</text>
+</g></svg>

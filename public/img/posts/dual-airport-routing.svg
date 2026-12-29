@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 356" width="680" height="356" role="img">
+<title>双机场分流</title>
+<defs><pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M0 28V0H28" fill="none" stroke="#21304a"/></pattern></defs>
+<rect width="100%" height="100%" fill="#101a2d"/><rect width="100%" height="100%" fill="url(#grid)"/>
+<g font-family="Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle">
+<text x="340" y="72" fill="#edf3ff" font-size="45" font-weight="600">双机场分流</text>
+<rect x="40" y="150" width="165" height="66" rx="14" stroke="#edf3ff" stroke-width="2" fill="#192842"/><text x="122.5" y="192" fill="#edf3ff" font-size="25" font-weight="600">Mihomo</text>
+<path d="M205 183H275Q300 183 300 144H390" fill="none" stroke="#62e5cb" stroke-width="4"/><path fill="#62e5cb" d="M380 142h44v-7l14 9-14 9v-7h-44z"/><rect x="445" y="111" width="190" height="66" rx="14" stroke="#62e5cb" stroke-width="2" fill="#192842"/><text x="540" y="153" fill="#62e5cb" font-size="25" font-weight="600">AI-Fixed</text>
+<path d="M205 183H275Q300 183 300 277H390" fill="none" stroke="#80baff" stroke-width="4"/><path fill="#80baff" d="M380 275h44v-7l14 9-14 9v-7h-44z"/><rect x="445" y="244" width="190" height="66" rx="14" stroke="#80baff" stroke-width="2" fill="#192842"/><text x="540" y="286" fill="#80baff" font-size="25" font-weight="600">General</text>
+</g></svg>
