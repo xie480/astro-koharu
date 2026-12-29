@@ -14,7 +14,8 @@ html.dark[data-edition] {
 }
 .dark[data-edition] :is(.sheets, #yilena-intro.painted)::after,
 .dark[data-edition] :is(.sheets, #yilena-intro.painted)::before {
-  background-blend-mode: multiply;
+  /* 只将染色层压在纸纹上；若纸纹再与深棕底相乘，闭合帧会近黑。 */
+  background-blend-mode: multiply, normal;
 }
 html.dark[data-edition] #yilena-intro:not([hidden]) {
   background: var(--stock);
