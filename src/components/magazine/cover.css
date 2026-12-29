@@ -1,0 +1,366 @@
+html[data-edition] {
+  --stock: linear-gradient(#fffaf5aa, #fffaf5aa), #fff3e7 url("/intro/paper.webp");
+  --turn: 1750ms;
+  --ease-paper: cubic-bezier(0.44, 0, 0.74, 0.58);
+  background: var(--stock);
+  scrollbar-gutter: auto;
+}
+[data-edition] body {
+  margin: 0;
+  background: transparent;
+}
+.folio {
+  position: fixed;
+  inset: 0;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--stock);
+  color: #281917;
+  font-family: "Times New Roman", "Songti SC", SimSun, serif;
+}
+.folio .face {
+  position: absolute;
+  width: max(95vw, 103dvh);
+  max-width: none;
+  left: 23%;
+  top: 34%;
+  translate: -37% -34%;
+  opacity: 0;
+}
+.portrait-ready .face {
+  opacity: 1;
+}
+[data-edition="slit"] .face {
+  width: max(108vw, 90dvh);
+  left: 37%;
+  top: 45%;
+  transform-origin: 37% 34%;
+  rotate: -6deg;
+}
+.sheets {
+  position: absolute;
+  inset: 0;
+  filter: drop-shadow(-4px 5px 6px #47242142);
+}
+.sheets::after,
+[data-edition] #yilena-intro.painted::after,
+[data-edition="slit"] :is(.sheets, #yilena-intro.painted)::before {
+  position: absolute;
+  content: "";
+  inset: 0;
+  background: var(--stock);
+  clip-path: var(--cut);
+  transform-origin: right;
+}
+[data-edition="slit"] :is(.sheets, #yilena-intro.painted)::before {
+  clip-path: polygon(0 0, var(--upper), 100% 0);
+}
+[data-edition="slit"] :is(.sheets, #yilena-intro.painted)::after {
+  clip-path: polygon(0 100%, var(--lower), 100% 100%);
+}
+.silk {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.silk path {
+  fill: none;
+  stroke: #a30f24;
+  stroke-width: 1.8;
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  filter: drop-shadow(0 1px 1px #69122250);
+}
+.petal {
+  position: absolute;
+  left: 89%;
+  top: 21%;
+  width: 4vw;
+  aspect-ratio: 2;
+  border-radius: 100% 0 100% 0;
+  rotate: -18deg;
+  background: linear-gradient(20deg, #f4a4a6aa, #fff5f080), url("/intro/paper.webp");
+  box-shadow:
+    inset 1px 1px 2px #ce525b60,
+    3px 7px 6px #86332b26;
+}
+.petal.second {
+  left: 49%;
+  top: 87%;
+  rotate: 59deg;
+}
+[data-edition="slit"] .petal {
+  top: 68%;
+  left: 82%;
+}
+[data-edition="slit"] .second {
+  top: 80%;
+  left: 12%;
+}
+.mast {
+  position: absolute;
+  top: 51%;
+  right: 5%;
+  width: 36%;
+  text-align: center;
+}
+.mast h1 {
+  font:
+    italic bold min(11vw, 21dvh) / 1 "Times New Roman",
+    serif;
+  letter-spacing: -0.055em;
+  transform: skewX(-8deg);
+  margin: 0 0 4dvh;
+}
+.mast nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.mast :is(a, button) {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding-inline: 1.9vw;
+  font:
+    600 clamp(15px, 1.3vw, 26px) / 1.4 SimSun,
+    serif;
+  letter-spacing: 0.15em;
+  cursor: pointer;
+  color: inherit;
+  text-decoration: none;
+  transition:
+    color 0.2s,
+    translate 0.2s;
+}
+.mast nav > * + *::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  height: 1em;
+  width: 1px;
+  background: #713a3280;
+}
+.mast :is(a, button):is(:hover, :focus-visible) {
+  color: #a30f24;
+  translate: 0 -2px;
+}
+.mast :focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+[data-edition="slit"] .mast {
+  top: 69%;
+  right: 32%;
+}
+[data-edition="slit"] nav {
+  position: fixed;
+  top: 5%;
+  right: 3%;
+}
+[data-edition="slit"] h1 {
+  font-size: min(12vw, 21dvh);
+}
+
+/* 以原画眼睛为变换原点。纸面闭合后再隐藏视频，保留原组件的结束事件和清理逻辑。 */
+[data-edition].cover-motion[data-yilena-intro="painted"] {
+  animation: none;
+}
+[data-edition].cover-motion #yilena-intro.painted {
+  animation: handoff var(--turn) linear 180ms both;
+}
+[data-edition].cover-motion #yilena-intro.painted span {
+  transform-origin: var(--eye);
+  animation: push-in var(--turn) var(--ease-paper) 180ms both;
+}
+[data-edition] #yilena-intro.painted::before {
+  z-index: 1;
+}
+[data-edition="line"] #yilena-intro.painted::after {
+  right: -100vw;
+  animation: fold var(--turn) var(--ease-paper) 180ms both;
+}
+[data-edition="slit"] #yilena-intro.painted::before {
+  transform-origin: top;
+  animation: upper var(--turn) var(--ease-paper) 180ms both;
+}
+[data-edition="slit"] #yilena-intro.painted::after {
+  transform-origin: bottom;
+  animation: lower var(--turn) var(--ease-paper) 180ms both;
+}
+[data-edition][data-yilena-intro] :is(.mast, .silk, .petal) {
+  visibility: hidden;
+}
+@keyframes handoff {
+  0%,
+  47% {
+    background: var(--stock);
+  }
+  48%,
+  100% {
+    background: transparent;
+  }
+}
+@keyframes push-in {
+  0% {
+    transform: scale(1);
+  }
+  47% {
+    transform: translate(-16%, 6%) scale(2.8);
+    visibility: visible;
+  }
+  48%,
+  100% {
+    transform: translate(-16%, 6%) scale(2.8);
+    visibility: hidden;
+  }
+}
+@keyframes fold {
+  0% {
+    transform: translateX(74vw);
+  }
+  47%,
+  48% {
+    animation-timing-function: cubic-bezier(0.18, 0.6, 0.3, 1);
+    transform: translateX(-84vw);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+@keyframes upper {
+  0% {
+    transform: scaleY(0);
+  }
+  47%,
+  48% {
+    animation-timing-function: cubic-bezier(0.18, 0.6, 0.3, 1);
+    transform: scaleY(2.08);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes lower {
+  0% {
+    transform: scaleY(0);
+  }
+  47%,
+  48% {
+    animation-timing-function: cubic-bezier(0.18, 0.6, 0.3, 1);
+    transform: scaleY(1.56);
+  }
+  100% {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #yilena-intro:not(.painted) .silk {
+    visibility: hidden;
+  }
+  #yilena-intro.painted .silk {
+    visibility: visible;
+    z-index: 2;
+  }
+  #yilena-intro.painted .silk path {
+    animation: embroider 1430ms ease-in-out 460ms both;
+  }
+  html:not([data-yilena-intro]) .mast h1 {
+    animation: arrive 0.65s ease-out 0.18s both;
+  }
+  html:not([data-yilena-intro]) .mast nav {
+    animation: arrive 0.55s ease-out 0.33s both;
+  }
+  html:not([data-yilena-intro]) .petal {
+    animation:
+      arrive 0.65s ease-out both,
+      drift 6s ease-in-out infinite alternate;
+  }
+}
+@keyframes embroider {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+@keyframes drift {
+  to {
+    transform: translate(8px, -9px) rotate(14deg);
+  }
+}
+@media (orientation: portrait) {
+  [data-edition="line"] :is(.sheets, #yilena-intro.painted)::after {
+    clip-path: polygon(0 100%, var(--mobile), 100% 100%);
+    transform-origin: bottom;
+  }
+  [data-edition="line"] #yilena-intro.painted::after {
+    right: 0;
+    animation-name: lift;
+  }
+  [data-edition="line"] .face {
+    width: max(115vw, 68dvh);
+    left: 34%;
+    top: 23%;
+  }
+  [data-edition="slit"] .face {
+    width: max(126vw, 72dvh);
+    rotate: none;
+    left: 32%;
+    top: 45%;
+  }
+  [data-edition] .mast {
+    width: 100%;
+    right: 0;
+    top: 67%;
+  }
+  [data-edition] .mast h1 {
+    font-size: min(25vw, 14dvh);
+    margin-bottom: 2dvh;
+  }
+  .mast :is(a, button) {
+    padding-inline: 4vw;
+  }
+  [data-edition="slit"] nav {
+    right: 0;
+    width: 100%;
+  }
+  [data-edition="line"] .silk {
+    top: 19%;
+    height: 88%;
+  }
+  .silk path {
+    stroke-width: 1.35;
+  }
+  .petal {
+    width: 9vw;
+    left: 78%;
+    top: 55%;
+  }
+  .petal.second {
+    left: 10%;
+    top: 92%;
+  }
+}
+@keyframes lift {
+  0% {
+    transform: scaleY(0);
+  }
+  47%,
+  48% {
+    animation-timing-function: cubic-bezier(0.18, 0.6, 0.3, 1);
+    transform: scaleY(3.4);
+  }
+  100% {
+    transform: none;
+  }
+}

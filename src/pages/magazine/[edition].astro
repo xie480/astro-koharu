@@ -1,0 +1,50 @@
+---
+import SearchDialog from '@components/layout/SearchDialog';
+import SearchPortal from '@components/layout/SearchPortal.astro';
+import YilenaIntro from '@components/layout/YilenaIntro.astro';
+import Cover from '@components/magazine/Cover.astro';
+import BootScripts from '@layouts/BootScripts.astro';
+import portrait from '@/assets/magazine/portrait.webp';
+import '@styles/index.css';
+
+/** 仅在明确开启本地预览时生成两个入口，正常构建不发布。 */
+export function getStaticPaths() {
+  if (import.meta.env.MAGAZINE_PREVIEW !== '1') return [];
+  return [{ params: { edition: '04' } }, { params: { edition: '06' } }];
+}
+
+const slit = Astro.params.edition === '06';
+---
+<!doctype html>
+<html lang="zh-CN" data-edition={slit ? 'slit' : 'line'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Yilena · {slit ? '纸隙' : '一线'}</title>
+    <link rel="preload" href={portrait.src} as="image" fetchpriority="high" />
+    <BootScripts />
+    <script is:inline>
+      /** 每次直接访问都可预览，不消费站点首次播放记录。 */
+      (function prepareCover() {
+        const root = document.documentElement;
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches || root.classList.contains('motion-off')) return;
+        root.dataset.yilenaIntro = 'magazine-preview';
+        const film = document.createElement('video');
+        if (matchMedia('(orientation: landscape)').matches && film.canPlayType('video/webm; codecs="vp9"')) {
+          film.muted = true;
+          film.playsInline = true;
+          film.preload = 'auto';
+          film.src = '/intro/landscape.webm';
+          window.yilenaIntroFilm = film;
+        }
+      })();
+    </script>
+  </head>
+  <body data-pagefind-ignore>
+    <YilenaIntro />
+    <Cover slit={slit} />
+    <SearchDialog client:load />
+    <SearchPortal />
+  </body>
+</html>
