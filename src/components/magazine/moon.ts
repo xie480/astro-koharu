@@ -11,7 +11,7 @@ const vertical = [
   'M150 127H250M197 127L262 242L211 337H155M211 337H268',
   'M450 96Q373 92 258 243',
   'M380 174L328 299Q331 349 475 118L395 305Q420 333 521 218Q590 214 467 269Q445 355 598 218L559 312Q708 139 627 303Q663 330 741 219Q810 209 700 300Q661 337 787 218L762 304L805 279',
-  'M594 193C254 200 192 592 682 545',
+  'M620 400C402 353 265 511 245 691',
 ];
 const DURATION = 3050;
 
@@ -45,7 +45,7 @@ function pigment() {
   return brush;
 }
 
-/** 分别从眼睛、花枝和远山落色，沿画稿方向扩大湿边。 */
+/** 分别从月牙、花枝和远山落色，沿画稿方向扩大湿边。 */
 function bleed(ctx: CanvasRenderingContext2D, brush: HTMLCanvasElement, x: number, y: number, r: number) {
   if (r > 0) ctx.drawImage(brush, x - r, y - r, 2 * r, 2 * r);
 }
@@ -66,11 +66,12 @@ export async function paintMoon(dialog: HTMLDialogElement, src: string) {
   if (!paper || !dialog.open) return;
   const canvas = document.createElement('canvas');
   const ctx = canvas.getContext('2d');
-  const art = composeNight(sky, original);
-  if (!ctx || !art) {
+  const plate = composeNight(sky, original);
+  if (!ctx || !plate) {
     dialog.dispatchEvent(new Event('moon-error'));
     return;
   }
+  const art = plate;
   const width = art.width;
   const height = art.height;
   const portrait = height > width;
@@ -109,7 +110,7 @@ export async function paintMoon(dialog: HTMLDialogElement, src: string) {
       ctx.setLineDash([amount * stroke.length, stroke.length + 1]);
       ctx.stroke(stroke.line);
     }
-    bleed(ctx, brush, portrait ? 452 : 1250, portrait ? 860 : 344, 730 * progress(time, 700, 1610));
+    bleed(ctx, brush, portrait ? 356 : 941, portrait ? 481 : 213, 980 * progress(time, 700, 1610));
     bleed(ctx, brush, portrait ? 197 : 308, portrait ? 1490 : 820, 895 * progress(time, 1120, 1590));
     bleed(ctx, brush, portrait ? 810 : 105, portrait ? 1240 : 50, 660 * progress(time, 1450, 1330));
     bleed(ctx, brush, width / 2, height / 2, 2120 * progress(time, 1580, 1460));
