@@ -1,7 +1,3 @@
-// 亮版 SVG 内已有和 Anima 原画对齐的逐笔轨迹。只读取人物组，不执行外部样式。
-const moonWide = 'M1030 114C811 66 712 423 1062 406C816 365 887 169 1030 114Z';
-const moonTall = 'M635 407C427 338 219 528 246 710Q268 698 306 661Q363 451 635 407Z';
-
 /** 在枝梢添加五瓣花，复用同一个局部坐标系。 */
 function blossom(x: number, y: number, r: number) {
   const flower = new Path2D();
@@ -17,7 +13,7 @@ function blossom(x: number, y: number, r: number) {
   return flower;
 }
 
-/** 读取原画中分组的落笔时间，并增加只属于夜景的月牙与花枝。 */
+/** 读取原画中分组的落笔时间，并增加只属于夜景的花枝，月亮留在水彩背景中。 */
 export async function nightSketch(tall: boolean) {
   const res = await fetch(tall ? '/intro/portrait.svg' : '/intro/landscape.svg');
   if (!res.ok) throw new Error('无法读取人物线稿');
@@ -36,13 +32,6 @@ export async function nightSketch(tall: boolean) {
     const [delay, duration, width] = schedule;
     strokes.push({ path: new Path2D(d), delay, duration, width, length: node.getTotalLength() });
   }
-  strokes.push({
-    path: new Path2D(tall ? moonTall : moonWide),
-    delay: 60,
-    duration: 930,
-    width: 2.8,
-    length: tall ? 1300 : 1200,
-  });
   const branch = tall
     ? 'M0 1600Q121 1570 214 1668M712 1669Q786 1588 940 1564'
     : 'M0 143Q63 54 213 38L437 48M1400 938Q1616 849 1672 532';
