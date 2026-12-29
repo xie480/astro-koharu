@@ -23,7 +23,7 @@ html.dark[data-edition] #yilena-intro:not([hidden]) {
 [data-moon-art] #yilena-intro span {
   background: #171628 url("/intro/paper.webp");
   background-blend-mode: multiply;
-  --eye: 75% 34%;
+  --eye: 74% 36%;
 }
 [data-moon-art] #yilena-intro span::after {
   content: none;
@@ -35,7 +35,7 @@ html.dark[data-edition] #yilena-intro:not([hidden]) {
 }
 @media (orientation: portrait) {
   [data-moon-art] #yilena-intro span {
-    --eye: 48% 44%;
+    --eye: 48% 51%;
   }
 }
 .dark .folio .petal {
