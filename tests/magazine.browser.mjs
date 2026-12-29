@@ -35,10 +35,16 @@ test('杂志封面与真实首页', { skip: !origin }, async (t) => {
             assert.equal(await page.locator('.mast p').innerText(), 'Memory');
             await page.emulateMedia({ colorScheme: 'dark' });
             await page.waitForFunction(() => document.querySelector('.face')?.getAttribute('src')?.includes('night'));
+            const entrance = page.getByRole('link', { name: '进入博客' });
+            assert.ok((await entrance.boundingBox()).height >= 44);
             await page.keyboard.press('Tab');
             assert.equal(await page.evaluate(() => document.activeElement.getAttribute('href')), '/');
             await page.keyboard.press('Enter');
-            await page.waitForSelector('.opening .upper-half');
+            await page.waitForSelector(edition === '04' ? '.opening .upper-half' : '.opening .leaf-back');
+            if (edition === '06') {
+              assert.equal(await page.locator('.folio').count(), 1);
+              assert.equal(await page.locator('.opening .folio').evaluate((el) => getComputedStyle(el).transform), 'none');
+            }
             await page.waitForSelector('[data-magazine]', { state: 'detached' });
             assert.equal(new URL(page.url()).pathname, '/');
             assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), 'dark');
@@ -111,7 +117,7 @@ test('杂志封面与真实首页', { skip: !origin }, async (t) => {
       const page = await browser.newPage({ colorScheme: 'dark' });
       page.setDefaultTimeout(12000);
       try {
-        await page.route(/\/(?:intro\/|_astro\/night\.)/, (route) => route.abort());
+        await page.route(/\/(?:intro\/|_astro\/(?:night\.|moon-))/, (route) => route.abort());
         await page.goto(new URL('/magazine/06/', origin).href, { waitUntil: 'domcontentloaded' });
         await page.waitForSelector('.enter');
         await page.locator('.enter').click();
