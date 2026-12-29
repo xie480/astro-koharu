@@ -100,73 +100,6 @@ html[data-edition] {
   top: 80%;
   left: 12%;
 }
-.mast {
-  position: absolute;
-  top: 51%;
-  right: 5%;
-  width: 36%;
-  text-align: center;
-}
-.mast h1 {
-  font:
-    italic bold min(11vw, 21dvh) / 1 "Times New Roman",
-    serif;
-  letter-spacing: -0.055em;
-  transform: skewX(-8deg);
-  margin: 0 0 4dvh;
-}
-.mast nav {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.mast :is(a, button) {
-  position: relative;
-  display: grid;
-  place-items: center;
-  min-height: 44px;
-  min-width: 44px;
-  padding-inline: 1.9vw;
-  font:
-    600 clamp(15px, 1.3vw, 26px) / 1.4 SimSun,
-    serif;
-  letter-spacing: 0.15em;
-  cursor: pointer;
-  color: inherit;
-  text-decoration: none;
-  transition:
-    color 0.2s,
-    translate 0.2s;
-}
-.mast nav > * + *::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  height: 1em;
-  width: 1px;
-  background: #713a3280;
-}
-.mast :is(a, button):is(:hover, :focus-visible) {
-  color: #a30f24;
-  translate: 0 -2px;
-}
-.mast :focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 2px;
-}
-[data-edition="slit"] .mast {
-  top: 69%;
-  right: 32%;
-}
-[data-edition="slit"] nav {
-  position: fixed;
-  top: 5%;
-  right: 3%;
-}
-[data-edition="slit"] h1 {
-  font-size: min(12vw, 21dvh);
-}
-
 /* 以原画眼睛为变换原点。纸面闭合后再隐藏视频，保留原组件的结束事件和清理逻辑。 */
 [data-edition].cover-motion[data-yilena-intro="painted"] {
   animation: none;
@@ -273,7 +206,7 @@ html[data-edition] {
   html:not([data-yilena-intro]) .mast h1 {
     animation: arrive 0.65s ease-out 0.18s both;
   }
-  html:not([data-yilena-intro]) .mast nav {
+  html:not([data-yilena-intro]) .mast .enter {
     animation: arrive 0.55s ease-out 0.33s both;
   }
   html:not([data-yilena-intro]) .petal {
@@ -317,22 +250,6 @@ html[data-edition] {
     rotate: none;
     left: 32%;
     top: 45%;
-  }
-  [data-edition] .mast {
-    width: 100%;
-    right: 0;
-    top: 67%;
-  }
-  [data-edition] .mast h1 {
-    font-size: min(25vw, 14dvh);
-    margin-bottom: 2dvh;
-  }
-  .mast :is(a, button) {
-    padding-inline: 4vw;
-  }
-  [data-edition="slit"] nav {
-    right: 0;
-    width: 100%;
   }
   [data-edition="line"] .silk {
     top: 19%;

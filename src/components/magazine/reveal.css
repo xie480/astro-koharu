@@ -1,0 +1,284 @@
+/* 主题由 BootScripts 写入根节点。纸、墨、线与人像分别换色。 */
+html[data-edition] {
+  --ink: #3a201d;
+  --wine: #912437;
+  --thread: #aa1a2c;
+
+  overflow: hidden;
+}
+html.dark[data-edition] {
+  --stock: linear-gradient(112deg, #2a1919f5, #170f12fa), #24191a url("/intro/paper.webp");
+  --ink: #ffe9cd;
+  --wine: #f3a9a2;
+  --thread: #b23d50;
+}
+.dark[data-edition] :is(.sheets, #yilena-intro.painted)::after,
+.dark[data-edition] :is(.sheets, #yilena-intro.painted)::before {
+  background-blend-mode: multiply;
+}
+html.dark[data-edition] #yilena-intro:not([hidden]) {
+  background: var(--stock);
+}
+.dark[data-edition] #yilena-intro span {
+  background: #321d23;
+}
+.dark[data-edition] #yilena-intro span :is(img, video) {
+  mix-blend-mode: luminosity;
+}
+.dark[data-edition] #yilena-intro span::after {
+  content: "";
+  background: linear-gradient(135deg, #2a1119b8, #6c283258 55%, #1a08137a);
+}
+.dark .folio .petal {
+  background: linear-gradient(25deg, #59172be6, #a95852d6), url("/intro/paper.webp");
+  box-shadow:
+    inset 1px 2px 3px #f5968677,
+    2px 6px 6px #0e050a60;
+}
+.folio {
+  z-index: 2147483000;
+  color: var(--ink);
+}
+.silk path {
+  stroke: var(--thread);
+}
+.mast {
+  position: absolute;
+  width: 40%;
+  right: 3%;
+  top: 53%;
+  text-align: center;
+  line-height: 1;
+}
+.mast p {
+  color: var(--wine);
+  font:
+    400 min(3.4vw, 6dvh) / 1 "Kunstler Script",
+    "Brush Script MT",
+    "Segoe Script",
+    cursive;
+  margin: 0 0 1.2dvh;
+  transform: rotate(-5deg);
+}
+.mast h1 {
+  font:
+    600 min(4vw, 8dvh) / 1.25 "Yu Mincho",
+    "Hiragino Mincho ProN",
+    "Songti SC",
+    SimSun,
+    serif;
+  letter-spacing: 0.16em;
+  margin: 0 0 3dvh;
+  padding-left: 0.16em;
+}
+.enter {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 1em;
+  padding: 0.75em 1.6em;
+  border-radius: 50% / 12%;
+  background: #892939;
+  box-shadow:
+    inset 0 0 0 1px #cc747454,
+    0 4px 12px #44162022;
+  color: #fff4e2;
+  letter-spacing: 0.22em;
+  text-decoration: none;
+  font:
+    600 clamp(15px, 1.15vw, 21px) / 1.25 "Songti SC",
+    SimSun,
+    serif;
+  transition:
+    background 0.25s,
+    transform 0.25s;
+}
+.enter span {
+  font-family: serif;
+  transition: transform 0.25s;
+}
+.enter:hover,
+.enter:focus-visible {
+  background: #a33245;
+  transform: translateY(-2px);
+}
+.enter:hover span {
+  transform: translateX(4px);
+}
+.enter:focus-visible {
+  outline: 2px solid var(--wine);
+  outline-offset: 5px;
+}
+.enter:active {
+  transform: translateY(1px);
+}
+.enter[aria-busy="true"] {
+  cursor: progress;
+}
+.mast output {
+  display: block;
+  font-size: 14px;
+  margin-top: 6px;
+}
+[data-edition="slit"] .mast {
+  top: 66%;
+  right: 30%;
+}
+[data-edition="slit"] .mast h1 {
+  font-size: min(3.3vw, 6.4dvh);
+  margin-bottom: 1.5dvh;
+}
+[data-edition="slit"] .mast p {
+  font-size: min(3vw, 5dvh);
+  margin-bottom: 0.5dvh;
+}
+@media (orientation: portrait) {
+  [data-edition] .folio .mast {
+    width: 100%;
+    right: 0;
+    top: 65%;
+  }
+  [data-edition="slit"] .folio .mast {
+    top: 66%;
+  }
+  .folio .mast p,
+  [data-edition="slit"] .folio .mast p {
+    font-size: min(12vw, 6dvh);
+    margin-bottom: 1dvh;
+  }
+  [data-edition] .folio .mast h1 {
+    font-size: min(9vw, 6.5dvh);
+    margin-bottom: 2.2dvh;
+  }
+}
+@media (orientation: landscape) and (max-height: 550px) {
+  .folio .mast p {
+    font-size: 6dvh;
+  }
+  .folio .mast .enter {
+    padding: 0.4em 1em;
+    min-height: 38px;
+    font-size: 14px;
+  }
+  [data-edition="slit"] .mast {
+    top: 65%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .folio .enter,
+  .folio .enter span {
+    transition: none;
+  }
+}
+/* 交换后固定封面，首图已就绪再分别移走两半。 */
+html .holding .folio :is(.enter, h1, .petal) {
+  animation: none;
+  transition: none;
+}
+.holding .folio {
+  pointer-events: none;
+}
+.opening .folio {
+  animation: page-right 1150ms cubic-bezier(0.61, 0, 0.23, 1) both;
+}
+.opening .upper-half {
+  animation-name: page-left;
+}
+.opening .folio .silk path {
+  animation: unwind 720ms ease-in both;
+}
+.opening .folio .mast {
+  animation: leave-print 420ms ease-in both;
+}
+[data-edition="line"] .opening .folio {
+  clip-path: polygon(100% 0, var(--cut-line), 100% 100%);
+}
+[data-edition="line"] .opening .upper-half {
+  clip-path: polygon(0 0, var(--cut-line), 0 100%);
+}
+[data-edition="slit"] .opening .folio {
+  clip-path: polygon(0 100%, var(--split), 100% 100%);
+  animation-name: page-down;
+}
+[data-edition="slit"] .opening .upper-half {
+  clip-path: polygon(0 0, var(--split), 100% 0);
+  animation-name: page-up;
+}
+@media (orientation: portrait) {
+  [data-edition="line"] .opening .folio {
+    clip-path: polygon(0 100%, var(--mobile), 100% 100%);
+    animation-name: fold-away;
+  }
+  [data-edition="line"] .opening .upper-half {
+    clip-path: polygon(0 0, var(--mobile), 100% 0);
+    animation-name: lift-away;
+  }
+}
+/* 竖向封面沿斜口法线分离，给手势和蝴蝶结留出退场空间。 */
+@keyframes fold-away {
+  0%,
+  12% {
+    transform: none;
+  }
+  to {
+    transform: translate(42%, 73%) rotate(9deg);
+  }
+}
+@keyframes lift-away {
+  0%,
+  18% {
+    transform: none;
+  }
+  to {
+    transform: translate(-42%, -76%) rotate(-7deg);
+  }
+}
+@keyframes page-right {
+  0%,
+  12% {
+    transform: none;
+  }
+  100% {
+    transform: translate(90%, 12%) rotate(7deg);
+  }
+}
+@keyframes page-left {
+  0%,
+  18% {
+    transform: none;
+  }
+  100% {
+    transform: translate(-92%, -10%) rotate(-5deg);
+  }
+}
+@keyframes page-down {
+  0%,
+  12% {
+    transform: none;
+  }
+  100% {
+    transform: translateY(75%) rotate(3deg);
+  }
+}
+@keyframes page-up {
+  0%,
+  12% {
+    transform: none;
+  }
+  100% {
+    transform: translateY(-75%) rotate(-3deg);
+  }
+}
+@keyframes unwind {
+  to {
+    stroke-dashoffset: 1;
+    transform: translateX(8%);
+  }
+}
+@keyframes leave-print {
+  to {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}

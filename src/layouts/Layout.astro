@@ -48,7 +48,7 @@ const isPostPage = stripLocaleFromPath(Astro.url.pathname).startsWith('/post/');
 ---
 
 <!doctype html>
-<html transition:name="root" transition:animate={pageTransition} lang={getHtmlLang(locale)}>
+<html data-magazine-preview={import.meta.env.MAGAZINE_PREVIEW === '1' ? '' : undefined} transition:name="root" transition:animate={pageTransition} lang={getHtmlLang(locale)}>
   <head>
     <HeadMeta meta={meta} />
 
@@ -69,6 +69,8 @@ const isPostPage = stripLocaleFromPath(Astro.url.pathname).startsWith('/post/');
       /** 在正文到达前铺满视口和滚动条预留区，避免暗色主题先露出底色。 */
       (function prepareIntro() {
         const root = document.documentElement;
+        // 预览构建只在两张封面直接打开时绘制开场，内容页不抢占转场。
+        if (root.hasAttribute('data-magazine-preview')) return;
         if (root.dataset.motion !== 'lively' || root.classList.contains('motion-off')) return;
         const sessionKey = 'yilena-intro-seen';
         try {

@@ -1,6 +1,8 @@
 ---
+import night from '@/assets/magazine/night.webp';
 import portrait from '@/assets/magazine/portrait.webp';
-import './cover.css';
+import styles from './cover.css?inline';
+import reveal from './reveal.css?inline';
 
 interface Props {
   slit: boolean;
@@ -25,12 +27,12 @@ const upper = paperEdge(48, 20);
 const lower = paperEdge(69, 57);
 const mobile = paperEdge(65, 44);
 const contours = slit
-  ? `:root{--upper:${upper};--lower:${lower}}@media(orientation:portrait){:root{--upper:${paperEdge(40, 29)};--lower:${paperEdge(66, 56)}}}`
-  : `:root{--cut:polygon(100% 0,${diagonal},100% 100%);--mobile:${mobile}}`;
+  ? `:root{--split:${paperEdge(58, 38)};--upper:${upper};--lower:${lower}}@media(orientation:portrait){:root{--upper:${paperEdge(40, 29)};--lower:${paperEdge(66, 56)}}}`
+  : `:root{--cut-line:${diagonal};--cut:polygon(100% 0,var(--cut-line),100% 100%);--mobile:${mobile}}`;
 ---
-<style is:inline set:html={contours} />
+<div data-magazine><style is:inline set:html={styles + reveal + contours} />
 <main class="folio" aria-label="夢の終着駅">
-  <img class="face" src={portrait.src} alt="" fetchpriority="high" decoding="sync" />
+  <img class="face" data-day={portrait.src} data-night={night.src} alt="" fetchpriority="high" decoding="sync" />
   <div class="sheets" aria-hidden="true"></div>
   <svg class="silk" viewBox="0 0 1600 900" preserveAspectRatio="none" fill="none" aria-hidden="true">
     {slit ? (
@@ -41,36 +43,10 @@ const contours = slit
   </svg>
   <i class="petal"></i><i class="petal second"></i>
   <div class="mast">
-    <h1>Yilena</h1>
-    <nav aria-label="主导航">
-      <a href="/posts/">文章</a>
-      <a href="/archives/">归档</a>
-      <a href="/about/">关于</a>
-      <button type="button" aria-label="搜索" aria-haspopup="dialog" id="folio-search">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/>
-        </svg>
-      </button>
-    </nav>
+    <p lang="en">Memory</p>
+    <h1 lang="ja">夢の終着駅</h1>
+    <a class="enter" href="/">进入博客<span aria-hidden="true">⟶</span></a>
+    <output aria-live="polite"></output>
   </div>
 </main>
-<script>
-  import { openModal } from '@store/modal';
-
-  /** 使用站点搜索弹窗及其键盘快捷键。 */
-  document.getElementById('folio-search')?.addEventListener('click', () => openModal('search'));
-</script>
-<script is:inline>
-  // 慢网或图片损坏时保留纸面和可用导航，不延长模态遮罩。
-  // 模态框位于浏览器顶层，先在纸面上画线，再由同坐标的正文线条承接。
-  const curtain = document.querySelector('#yilena-intro[open]');
-  if (curtain) curtain.append(document.querySelector('.silk').cloneNode(true));
-  const coverImage = document.querySelector('.folio .face');
-  coverImage.decode().then(() => {
-    // 已进入超时退场时不重启转场，避免慢图触发二次开场。
-    if (curtain && !curtain.classList.contains('painted')) document.documentElement.classList.add('cover-motion');
-    document.documentElement.classList.add('portrait-ready');
-  }).catch(() => {
-    coverImage.hidden = true;
-  });
-</script>
+</div>
