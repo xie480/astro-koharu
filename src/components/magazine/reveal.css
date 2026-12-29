@@ -17,21 +17,30 @@ html.dark[data-edition] {
   /* 只将染色层压在纸纹上；若纸纹再与深棕底相乘，闭合帧会近黑。 */
   background-blend-mode: multiply, normal;
 }
-html.dark[data-edition] #yilena-intro:not([hidden]) {
-  background: var(--stock);
+/* The encoded night film uses the exact same backing color. No brown letterbox.
+   The cover still has its own paper stock and is revealed by the original fold. */
+html.dark[data-edition][data-moon-art] {
+  --intro-stock: #171628;
+}
+html.dark[data-edition][data-moon-art][data-yilena-intro] {
+  background: var(--intro-stock);
+}
+html.dark[data-edition][data-moon-art] #yilena-intro:not([hidden]) {
+  background: var(--intro-stock);
 }
 [data-moon-art] #yilena-intro span {
-  background: #171628 url("/intro/paper.webp");
-  background-blend-mode: multiply;
+  background: var(--intro-stock);
   --eye: 74% 36%;
 }
-[data-moon-art] #yilena-intro span::after {
-  content: none;
+@media (orientation: landscape) and (aspect-ratio > 16 / 9) {
+  [data-moon-art] #yilena-intro span::after {
+    background: linear-gradient(to right, var(--intro-stock), transparent 2% 98%, var(--intro-stock));
+  }
 }
-[data-moon-art] canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
+@media (orientation: landscape) and (aspect-ratio < 169 / 100) {
+  [data-moon-art] #yilena-intro span::after {
+    background: linear-gradient(var(--intro-stock), transparent 3% 97%, var(--intro-stock));
+  }
 }
 @media (orientation: portrait) {
   [data-moon-art] #yilena-intro span {

@@ -1,3 +1,4 @@
+// Offline source for scripts/render-night-intro.mjs; never imported by the live cover.
 import { composeNight } from './plate';
 import { drawSketch, INK_STRETCH, nightSketch } from './sketch';
 

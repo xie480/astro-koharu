@@ -1,6 +1,4 @@
 ---
-import moonWide from '@/assets/magazine/moon-landscape.webp';
-import moonTall from '@/assets/magazine/moon-portrait.webp';
 import night from '@/assets/magazine/night.webp';
 import portrait from '@/assets/magazine/portrait.webp';
 
@@ -9,8 +7,9 @@ const { preview = false } = Astro.props;
 <style is:inline>
   html[data-edition] { background: #fff5e9; }
   html.dark[data-edition] { background: #24181b; color-scheme: dark; }
+  html.dark[data-yilena-intro] { background: #171628; }
 </style>
-<script is:inline define:vars={{preview, day:portrait.src, night:night.src, moonWide:moonWide.src, moonTall:moonTall.src}}>
+<script is:inline define:vars={{preview, day:portrait.src, night:night.src}}>
   /** 主题由 BootScripts 在此之前确定。只在新进入首页时抽签，刷新和站内回访不抢占阅读位置。 */
   (function prepareCover() {
     const root = document.documentElement;
@@ -43,16 +42,13 @@ const { preview = false } = Astro.props;
       return;
     }
     root.dataset.yilenaIntro = preview ? 'magazine-preview' : storageKey;
-    if (dark) {
-      root.dataset.moonArt = matchMedia('(orientation: portrait)').matches ? moonTall : moonWide;
-      return;
-    }
+    if (dark) root.dataset.moonArt = 'night';
     const film = document.createElement('video');
     if (matchMedia('(orientation: landscape)').matches && film.canPlayType('video/webm; codecs="vp9"')) {
       film.muted = true;
       film.playsInline = true;
       film.preload = 'auto';
-      film.src = '/intro/landscape.webm';
+      film.src = dark ? '/intro/moon-landscape.webm' : '/intro/landscape.webm';
       window.yilenaIntroFilm = film;
     }
   })();

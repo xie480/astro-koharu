@@ -15,7 +15,7 @@ test('随机封面和博客首页共用主题与历史记录', { skip: !origin }
       ['line', 'light', 390],
       ['slit', 'dark', 390],
     ]) {
-      await t.test(edition + ' ' + theme + ' ' + width, async () => {
+      await t.test(`${edition} ${theme} ${width}`, async () => {
         const mobile = width === 390;
         const page = await browser.newPage({
           colorScheme: theme === 'dark' ? 'light' : 'dark',
@@ -44,6 +44,25 @@ test('随机封面和博客首页共用主题与历史记录', { skip: !origin }
           assert.equal(await html.getAttribute('data-theme'), theme);
           await page.waitForSelector('#yilena-intro.drawing');
           assert.equal((await html.getAttribute('data-moon-art')) !== null, theme === 'dark');
+          const asset = (theme === 'dark' ? 'moon-' : '') + (mobile ? 'portrait' : 'landscape');
+          const overlay = page.locator('#yilena-intro');
+          assert.equal(await overlay.locator('canvas').count(), 0);
+          if (mobile) {
+            assert.deepEqual(
+              await overlay.locator('img').evaluateAll((layers) => layers.map((img) => new URL(img.src).pathname)),
+              [`/intro/${asset}.svg`, `/intro/${asset}.webp`],
+            );
+          } else {
+            const film = await overlay.locator('video').evaluate((video) => ({
+              path: new URL(video.currentSrc).pathname,
+              duration: video.duration,
+            }));
+            assert.equal(film.path, `/intro/${asset}.webm`);
+            assert.ok(film.duration > 2.2 && film.duration < 2.5);
+          }
+          if (theme === 'dark') {
+            assert.equal(await overlay.evaluate((dialog) => getComputedStyle(dialog).backgroundColor), 'rgb(23, 22, 40)');
+          }
           await page.waitForSelector('#yilena-intro', { state: 'detached' });
           const shell = page.locator('[data-app-shell]');
           assert.equal(await shell.evaluate((el) => el.inert), true);

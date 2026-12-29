@@ -25,7 +25,7 @@
     let pendingLayers = layers.length;
     const film = window.yilenaIntroFilm;
     delete window.yilenaIntroFilm;
-    const assets = orientation.matches ? '/intro/portrait' : '/intro/landscape';
+    const assets = '/intro/' + (root.dataset.moonArt ? 'moon-' : '') + (orientation.matches ? 'portrait' : 'landscape');
     const controller = new AbortController();
     const options = { signal: controller.signal };
     const fallbackDelay = 650;
@@ -172,16 +172,6 @@
     intro.hidden = false;
     timeout = setTimeout(dismiss, loadLimit);
     intro.showModal();
-    // 夜稿解码和播放分开计时，避免慢网络把结尾的纸面交接截断。
-    if (root.dataset.moonArt) {
-      intro.addEventListener('moon-ready', () => {
-        clearTimeout(timeout);
-        timeout = setTimeout(dismiss, playbackLimit);
-      }, options);
-      intro.addEventListener('moon-painted', revealPage, options);
-      intro.addEventListener('moon-error', dismiss, options);
-      return;
-    }
     if (film && !orientation.matches) loadFilm();
     else loadIllustration();
   })();

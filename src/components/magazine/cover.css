@@ -135,7 +135,7 @@ html[data-edition] {
 @keyframes handoff {
   0%,
   47% {
-    background: var(--stock);
+    background: var(--intro-stock, var(--stock));
   }
   48%,
   100% {

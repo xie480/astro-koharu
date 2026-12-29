@@ -1,5 +1,4 @@
 import { navigate } from 'astro:transitions/client';
-import { paintMoon } from './moon';
 import { closeSheets, crossSheets } from './turn';
 
 const HOME = '/';
@@ -92,7 +91,6 @@ function mountCover() {
   const silk = stage.querySelector('.silk');
   if (!link || !status || !face || !silk) return;
   const curtain = document.querySelector<HTMLDialogElement>('#yilena-intro[open]');
-  if (curtain && root.dataset.moonArt) void paintMoon(curtain, root.dataset.moonArt);
   if (curtain) curtain.append(silk.cloneNode(true));
 
   /** 只装载当前主题的特写。旧请求被系统换色打断时忽略过时结果。 */

@@ -88,59 +88,42 @@ test('杂志封面与真实首页', { skip: !origin }, async (t) => {
         });
       }
     }
-    await t.test('慢速夜景仍先完成勾线，再上色并完整交接', async () => {
-      const page = await browser.newPage({ colorScheme: 'dark' });
+    await t.test('夜色独立视频与明色共享预加载及播放时间线', async () => {
+      const page = await browser.newPage({ viewport: { width: 2048, height: 1017 }, colorScheme: 'dark' });
+      const requests = [];
+      page.on('request', (request) => requests.push(new URL(request.url()).pathname));
       try {
-        // 让下载与播放总时长跨过原来的八秒加载上限。
-        await page.route(/moon-landscape.*webp/, async (route) => {
-          await new Promise((resolve) => setTimeout(resolve, 1250));
-          await route.continue();
-        });
         await page.goto(new URL('/magazine/06/', origin).href, { waitUntil: 'domcontentloaded' });
-        await page.waitForFunction(() => document.querySelector('dialog canvas')?.isConnected);
-        const start = await page.evaluate(() => performance.now());
-        await page.waitForFunction(() => document.querySelector('dialog canvas')?.dataset.phase === 'ink');
-        const ink = await page.evaluate(() => performance.now());
-        await page.waitForFunction(() => document.querySelector('dialog canvas')?.dataset.phase === 'wash');
-        assert.ok(ink - start > 2700);
-        assert.ok((await page.evaluate(() => performance.now())) - ink > 300);
-        await page.waitForSelector('dialog.painted');
-        const handoff = await page.evaluate(() => performance.now());
+        await page.waitForSelector('#yilena-intro.drawing video');
+        const result = await page.locator('#yilena-intro video').evaluate((video) => ({
+          duration: video.duration,
+          src: new URL(video.currentSrc).pathname,
+          backdrop: getComputedStyle(video.closest('dialog')).backgroundColor,
+        }));
+        assert.equal(result.src, '/intro/moon-landscape.webm');
+        assert.ok(result.duration > 2.2 && result.duration < 2.5);
+        assert.equal(result.backdrop, 'rgb(23, 22, 40)');
+        assert.equal(await page.locator('#yilena-intro canvas').count(), 0);
+        await page.waitForSelector('#yilena-intro.painted');
         await page.waitForSelector('#yilena-intro', { state: 'detached' });
-        assert.ok((await page.evaluate(() => performance.now())) - handoff > 1400);
+        assert.ok(!requests.some((url) => /\/intro\/(?:moon-)?landscape\.(?:svg|webp)$/.test(url)));
       } finally {
         await page.close();
       }
     });
 
-    await t.test('桌面夜景后段仍在铺色，交接前完整呈现彩稿', async () => {
+    await t.test('夜色视频失败时使用独立夜稿而非明色素材', async () => {
       const page = await browser.newPage({ viewport: viewports[0], colorScheme: 'dark' });
       try {
+        await page.route('**/intro/moon-landscape.webm', (route) => route.abort());
         await page.goto(new URL('/magazine/04/', origin).href, { waitUntil: 'domcontentloaded' });
-        await page.waitForFunction(() => document.querySelector('dialog canvas')?.dataset.phase === 'wash');
-        const result = await page.evaluate(async () => {
-          const canvas = document.querySelector('dialog canvas');
-          const sample = document.createElement('canvas');
-          sample.width = 128;
-          sample.height = 72;
-          const ctx = sample.getContext('2d', { willReadFrequently: true });
-          /** 读取缩小后的透明度，避免直接回读主画布导致后续绘制切换到软件路径。 */
-          function coverage() {
-            ctx.globalCompositeOperation = 'copy';
-            ctx.drawImage(canvas, 0, 0, sample.width, sample.height);
-            const bytes = ctx.getImageData(0, 0, sample.width, sample.height).data;
-            let alpha = 0;
-            for (let i = 3; i < bytes.length; i += 4) alpha += bytes[i];
-            return alpha / (sample.width * sample.height * 255);
-          }
-          const finished = new Promise((resolve) => {
-            document.addEventListener('moon-painted', () => resolve(coverage()), { capture: true, once: true });
-          });
-          await new Promise((resolve) => setTimeout(resolve, 1500));
-          return [coverage(), await finished];
-        });
-        assert.ok(result[0] > 0.6 && result[0] < 0.98);
-        assert.equal(result[1], 1);
+        const overlay = page.locator('#yilena-intro');
+        await page.waitForSelector('#yilena-intro.drawing');
+        const images = await overlay.locator('img').evaluateAll((layers) => layers.map((img) => new URL(img.src).pathname));
+        assert.deepEqual(images, ['/intro/moon-landscape.svg', '/intro/moon-landscape.webp']);
+        assert.equal(await overlay.locator('video,canvas').count(), 0);
+        await page.waitForSelector('#yilena-intro.painted');
+        await page.waitForSelector('#yilena-intro', { state: 'detached' });
       } finally {
         await page.close();
       }
