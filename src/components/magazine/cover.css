@@ -104,6 +104,9 @@ html[data-edition] {
 [data-edition].cover-motion[data-yilena-intro="painted"] {
   animation: none;
 }
+[data-edition].cover-motion #yilena-intro.drawing span {
+  will-change: transform;
+}
 [data-edition].cover-motion #yilena-intro.painted {
   animation: handoff var(--turn) linear 180ms both;
 }

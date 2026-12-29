@@ -1,3 +1,6 @@
+// 原画笔迹约 1.5 秒，横竖稿共用同一时间倍率。
+export const INK_STRETCH = 2;
+
 /** 在枝梢添加五瓣花，复用同一个局部坐标系。 */
 function blossom(x: number, y: number, r: number) {
   const flower = new Path2D();
@@ -53,20 +56,33 @@ export async function nightSketch(tall: boolean) {
         [1644, 700],
       ];
   for (const [i, [x, y]] of flowers.entries())
-    strokes.push({ path: blossom(x, y, 30 + (i % 3) * 9), delay: 650 + i * 96, duration: 350, width: 2, length: 88 });
-  return strokes;
+    strokes.push({ path: blossom(x, y, 30 + (i % 3) * 9), delay: 650 + i * 96, duration: 350, width: 2, length: 310 });
+  return strokes.map((stroke) => ({ ...stroke, dry: false }));
 }
 
-/** 在水彩下方保留尚未染色的线条。已被颜料盖住的部分不改变原画颜色。 */
-export function drawSketch(ctx: CanvasRenderingContext2D, strokes: Awaited<ReturnType<typeof nightSketch>>, time: number) {
+/** 将干透的线条留在底稿上。活动笔画只绘制到当前帧，不重复叠加抗锯齿边缘。 */
+export function drawSketch(
+  ctx: CanvasRenderingContext2D,
+  ink: CanvasRenderingContext2D,
+  strokes: Awaited<ReturnType<typeof nightSketch>>,
+  time: number,
+) {
   ctx.save();
   ctx.globalCompositeOperation = 'destination-over';
-  ctx.strokeStyle = '#f1cfae';
-  for (const { path, delay, duration, width, length } of strokes) {
-    if (time <= delay) continue;
-    ctx.lineWidth = width;
-    ctx.setLineDash(time >= delay + duration ? [] : [(length * (time - delay)) / duration, length + 1]);
-    ctx.stroke(path);
+  const penTime = time / INK_STRETCH;
+  for (const stroke of strokes) {
+    const { path, delay, duration, width, length } = stroke;
+    if (stroke.dry || penTime <= delay) continue;
+    const fraction = Math.min(1, (penTime - delay) / duration);
+    stroke.dry = fraction === 1;
+    const pen = stroke.dry ? ink : ctx;
+    // 长线两端略慢，短线和发丝细于外轮廓，保留原稿线宽的相对层次。
+    const travel = fraction * (1.15 - 0.15 * fraction);
+    pen.strokeStyle = width < 1.6 ? '#dda8a0' : '#f4d5b0';
+    pen.lineWidth = width * (length < 36 ? 0.76 : 0.93);
+    if (!stroke.dry) pen.setLineDash([length * travel, length + 1]);
+    pen.stroke(path);
   }
+  ctx.drawImage(ink.canvas, 0, 0);
   ctx.restore();
 }

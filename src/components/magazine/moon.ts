@@ -1,5 +1,5 @@
 import { composeNight } from './plate';
-import { drawSketch, nightSketch } from './sketch';
+import { drawSketch, INK_STRETCH, nightSketch } from './sketch';
 
 // 原签名的横笔、撇捺、连写各用一条导线。
 const horizontal = [
@@ -12,8 +12,8 @@ const vertical = [
   'M450 96Q373 92 258 243',
   'M380 174L328 299Q331 349 475 118L395 305Q420 333 521 218Q590 214 467 269Q445 355 598 218L559 312Q708 139 627 303Q663 330 741 219Q810 209 700 300Q661 337 787 218L762 304L805 279',
 ];
-const INK_END = 1800;
-const COLOR_START = 2220;
+const INK_END = 1600 * INK_STRETCH;
+const COLOR_START = INK_END + 420;
 const DURATION = COLOR_START + 1950;
 
 /** 将单次落笔或洇染的时间映射到平滑的局部进度。 */
@@ -103,19 +103,26 @@ export async function paintMoon(dialog: HTMLDialogElement, src: string) {
     dialog.dispatchEvent(new Event('moon-error'));
     return;
   }
+  ink.lineCap = 'round';
+  ink.lineJoin = 'round';
+  dialog.dispatchEvent(new Event('moon-ready'));
   let start = performance.now();
 
   /** 在同一画布内先绘制笔触透明度，再将夜稿限制在已落笔区域。 */
   function frame(now: number) {
     if (!dialog.open || !canvas.isConnected || !ctx || !ink) return;
     const time = now - start;
+    if (canvas.dataset.phase === 'ink' && time <= COLOR_START) {
+      requestAnimationFrame(frame);
+      return;
+    }
     ctx.clearRect(0, 0, width, height);
     ctx.globalCompositeOperation = 'source-over';
     const wash = time - COLOR_START;
     // 只缓存已画完的线稿，填色阶段无需逐帧重绘上千条原画路径。
     if (!canvas.dataset.phase) {
       for (const stroke of paths) {
-        const amount = progress(time, stroke.start, stroke.duration);
+        const amount = progress(time / 1.38, stroke.start, stroke.duration);
         if (!amount) continue;
         ctx.lineWidth = stroke.size;
         ctx.setLineDash([amount * stroke.length, stroke.length + 1]);
@@ -123,15 +130,14 @@ export async function paintMoon(dialog: HTMLDialogElement, src: string) {
       }
       ctx.globalCompositeOperation = 'source-in';
       ctx.drawImage(signature, 0, 0);
-      drawSketch(ctx, strokes, time);
+      drawSketch(ctx, ink, strokes, time);
       if (time >= INK_END) {
+        ink.clearRect(0, 0, width, height);
         ink.drawImage(canvas, 0, 0);
         canvas.dataset.phase = 'ink';
         // 慢设备上也要实际展示完整线稿，再计时进入铺色。
         start = now - INK_END;
       }
-    } else if (wash <= 0) {
-      ctx.drawImage(sketch, 0, 0);
     } else {
       if (canvas.dataset.phase !== 'wash') canvas.dataset.phase = 'wash';
       bleed(ctx, brush, portrait ? 356 : 941, portrait ? 481 : 213, 980 * progress(wash, 0, 1330));
