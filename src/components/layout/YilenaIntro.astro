@@ -94,6 +94,7 @@
     function dismiss() {
       clearTimeout(timeout);
       clearTimeout(fallbackTimer);
+      theme.disconnect();
       controller.abort();
       releaseFilm();
       releaseIllustration();
@@ -133,6 +134,12 @@
       intro.classList.add('drawing');
     }
 
+    // 系统在开场中切换主题时，立即交由同主题封面接管，不把旧画稿铺到新底色上。
+    const initialTheme = root.dataset.theme;
+    const theme = new MutationObserver(() => {
+      if (root.dataset.theme !== initialTheme) dismiss();
+    });
+    theme.observe(root, { attributes: true, attributeFilter: ['data-theme'] });
     if (reduced.matches) {
       dismiss();
       return;

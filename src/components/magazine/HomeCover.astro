@@ -1,0 +1,18 @@
+---
+import Cover from './Cover.astro';
+---
+<template data-cover="line"><Cover slit={false}/></template>
+<template data-cover="slit"><Cover slit={true}/></template>
+<script is:inline>
+  /** 只实例化抽中的封面。未运行脚本的读者和爬虫仍能直接看到原首页。 */
+  (function showCover() {
+    const edition = document.documentElement.dataset.edition;
+    if (!edition || document.readyState !== 'loading') return;
+    const template = document.querySelector('template[data-cover="' + edition + '"]');
+    const stage = template.content.querySelector('[data-magazine]');
+    stage.dataset.homeCover = '';
+    stage.setAttribute('data-pagefind-ignore', '');
+    template.after(stage);
+  })();
+</script>
+<script>import './entry';</script>

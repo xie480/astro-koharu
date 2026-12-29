@@ -50,7 +50,7 @@ async function revealHome(stage: HTMLElement) {
     await Promise.race([banner.decode().catch(() => false), new Promise((resolve) => setTimeout(resolve, REVEAL_LIMIT))]);
   }
   if (!stage.isConnected) return;
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (!document.documentElement.classList.contains('motion-off') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     await waitForPaint();
     const cover = stage.querySelector<HTMLElement>('.folio');
     if (!cover || !stage.isConnected) return;
@@ -117,8 +117,10 @@ function mountCover() {
   theme.observe(root, { attributes: true, attributeFilter: ['data-theme'] });
 
   /** 预取错误在用户真正请求进入时显示，链接始终保留原生 href。 */
+  const shell = stage.hasAttribute('data-home-cover') ? document.querySelector<HTMLElement>('[data-app-shell]') : null;
+  if (shell) shell.inert = true;
   const load = () => prepareHome(signal).catch(() => null);
-  let prepared: ReturnType<typeof load> | undefined = load();
+  let prepared: ReturnType<typeof load> | undefined = shell ? undefined : load();
   let entering = false;
 
   document.addEventListener(
@@ -126,7 +128,7 @@ function mountCover() {
     (event) => {
       theme.disconnect();
       controller.abort();
-      if (!entering || event.to.pathname !== HOME) return;
+      if (shell || !entering || event.to.pathname !== HOME) return;
       // 自定义揭纸接管画面，主动跳过原生快照时 ready 按规范拒绝。
       event.viewTransition.ready?.catch((error) => {
         if (error.name !== 'AbortError') throw error;
@@ -168,7 +170,7 @@ function mountCover() {
       entering = true;
       link.setAttribute('aria-busy', 'true');
       status.textContent = '';
-      const home = await (prepared ?? load());
+      const home = shell ? document : await (prepared ?? load());
       if (signal.aborted) return;
       if (!home) {
         entering = false;
@@ -178,10 +180,20 @@ function mountCover() {
         return;
       }
       const cover = stage.querySelector<HTMLElement>('.folio');
-      if (cover && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (cover && !root.classList.contains('motion-off') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
         stage.classList.add('pulling');
         if (root.dataset.edition === 'slit') await closeSheets(cover);
         if (signal.aborted) return;
+      }
+      if (shell) {
+        // 正式首页已在纸下挂载，直接揭开，避免二次导航、重复下载和多一条历史记录。
+        theme.disconnect();
+        controller.abort();
+        stage.inert = true;
+        stage.classList.add('holding');
+        delete root.dataset.moonArt;
+        await revealHome(stage);
+        return;
       }
       // 交给 Astro 原生交换与历史管理，避免再次请求同一份首页。
       document.addEventListener(

@@ -1,0 +1,59 @@
+---
+import moonWide from '@/assets/magazine/moon-landscape.webp';
+import moonTall from '@/assets/magazine/moon-portrait.webp';
+import night from '@/assets/magazine/night.webp';
+import portrait from '@/assets/magazine/portrait.webp';
+
+const { preview = false } = Astro.props;
+---
+<style is:inline>
+  html[data-edition] { background: #fff5e9; }
+  html.dark[data-edition] { background: #24181b; color-scheme: dark; }
+</style>
+<script is:inline define:vars={{preview, day:portrait.src, night:night.src, moonWide:moonWide.src, moonTall:moonTall.src}}>
+  /** 主题由 BootScripts 在此之前确定。只在新进入首页时抽签，刷新和站内回访不抢占阅读位置。 */
+  (function prepareCover() {
+    const root = document.documentElement;
+    const storageKey = 'yilena-intro-seen';
+    if (!preview) {
+      const navigation = performance.getEntriesByType('navigation')[0];
+      if (document.readyState !== 'loading' || location.hash || navigation?.type === 'back_forward') return;
+      if (navigation?.type === 'navigate' && document.referrer && new URL(document.referrer).origin === location.origin) return;
+      try {
+        // When the navigation timing entry is unavailable, avoid replaying an already completed intro.
+        if ((!navigation || navigation.type === 'reload') && sessionStorage.getItem(storageKey)) return;
+        const probeKey = 'yilena-intro-test';
+        if (sessionStorage.getItem(probeKey) !== null) return;
+        sessionStorage.setItem(probeKey, '1');
+        sessionStorage.removeItem(probeKey);
+      } catch {
+        // 沿用原站策略，无法记录访问时直接展示内容。
+        return;
+      }
+      root.dataset.edition = Math.random() < 0.5 ? 'line' : 'slit';
+    }
+    const dark = root.classList.contains('dark');
+    const preload = document.createElement('link');
+    preload.rel = 'preload';
+    preload.as = 'image';
+    preload.href = dark ? night : day;
+    document.head.append(preload);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || root.classList.contains('motion-off') || root.dataset.motion !== 'lively') {
+      if (!preview) sessionStorage.setItem(storageKey, '1');
+      return;
+    }
+    root.dataset.yilenaIntro = preview ? 'magazine-preview' : storageKey;
+    if (dark) {
+      root.dataset.moonArt = matchMedia('(orientation: portrait)').matches ? moonTall : moonWide;
+      return;
+    }
+    const film = document.createElement('video');
+    if (matchMedia('(orientation: landscape)').matches && film.canPlayType('video/webm; codecs="vp9"')) {
+      film.muted = true;
+      film.playsInline = true;
+      film.preload = 'auto';
+      film.src = '/intro/landscape.webm';
+      window.yilenaIntroFilm = film;
+    }
+  })();
+</script>

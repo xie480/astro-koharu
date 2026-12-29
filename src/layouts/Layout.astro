@@ -20,6 +20,8 @@ interface Props extends PageMetaProps {
 
 import { ClientRouter } from 'astro:transitions';
 import UmamiAnalytics from '@components/analytics/UmamiAnalytics.astro';
+import CoverBoot from '@components/magazine/CoverBoot.astro';
+import HomeCover from '@components/magazine/HomeCover.astro';
 import { pageTransition } from '@constants/anim/page-transition';
 import { seoConfig } from '@constants/site-config';
 import LoadingIndicator from 'astro-loading-indicator/component';
@@ -44,11 +46,12 @@ const {
 const meta: PageMeta = { ...metaProps, locale, title, description, coverImage: post?.data.cover };
 
 // Detect if current page is a post page for mobile header (locale-prefix safe)
+const isHome = stripLocaleFromPath(Astro.url.pathname) === '/' && import.meta.env.MAGAZINE_PREVIEW !== '1';
 const isPostPage = stripLocaleFromPath(Astro.url.pathname).startsWith('/post/');
 ---
 
 <!doctype html>
-<html data-magazine-preview={import.meta.env.MAGAZINE_PREVIEW === '1' ? '' : undefined} transition:name="root" transition:animate={pageTransition} lang={getHtmlLang(locale)}>
+<html transition:name="root" transition:animate={pageTransition} lang={getHtmlLang(locale)}>
   <head>
     <HeadMeta meta={meta} />
 
@@ -58,50 +61,13 @@ const isPostPage = stripLocaleFromPath(Astro.url.pathname).startsWith('/post/');
     <Tooltips interactive={false} />
 
     <BootScripts />
-    <!-- 编辑器也使用 BootScripts，只有挂载 AppShell 的页面才预铺启动纸面。 -->
-    <style is:inline>
-      html[data-yilena-intro] {
-        background: #fff6ea;
-        color-scheme: light;
-      }
-    </style>
-    <script is:inline>
-      /** 在正文到达前铺满视口和滚动条预留区，避免暗色主题先露出底色。 */
-      (function prepareIntro() {
-        const root = document.documentElement;
-        // 预览构建只在两张封面直接打开时绘制开场，内容页不抢占转场。
-        if (root.hasAttribute('data-magazine-preview')) return;
-        if (root.dataset.motion !== 'lively' || root.classList.contains('motion-off')) return;
-        const sessionKey = 'yilena-intro-seen';
-        try {
-          if (sessionStorage.getItem(sessionKey)) return;
-          // 配额耗尽时仍能读取。用同等长度的临时键试写，避免每次刷新都播放。
-          const probeKey = 'yilena-intro-test';
-          if (sessionStorage.getItem(probeKey) !== null) return;
-          sessionStorage.setItem(probeKey, '1');
-          sessionStorage.removeItem(probeKey);
-        } catch {
-          // 无法保证只播放一次时保留原主题，直接进入博客。
-          return;
-        }
-        // 仅传递待记录的键，素材未到达时不能算作已经播放。
-        root.dataset.yilenaIntro = sessionKey;
-        // 在正文和样式表到达前开始缓冲，交给启动组件复用同一个解码器和请求。
-        const film = document.createElement('video');
-        if (matchMedia('(orientation: landscape)').matches && film.canPlayType('video/webm; codecs="vp9"')) {
-          film.muted = true;
-          film.playsInline = true;
-          film.preload = 'auto';
-          film.src = '/intro/landscape.webm';
-          window.yilenaIntroFilm = film;
-        }
-      })();
-    </script>
+    {isHome && <CoverBoot />}
 
     <!-- 子页面可通过 slot="head" 注入额外的 head 内容（如 JSON-LD） -->
     <slot name="head" />
   </head>
   <body>
+    {isHome && <HomeCover />}
     <AppShell articleTools={articleTools} post={post} siderType={siderType} isPostPage={isPostPage}>
       <slot />
     </AppShell>

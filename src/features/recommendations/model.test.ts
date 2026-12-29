@@ -104,7 +104,7 @@ test('invalid ratings, repeated IDs, unsafe URLs and impossible dates fail at th
 });
 
 test('filter URLs preserve unrelated parameters and roundtrip Unicode without stale defaults', () => {
-  const filters = { query: '夜 雨', category: '小说', sort: 'rating' as const };
+  const filters = { query: '夜 雨', category: '小说', sort: 'rating' as const, tags: [] };
   const url = recommendationFilterUrl('https://example.com/recommendations?source=home#collection', filters);
   assert.deepEqual(parseRecommendationFilters(new URL(url, 'https://example.com').search), filters);
   assert.equal(

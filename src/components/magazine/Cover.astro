@@ -32,7 +32,7 @@ const contours = slit
   : `:root{--cut-line:${diagonal};--cut:polygon(100% 0,var(--cut-line),100% 100%);--mobile:${mobile}}`;
 ---
 <div data-magazine><style is:inline set:html={styles + reveal + lettering + contours} />
-<main class="folio" aria-label="夢の終着駅">
+<section class="folio" aria-label="夢の終着駅">
   <img class="face" data-day={portrait.src} data-night={night.src} alt="" fetchpriority="high" decoding="sync" />
   <div class="sheets" aria-hidden="true"></div>
   <svg class="silk" viewBox="0 0 1600 900" preserveAspectRatio="none" fill="none" aria-hidden="true">
@@ -60,5 +60,5 @@ const contours = slit
     </a>
     <output aria-live="polite"></output>
   </div>
-</main>
+</section>
 </div>

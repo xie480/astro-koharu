@@ -70,8 +70,8 @@ test('杂志封面与真实首页', { skip: !origin }, async (t) => {
               await page.mouse.move(0, 450);
             }
             await page.getByRole('button', { name: '搜索', exact: true }).first().click();
-            await page.locator('.pf-searchbox-input').fill('双机场');
-            await page.locator('[role=dialog] a[href*="dual-airport-routing"]').first().waitFor();
+            await page.locator('.pf-searchbox-input').fill('Skydive');
+            await page.locator('[role=dialog] a[href*="skydive-freefall"]').first().waitFor();
             await page.keyboard.press('Escape');
             await page.goBack({ waitUntil: 'commit' });
             await page.waitForSelector('.folio .enter');
@@ -192,7 +192,7 @@ test('杂志封面与真实首页', { skip: !origin }, async (t) => {
           '/recommendations/',
           '/about/',
           '/archives/',
-          '/post/dual-airport-routing/',
+          '/post/skydive-freefall/',
         ]) {
           const response = await page.goto(new URL(path, origin).href, { waitUntil: 'domcontentloaded' });
           assert.equal(response.status(), 200);

@@ -21,7 +21,7 @@ async function expectNoReplay(page: Page, requests: string[]) {
 }
 
 test('首次访问只绘制当前方向的插画，退出后刷新不重播', async ({ page, isMobile }) => {
-  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.emulateMedia({ colorScheme: 'light' });
   const requests = trackArtwork(page);
   // 横屏固定住备用计时器，让真实视频先就绪，不依赖测试机器的下载速度。
   if (!isMobile) {
@@ -33,7 +33,7 @@ test('首次访问只绘制当前方向的插画，退出后刷新不重播', as
   const overlay = page.locator(intro);
   await expect(overlay).toHaveClass(/drawing/);
   if (!isMobile) await page.clock.resume();
-  await expect(page.locator('html')).toHaveCSS('background-color', 'rgb(255, 246, 234)');
+  await expect(page.locator('html')).toHaveCSS('background-color', 'rgb(255, 243, 231)');
   const started = await page.evaluate(() => performance.now());
   await expect(page.locator('main')).toBeAttached();
   // 字标左右边界来自两张原图，防止超宽画框从左边缘开始布局而截断末尾。
@@ -47,7 +47,7 @@ test('首次访问只绘制当前方向的插画，退出后刷新不重播', as
   expect(frame.x + frame.width * right).toBeLessThan(viewport.width);
   // 彩稿停留时，根背景仍须覆盖滚动条预留区，直到画框开始淡出。
   await page.waitForFunction(() => document.querySelector('#yilena-intro.painted') !== null);
-  await expect(page.locator('html')).toHaveCSS('background-color', 'rgb(255, 246, 234)');
+  await expect(page.locator('html')).toHaveCSS('background-color', 'rgb(255, 243, 231)');
   await expect(overlay).toHaveCount(0);
   await expect(page.locator('html[data-yilena-intro]')).toHaveCount(0);
   expect((await page.evaluate(() => performance.now())) - started).toBeGreaterThan(2500);
