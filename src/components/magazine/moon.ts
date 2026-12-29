@@ -14,7 +14,17 @@ const vertical = [
 ];
 const INK_END = 1600 * INK_STRETCH;
 const COLOR_START = INK_END + 420;
-const DURATION = COLOR_START + 1950;
+const WASH_DURATION = 1950;
+const DURATION = COLOR_START + WASH_DURATION;
+const MAX_STEP = 1000 / 45;
+const MAX_EXTENSION = 350;
+
+/** 将横稿四笔叠加后的有效扩散区间铺满时间轴，放慢中段，缩短末尾静止。 */
+function landscapeWash(elapsed: number) {
+  const t = Math.min(1, elapsed / WASH_DURATION);
+  // 原稿 1600ms 左右已经铺满。三次曲线按覆盖率采样拟合，避免四笔同时加速。
+  return 1600 * t + t * (1 - t) * (1400 - 2000 * t);
+}
 
 /** 将单次落笔或洇染的时间映射到平滑的局部进度。 */
 function progress(time: number, start: number, length: number) {
@@ -107,20 +117,26 @@ export async function paintMoon(dialog: HTMLDialogElement, src: string) {
   ink.lineJoin = 'round';
   dialog.dispatchEvent(new Event('moon-ready'));
   let start = performance.now();
+  let previous = 0;
+  let extension = 0;
 
   /** 在同一画布内先绘制笔触透明度，再将夜稿限制在已落笔区域。 */
   function frame(now: number) {
     if (!dialog.open || !canvas.isConnected || !ctx || !ink) return;
-    const time = now - start;
+    // 偶发长帧时限制单步晕染距离，持续低帧率也不能无限推迟交接。
+    if (!portrait && previous) {
+      extension = Math.min(MAX_EXTENSION, extension + Math.max(0, now - previous - MAX_STEP));
+    }
+    const time = now - start - extension;
     if (canvas.dataset.phase === 'ink' && time <= COLOR_START) {
       requestAnimationFrame(frame);
       return;
     }
-    ctx.clearRect(0, 0, width, height);
-    ctx.globalCompositeOperation = 'source-over';
-    const wash = time - COLOR_START;
+    const elapsed = time - COLOR_START;
     // 只缓存已画完的线稿，填色阶段无需逐帧重绘上千条原画路径。
     if (!canvas.dataset.phase) {
+      ctx.clearRect(0, 0, width, height);
+      ctx.globalCompositeOperation = 'source-over';
       for (const stroke of paths) {
         const amount = progress(time / 1.38, stroke.start, stroke.duration);
         if (!amount) continue;
@@ -138,9 +154,19 @@ export async function paintMoon(dialog: HTMLDialogElement, src: string) {
         // 慢设备上也要实际展示完整线稿，再计时进入铺色。
         start = now - INK_END;
       }
+    } else if (!portrait && time >= DURATION) {
+      // 交接的最后一帧直接使用未缩放的原画。
+      ctx.globalCompositeOperation = 'copy';
+      ctx.drawImage(art, 0, 0);
     } else {
       if (canvas.dataset.phase !== 'wash') canvas.dataset.phase = 'wash';
+      previous = now;
+      const wash = portrait ? elapsed : landscapeWash(elapsed);
+      // 横稿第一笔直接替换上一帧的遮罩，省去独立的全画幅清空。
+      if (portrait) ctx.clearRect(0, 0, width, height);
+      ctx.globalCompositeOperation = portrait ? 'source-over' : 'copy';
       bleed(ctx, brush, portrait ? 356 : 941, portrait ? 481 : 213, 980 * progress(wash, 0, 1330));
+      ctx.globalCompositeOperation = 'source-over';
       bleed(ctx, brush, portrait ? 197 : 308, portrait ? 1490 : 820, 895 * progress(wash, 330, 1370));
       bleed(ctx, brush, portrait ? 810 : 105, portrait ? 1240 : 50, 660 * progress(wash, 590, 1200));
       bleed(ctx, brush, width / 2, height / 2, 2120 * progress(wash, 680, 1260));
