@@ -113,6 +113,39 @@ test('杂志封面与真实首页', { skip: !origin }, async (t) => {
       }
     });
 
+    await t.test('桌面夜景后段仍在铺色，交接前完整呈现彩稿', async () => {
+      const page = await browser.newPage({ viewport: viewports[0], colorScheme: 'dark' });
+      try {
+        await page.goto(new URL('/magazine/04/', origin).href, { waitUntil: 'domcontentloaded' });
+        await page.waitForFunction(() => document.querySelector('dialog canvas')?.dataset.phase === 'wash');
+        const result = await page.evaluate(async () => {
+          const canvas = document.querySelector('dialog canvas');
+          const sample = document.createElement('canvas');
+          sample.width = 128;
+          sample.height = 72;
+          const ctx = sample.getContext('2d', { willReadFrequently: true });
+          /** 读取缩小后的透明度，避免直接回读主画布导致后续绘制切换到软件路径。 */
+          function coverage() {
+            ctx.globalCompositeOperation = 'copy';
+            ctx.drawImage(canvas, 0, 0, sample.width, sample.height);
+            const bytes = ctx.getImageData(0, 0, sample.width, sample.height).data;
+            let alpha = 0;
+            for (let i = 3; i < bytes.length; i += 4) alpha += bytes[i];
+            return alpha / (sample.width * sample.height * 255);
+          }
+          const finished = new Promise((resolve) => {
+            document.addEventListener('moon-painted', () => resolve(coverage()), { capture: true, once: true });
+          });
+          await new Promise((resolve) => setTimeout(resolve, 1500));
+          return [coverage(), await finished];
+        });
+        assert.ok(result[0] > 0.6 && result[0] < 0.98);
+        assert.equal(result[1], 1);
+      } finally {
+        await page.close();
+      }
+    });
+
     await t.test('首页预取失败后重试，双击只产生一次历史记录', async () => {
       const page = await browser.newPage({ reducedMotion: 'reduce', colorScheme: 'light' });
       page.setDefaultTimeout(10000);
