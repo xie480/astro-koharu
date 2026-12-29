@@ -60,7 +60,13 @@ Recorded on this repository’s demo site (Chinese UI).
 | Generate content assets | [Koharu CLI](./guides/koharu-cli.md) for creation, backup, restore, updates, and migration; optional LQIP, semantic recommendations, and AI summaries |
 | Extend your blog | AES-256-GCM encryption for posts or blocks; optional [Moments](./features/moments.en.md) from public koharu-suite channels, with detail pages, search, pagination, and RSS |
 
-<!-- Future feature overview image: see design/readme-visual-brief.md. Store the new image in the repo and keep existing screenshots. -->
+![Feature overview: live writing room preview, article table of contents and colophon, and actions for copying or downloading Markdown and switching languages](./assets/readme-feature-overview.zh.webp)
+
+![Rich Markdown: admonitions, tab cards, infographics, Mermaid, collapsible blocks, quizzes, and math](./assets/readme-feature-markdown.zh.webp)
+
+![Organization and personalization: writing calendar, archives, series, full-site search, friend-link groups, night-sakura dark theme, and settings panel](./assets/readme-feature-organize.zh.webp)
+
+![Anime collections and playlists: Bangumi poster wall and NetEase Cloud Music playlist player](./assets/readme-feature-media.zh.webp)
 
 ## Writing and managing posts
 
