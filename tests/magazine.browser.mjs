@@ -40,6 +40,11 @@ test('杂志封面与真实首页', { skip: !origin }, async (t) => {
             await page.keyboard.press('Tab');
             assert.equal(await page.evaluate(() => document.activeElement.getAttribute('href')), '/');
             await page.keyboard.press('Enter');
+            if (edition === '06') {
+              // 即使首页尚未交换，点击也必须触发合纸。
+              await page.waitForFunction(() => document.querySelector('.folio')?.dataset.cross === 'closing');
+              assert.equal(new URL(page.url()).pathname, path);
+            }
             await page.waitForSelector(edition === '04' ? '.opening .upper-half' : '.opening [data-cross=covered]');
             if (edition === '06') {
               assert.equal(await page.locator('.folio').count(), 1);
@@ -83,6 +88,31 @@ test('杂志封面与真实首页', { skip: !origin }, async (t) => {
         });
       }
     }
+    await t.test('慢速夜景仍先完成勾线，再上色并完整交接', async () => {
+      const page = await browser.newPage({ colorScheme: 'dark' });
+      try {
+        // 让下载与播放总时长跨过原来的八秒加载上限。
+        await page.route(/moon-landscape.*webp/, async (route) => {
+          await new Promise((resolve) => setTimeout(resolve, 1250));
+          await route.continue();
+        });
+        await page.goto(new URL('/magazine/06/', origin).href, { waitUntil: 'domcontentloaded' });
+        await page.waitForFunction(() => document.querySelector('dialog canvas')?.isConnected);
+        const start = await page.evaluate(() => performance.now());
+        await page.waitForFunction(() => document.querySelector('dialog canvas')?.dataset.phase === 'ink');
+        const ink = await page.evaluate(() => performance.now());
+        await page.waitForFunction(() => document.querySelector('dialog canvas')?.dataset.phase === 'wash');
+        assert.ok(ink - start > 2700);
+        assert.ok((await page.evaluate(() => performance.now())) - ink > 300);
+        await page.waitForSelector('dialog.painted');
+        const handoff = await page.evaluate(() => performance.now());
+        await page.waitForSelector('#yilena-intro', { state: 'detached' });
+        assert.ok((await page.evaluate(() => performance.now())) - handoff > 1400);
+      } finally {
+        await page.close();
+      }
+    });
+
     await t.test('首页预取失败后重试，双击只产生一次历史记录', async () => {
       const page = await browser.newPage({ reducedMotion: 'reduce', colorScheme: 'light' });
       page.setDefaultTimeout(10000);
