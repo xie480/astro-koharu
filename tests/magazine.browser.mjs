@@ -40,9 +40,10 @@ test('杂志封面与真实首页', { skip: !origin }, async (t) => {
             await page.keyboard.press('Tab');
             assert.equal(await page.evaluate(() => document.activeElement.getAttribute('href')), '/');
             await page.keyboard.press('Enter');
-            await page.waitForSelector(edition === '04' ? '.opening .upper-half' : '.opening .leaf-back');
+            await page.waitForSelector(edition === '04' ? '.opening .upper-half' : '.opening [data-cross=covered]');
             if (edition === '06') {
               assert.equal(await page.locator('.folio').count(), 1);
+              assert.equal(await page.locator('.face').evaluate((el) => getComputedStyle(el).visibility), 'hidden');
               assert.equal(await page.locator('.opening .folio').evaluate((el) => getComputedStyle(el).transform), 'none');
             }
             await page.waitForSelector('[data-magazine]', { state: 'detached' });

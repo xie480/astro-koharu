@@ -1,68 +1,56 @@
-type Point = [number, number];
-const TURN_MS = 1450;
-const THREAD_LEAD = 220;
+const CROSS_MS = 1680;
+const LEAD_MS = 130;
+const TRAVEL = 1.96;
+const OVERLAP = 0.38;
+const EDGE_MARGIN = 8;
 
-/** 按纸张矩形与折痕的交点裁出正面和背面，反射背面产生右下角翻开的几何形状。 */
-function fold(width: number, height: number, t: number) {
-  const angle = ((48 - 40 * t) * Math.PI) / 180;
-  const nx = Math.cos(angle);
-  const ny = Math.sin(angle);
-  const depth = width * nx + height * ny;
-  const crease = depth * (1 - t);
-  const corners: Point[] = [
-    [0, 0],
-    [width, 0],
-    [width, height],
-    [0, height],
-  ];
-  const front: Point[] = [];
-  const back: Point[] = [];
-  for (const [index, [x, y]] of corners.entries()) {
-    const [u, v] = corners[(index + 1) % corners.length];
-    const d = x * nx + y * ny - crease;
-    const next = u * nx + v * ny - crease;
-    if (d <= 0) front.push([x, y]);
-    if (d >= 0) back.push([x - 2 * d * nx, y - 2 * d * ny]);
-    if (d * next < 0) {
-      const ratio = d / (d - next);
-      const crossing: Point = [x + ratio * (u - x), y + ratio * (v - y)];
-      front.push(crossing);
-      back.push(crossing);
-    }
+/** 根据封面的原始撕边生成双倍高度的纸。背沿采用另一张纸的轮廓，反向退出后仍有纤维起伏。 */
+function paperPolygon(front: string, back: string, down: boolean) {
+  const origin = down ? 100 : 0;
+  // 后沿关于对侧的视窗边界镜像，额外压住 8% 屏高。前沿抵达边界后，对方后沿才进入画面。
+  const boundary = down ? -EDGE_MARGIN : 200 + EDGE_MARGIN;
+  /** 把视窗坐标映射到纸张本地百分比，反向连接后沿。 */
+  function points(edge: string, trailing: boolean) {
+    return edge.split(',').map((pair) => {
+      const [x, y] = pair.trim().split(/\s+/);
+      const edgeY = Number.parseFloat(y);
+      const localY = (origin + (trailing ? boundary - edgeY : edgeY)) / 2;
+      return x + ' ' + localY + '%';
+    });
   }
-  return { front, back, axis: 90 + (angle * 180) / Math.PI, crease };
+  return 'polygon(' + [...points(front, false), ...points(back, true).reverse()].join(',') + ')';
 }
 
-/** 将纸张顶点转换为 CSS 裁剪路径，退化至一条边时不再绘制。 */
-function contour(points: Point[]) {
-  if (points.length < 3) return 'inset(100%)';
-  return 'polygon(' + points.map(([x, y]) => `${x.toFixed(1)}px ${y.toFixed(1)}px`).join(',') + ')';
-}
-
-/** 从右下角揭开单张扉页。正面始终保持原始坐标，只有纸背绕折痕翻动。 */
-export function turnLeaf(cover: HTMLElement) {
-  const reverse = document.createElement('div');
-  reverse.className = 'leaf-back';
-  reverse.setAttribute('aria-hidden', 'true');
-  cover.after(reverse);
-  const started = performance.now();
+/** 首页挂载稳定后才开始。交错时仅隐藏画芯，原有纸层始终连续运动。 */
+export function crossSheets(cover: HTMLElement) {
+  const style = getComputedStyle(cover);
+  const upper = style.getPropertyValue('--upper');
+  const lower = style.getPropertyValue('--lower');
+  cover.style.setProperty('--down-edge', paperPolygon(upper, lower, true));
+  cover.style.setProperty('--up-edge', paperPolygon(lower, upper, false));
+  cover.dataset.cross = 'closing';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let previous = performance.now() + LEAD_MS;
+  let elapsed = 0;
   return new Promise<void>((resolve) => {
-    /** 先给红线收紧的时间，再用缓入缓出推进折线。 */
-    function render(now: number) {
-      const linear = Math.max(0, (now - started - THREAD_LEAD) / TURN_MS);
-      if (linear >= 1 || !cover.isConnected || reduced.matches) {
+    /** 限制掉帧时的单步推进，避免跳过完全遮挡的交接区间。 */
+    function advance(now: number) {
+      if (!cover.isConnected || reduced.matches) {
         resolve();
         return;
       }
-      const t = linear * linear * (3 - 2 * linear);
-      const { front, back, axis, crease } = fold(innerWidth, innerHeight, t);
-      cover.style.clipPath = contour(front);
-      reverse.style.clipPath = contour(back);
-      reverse.style.setProperty('--axis', axis + 'deg');
-      reverse.style.setProperty('--crease', crease + 'px');
-      requestAnimationFrame(render);
+      if (now >= previous) {
+        elapsed += Math.min(now - previous, 48);
+        previous = now;
+      }
+      const t = Math.min(1, elapsed / CROSS_MS);
+      const offset = TRAVEL * t * t * (3 - 2 * t);
+      cover.style.setProperty('--travel', offset * 50 + '%');
+      // 两条边最宽的间距不足 42% 屏高，此时双向合拢已达 76%，背沿也尚未相遇。
+      if (offset >= OVERLAP && cover.dataset.cross === 'closing') cover.dataset.cross = 'covered';
+      if (t === 1) resolve();
+      else requestAnimationFrame(advance);
     }
-    requestAnimationFrame(render);
+    requestAnimationFrame(advance);
   });
 }

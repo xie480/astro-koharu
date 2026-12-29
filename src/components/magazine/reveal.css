@@ -209,21 +209,29 @@ html .holding .folio :is(.enter, h1, .petal) {
 [data-edition="slit"] .opening .folio {
   animation: none;
 }
-.leaf-back {
-  position: fixed;
-  inset: 0;
-  z-index: 2147483001;
-  pointer-events: none;
-  clip-path: inset(100%);
-  background:
-    linear-gradient(
-      var(--axis),
-      transparent calc(var(--crease) - 200px),
-      #4c1c1724 calc(var(--crease) - 104px),
-      #fff1c840 calc(var(--crease) - 44px),
-      #5b372746 calc(var(--crease) - 8px),
-      #36181270 var(--crease)
-    ), var(--stock);
+.folio[data-cross] :is(.sheets, #yilena-intro.painted)::before {
+  inset: -100% 0 0;
+  clip-path: var(--down-edge);
+  transform: translateY(var(--travel, 0%));
+  z-index: 1;
+}
+.folio[data-cross] :is(.sheets, #yilena-intro.painted)::after {
+  inset: 0 0 -100%;
+  clip-path: var(--up-edge);
+  transform: translateY(calc(-1 * var(--travel, 0%)));
+}
+.folio[data-cross] :is(.silk, .petal) {
+  opacity: 0;
+  transition: opacity 360ms ease-in;
+}
+.folio[data-cross] .sheets {
+  filter: drop-shadow(0 4px 7px #47242142) drop-shadow(0 -3px 4px #36181229);
+}
+.folio[data-cross="covered"] {
+  background: transparent;
+}
+.folio[data-cross="covered"] > :not(.sheets) {
+  visibility: hidden;
 }
 @media (orientation: portrait) {
   [data-edition="line"] .opening .folio {

@@ -1,6 +1,6 @@
 import { navigate } from 'astro:transitions/client';
 import { paintMoon } from './moon';
-import { turnLeaf } from './turn';
+import { crossSheets } from './turn';
 
 const HOME = '/';
 const ENTRY_TIMEOUT = 8000;
@@ -56,7 +56,7 @@ async function revealHome(stage: HTMLElement) {
     if (!cover || !stage.isConnected) return;
     stage.classList.add('opening');
     if (document.documentElement.dataset.edition === 'slit') {
-      await turnLeaf(cover);
+      await crossSheets(cover);
     } else {
       // 仅一线沿斜口分层。纸隙的人像永远保留在同一张纸上。
       const upper = cover.cloneNode(true) as HTMLElement;
