@@ -3,6 +3,8 @@ import { ClientRouter } from 'astro:transitions';
 import YilenaIntro from '@components/layout/YilenaIntro.astro';
 import Cover from '@components/magazine/Cover.astro';
 import BootScripts from '@layouts/BootScripts.astro';
+import moonWide from '@/assets/magazine/moon-landscape.webp';
+import moonTall from '@/assets/magazine/moon-portrait.webp';
 import night from '@/assets/magazine/night.webp';
 import portrait from '@/assets/magazine/portrait.webp';
 import '@styles/index.css';
@@ -28,7 +30,7 @@ const slit = Astro.params.edition === '06';
       html[data-edition] { background: #fff5e9; }
       html.dark[data-edition] { background: #24181b; color-scheme: dark; }
     </style>
-    <script is:inline define:vars={{ day: portrait.src, night: night.src }}>
+    <script is:inline define:vars={{ day: portrait.src, night: night.src, moonWide: moonWide.src, moonTall: moonTall.src }}>
       /** 每次直接访问都可预览，不消费站点首次播放记录。 */
       (function prepareCover() {
         const root = document.documentElement;
@@ -39,6 +41,10 @@ const slit = Astro.params.edition === '06';
         document.head.append(preload);
         if (matchMedia('(prefers-reduced-motion: reduce)').matches || root.classList.contains('motion-off')) return;
         root.dataset.yilenaIntro = 'magazine-preview';
+        if (root.classList.contains('dark')) {
+          root.dataset.moonArt = matchMedia('(orientation: portrait)').matches ? moonTall : moonWide;
+          return;
+        }
         const film = document.createElement('video');
         if (matchMedia('(orientation: landscape)').matches && film.canPlayType('video/webm; codecs="vp9"')) {
           film.muted = true;

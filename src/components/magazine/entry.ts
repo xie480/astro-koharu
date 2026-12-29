@@ -1,4 +1,6 @@
 import { navigate } from 'astro:transitions/client';
+import { paintMoon } from './moon';
+import { turnLeaf } from './turn';
 
 const HOME = '/';
 const ENTRY_TIMEOUT = 8000;
@@ -52,13 +54,17 @@ async function revealHome(stage: HTMLElement) {
     await waitForPaint();
     const cover = stage.querySelector<HTMLElement>('.folio');
     if (!cover || !stage.isConnected) return;
-    const upper = cover.cloneNode(true) as HTMLElement;
-    upper.setAttribute('aria-hidden', 'true');
-    upper.classList.add('upper-half');
-    cover.before(upper);
     stage.classList.add('opening');
-    // 两层来自同一帧，裁口互补。等两张纸都移出视口才释放下面的导航。
-    await Promise.allSettled([upper, cover].flatMap((node) => node.getAnimations().map((animation) => animation.finished)));
+    if (document.documentElement.dataset.edition === 'slit') {
+      await turnLeaf(cover);
+    } else {
+      // 仅一线沿斜口分层。纸隙的人像永远保留在同一张纸上。
+      const upper = cover.cloneNode(true) as HTMLElement;
+      upper.setAttribute('aria-hidden', 'true');
+      upper.classList.add('upper-half');
+      cover.before(upper);
+      await Promise.allSettled([upper, cover].flatMap((node) => node.getAnimations().map((animation) => animation.finished)));
+    }
   }
   if (!stage.isConnected) return;
   stage.remove();
@@ -85,7 +91,8 @@ function mountCover() {
   const face = stage.querySelector<HTMLImageElement>('.face');
   const silk = stage.querySelector('.silk');
   if (!link || !status || !face || !silk) return;
-  const curtain = document.querySelector('#yilena-intro[open]');
+  const curtain = document.querySelector<HTMLDialogElement>('#yilena-intro[open]');
+  if (curtain && root.dataset.moonArt) void paintMoon(curtain, root.dataset.moonArt);
   if (curtain) curtain.append(silk.cloneNode(true));
 
   /** 只装载当前主题的特写。旧请求被系统换色打断时忽略过时结果。 */

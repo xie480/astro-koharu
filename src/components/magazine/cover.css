@@ -203,12 +203,6 @@ html[data-edition] {
   #yilena-intro.painted .silk path {
     animation: embroider 1430ms ease-in-out 460ms both;
   }
-  html:not([data-yilena-intro]) .mast h1 {
-    animation: arrive 0.65s ease-out 0.18s both;
-  }
-  html:not([data-yilena-intro]) .mast .enter {
-    animation: arrive 0.55s ease-out 0.33s both;
-  }
   html:not([data-yilena-intro]) .petal {
     animation:
       arrive 0.65s ease-out both,

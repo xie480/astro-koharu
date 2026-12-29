@@ -20,15 +20,23 @@ html.dark[data-edition] {
 html.dark[data-edition] #yilena-intro:not([hidden]) {
   background: var(--stock);
 }
-.dark[data-edition] #yilena-intro span {
-  background: #321d23;
+[data-moon-art] #yilena-intro span {
+  background: #171628 url("/intro/paper.webp");
+  background-blend-mode: multiply;
+  --eye: 75% 34%;
 }
-.dark[data-edition] #yilena-intro span :is(img, video) {
-  mix-blend-mode: luminosity;
+[data-moon-art] #yilena-intro span::after {
+  content: none;
 }
-.dark[data-edition] #yilena-intro span::after {
-  content: "";
-  background: linear-gradient(135deg, #2a1119b8, #6c283258 55%, #1a08137a);
+[data-moon-art] canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+@media (orientation: portrait) {
+  [data-moon-art] #yilena-intro span {
+    --eye: 48% 44%;
+  }
 }
 .dark .folio .petal {
   background: linear-gradient(25deg, #59172be6, #a95852d6), url("/intro/paper.webp");
@@ -199,12 +207,23 @@ html .holding .folio :is(.enter, h1, .petal) {
   clip-path: polygon(0 0, var(--cut-line), 0 100%);
 }
 [data-edition="slit"] .opening .folio {
-  clip-path: polygon(0 100%, var(--split), 100% 100%);
-  animation-name: page-down;
+  animation: none;
 }
-[data-edition="slit"] .opening .upper-half {
-  clip-path: polygon(0 0, var(--split), 100% 0);
-  animation-name: page-up;
+.leaf-back {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483001;
+  pointer-events: none;
+  clip-path: inset(100%);
+  background:
+    linear-gradient(
+      var(--axis),
+      transparent calc(var(--crease) - 200px),
+      #4c1c1724 calc(var(--crease) - 104px),
+      #fff1c840 calc(var(--crease) - 44px),
+      #5b372746 calc(var(--crease) - 8px),
+      #36181270 var(--crease)
+    ), var(--stock);
 }
 @media (orientation: portrait) {
   [data-edition="line"] .opening .folio {
@@ -251,24 +270,6 @@ html .holding .folio :is(.enter, h1, .petal) {
   }
   100% {
     transform: translate(-92%, -10%) rotate(-5deg);
-  }
-}
-@keyframes page-down {
-  0%,
-  12% {
-    transform: none;
-  }
-  100% {
-    transform: translateY(75%) rotate(3deg);
-  }
-}
-@keyframes page-up {
-  0%,
-  12% {
-    transform: none;
-  }
-  100% {
-    transform: translateY(-75%) rotate(-3deg);
   }
 }
 @keyframes unwind {

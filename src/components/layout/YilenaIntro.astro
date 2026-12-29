@@ -165,6 +165,12 @@
     intro.hidden = false;
     timeout = setTimeout(dismiss, loadLimit);
     intro.showModal();
+    // 杂志预览的夜稿自行描线与晕染，不请求日间视频或插画。
+    if (root.dataset.moonArt) {
+      intro.addEventListener('moon-painted', revealPage, options);
+      intro.addEventListener('moon-error', dismiss, options);
+      return;
+    }
     if (film && !orientation.matches) loadFilm();
     else loadIllustration();
   })();

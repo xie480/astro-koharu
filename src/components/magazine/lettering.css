@@ -1,0 +1,166 @@
+.mast .signature {
+  margin: auto;
+  width: auto;
+  height: 1.22em;
+  overflow: visible;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.signature path:last-child {
+  stroke-width: 1;
+}
+.folio svg.signature path,
+.folio svg.tie path {
+  fill: none;
+  stroke: inherit;
+  stroke-dasharray: 1;
+}
+.mast h1 span {
+  display: inline-block;
+  font-family: "Kaiti SC", "KaiTi", "Yu Mincho", "Songti SC", serif;
+}
+.mast h1 span:nth-child(2) {
+  font-size: 0.87em;
+  rotate: -6deg;
+}
+.mast h1 span:nth-child(4) {
+  rotate: 2deg;
+}
+.mast .enter {
+  position: relative;
+  isolation: isolate;
+  padding: 0.6em 2em;
+  min-height: 46px;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  rotate: -2deg;
+  filter: drop-shadow(0 4px 3px #2d111928);
+}
+.mast .enter::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  clip-path: polygon(0% 0%, 99% 4%, 92% 50%, 100% 99%, 0% 96%, 2% 50%);
+  background: linear-gradient(176deg, #a53642, #791827 80%, #a63a42);
+}
+.mast .enter::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #411621;
+  border: 2px solid #e9b988;
+}
+.mast .tie {
+  pointer-events: none;
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  right: calc(100% - 20px);
+  width: min(9vw, 105px);
+  color: var(--thread);
+  stroke: currentColor;
+  stroke-width: 1.9;
+}
+[data-edition="slit"] .enter {
+  rotate: 2deg;
+  color: var(--ink);
+}
+[data-edition="slit"] .enter::before {
+  clip-path: polygon(10% 1%, 100% 3%, 99% 99%, 10% 97%, 0 50%);
+  background: linear-gradient(120deg, #dfad8bb0, transparent 45%), url("/intro/paper.webp");
+  border-block: 1px solid #b462464f;
+}
+.dark[data-edition="slit"] .enter::before {
+  background: linear-gradient(150deg, #884139, #591f2a 75%);
+}
+[data-edition="slit"] .mast .tie {
+  width: min(10vw, 130px);
+  rotate: -9deg;
+}
+[data-edition="slit"] .mast .signature {
+  height: 1.03em;
+}
+.mast .enter:hover {
+  translate: 0 -2px;
+  rotate: 0deg;
+}
+.mast .enter:focus-visible {
+  animation: none;
+  outline-offset: 3px;
+}
+@media (orientation: portrait) {
+  .mast .tie,
+  [data-edition="slit"] .mast .tie {
+    width: 22vw;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-yilena-intro]) [data-magazine]:not(.holding) .signature path:first-child {
+    animation: draw-ink 1.16s cubic-bezier(0.3, 0.1, 0.55, 1) both;
+  }
+  html:not([data-yilena-intro]) [data-magazine]:not(.holding) .signature path:last-child {
+    animation: draw-ink 0.48s 0.84s ease-out both;
+  }
+  html:not([data-yilena-intro]) [data-magazine]:not(.holding) h1 span {
+    animation: brush-in 0.78s cubic-bezier(0.3, 0.1, 0.25, 1) calc(0.65s + var(--i) * 0.118s) both;
+  }
+  html[data-edition="slit"]:not([data-yilena-intro]) [data-magazine]:not(.holding) h1 span {
+    animation-delay: calc(0.71s + var(--i) * 0.094s);
+    --slant: -14deg;
+  }
+  html:not([data-yilena-intro]) [data-magazine]:not(.holding) .enter:not(:focus-visible) {
+    animation: swing-in 0.84s 1.39s both;
+  }
+  html:not([data-yilena-intro]) [data-magazine]:not(.holding) .tie path {
+    animation: draw-ink 0.68s 1.46s ease-out both;
+  }
+}
+@keyframes draw-ink {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes brush-in {
+  0% {
+    clip-path: polygon(0 0, 0 0, 0 0, 0 0);
+    filter: blur(3px);
+    transform: skewY(var(--slant, 8deg));
+  }
+  52% {
+    clip-path: polygon(0 0, 105% 0, 75% 55%, 0 81%);
+    filter: blur(0.6px);
+  }
+  100% {
+    clip-path: polygon(-10% -10%, 110% -10%, 110% 110%, -10% 110%);
+    filter: blur(0);
+    transform: none;
+  }
+}
+@keyframes swing-in {
+  0% {
+    opacity: 0;
+    transform: translate(-24px, -9px) rotate(-8deg);
+  }
+  52% {
+    opacity: 1;
+    transform: translate(3px, 1px) rotate(2deg);
+  }
+  75% {
+    transform: translate(-1px, 0) rotate(-1deg);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}

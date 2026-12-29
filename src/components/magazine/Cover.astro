@@ -2,6 +2,7 @@
 import night from '@/assets/magazine/night.webp';
 import portrait from '@/assets/magazine/portrait.webp';
 import styles from './cover.css?inline';
+import lettering from './lettering.css?inline';
 import reveal from './reveal.css?inline';
 
 interface Props {
@@ -27,10 +28,10 @@ const upper = paperEdge(48, 20);
 const lower = paperEdge(69, 57);
 const mobile = paperEdge(65, 44);
 const contours = slit
-  ? `:root{--split:${paperEdge(58, 38)};--upper:${upper};--lower:${lower}}@media(orientation:portrait){:root{--upper:${paperEdge(40, 29)};--lower:${paperEdge(66, 56)}}}`
+  ? `:root{--upper:${upper};--lower:${lower}}@media(orientation:portrait){:root{--upper:${paperEdge(40, 29)};--lower:${paperEdge(66, 56)}}}`
   : `:root{--cut-line:${diagonal};--cut:polygon(100% 0,var(--cut-line),100% 100%);--mobile:${mobile}}`;
 ---
-<div data-magazine><style is:inline set:html={styles + reveal + contours} />
+<div data-magazine><style is:inline set:html={styles + reveal + lettering + contours} />
 <main class="folio" aria-label="夢の終着駅">
   <img class="face" data-day={portrait.src} data-night={night.src} alt="" fetchpriority="high" decoding="sync" />
   <div class="sheets" aria-hidden="true"></div>
@@ -43,9 +44,20 @@ const contours = slit
   </svg>
   <i class="petal"></i><i class="petal second"></i>
   <div class="mast">
-    <p lang="en">Memory</p>
-    <h1 lang="ja">夢の終着駅</h1>
-    <a class="enter" href="/">进入博客<span aria-hidden="true">⟶</span></a>
+    <p lang="en">
+      <span class="sr-only">Memory</span>
+      <svg viewBox="0 0 260 83" class="signature" aria-hidden="true">
+        <path pathLength="1" d="M4 39C2 12 72 -1 45 25C33 36 10 71 6 61C3 54 50 25 64 10C52 24 36 54 38 56Q40 57 72 26C86 13 100 3 94 12C68 44 49 83 89 48C116 25 98 29 88 41C78 56 87 68 114 39L105 55C125 33 136 26 118 54C148 24 144 34 136 46C127 61 147 52 155 40C165 26 178 38 163 50C150 61 146 45 161 36C153 48 182 46 186 34C187 28 176 48 196 36C180 57 185 61 205 40C183 69 213 50 223 34C214 48 186 87 182 76C177 64 234 45 252 38"/>
+        <path pathLength="1" d="M78 69 Q115 59 162 63 T239 60"/>
+      </svg>
+    </p>
+    <h1 lang="ja">{Array.from('夢の終着駅').map((glyph,index)=><span style={`--i:${index}`}>{glyph}</span>)}</h1>
+    <a class="enter" href="/">
+      <svg class="tie" aria-hidden="true" viewBox="0 0 110 54">
+        <path pathLength="1" d={slit ? 'M3 47 Q32 22 67 36 C122 58 86 1 71 20 Q63 30 105 27' : 'M108 4Q90 38 50 26C-20 6 12 59 41 34Q52 25 105 27'} />
+      </svg>
+      进入博客<span aria-hidden="true">⟶</span>
+    </a>
     <output aria-live="polite"></output>
   </div>
 </main>
