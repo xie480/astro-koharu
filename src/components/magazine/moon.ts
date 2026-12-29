@@ -1,19 +1,20 @@
 import { composeNight } from './plate';
+import { drawSketch, nightSketch } from './sketch';
 
-// 原签名的横笔、撇捺、连写与月牙各用一条导线。
+// 原签名的横笔、撇捺、连写各用一条导线。
 const horizontal = [
   'M76 254H193M133 252L204 382L135 493H85M135 493H203',
   'M420 208Q321 208 199 390',
   'M340 299L312 353L270 458Q280 494 452 249L352 460Q362 497 508 356Q562 340 442 412Q410 513 586 357L546 460Q680 275 632 439Q605 504 737 358Q849 334 705 457Q666 498 798 353L770 452L828 438',
-  'M1025 116C808 88 679 457 1060 394',
 ];
 const vertical = [
   'M150 127H250M197 127L262 242L211 337H155M211 337H268',
   'M450 96Q373 92 258 243',
   'M380 174L328 299Q331 349 475 118L395 305Q420 333 521 218Q590 214 467 269Q445 355 598 218L559 312Q708 139 627 303Q663 330 741 219Q810 209 700 300Q661 337 787 218L762 304L805 279',
-  'M620 400C402 353 265 511 245 691',
 ];
-const DURATION = 3050;
+const INK_END = 1800;
+const COLOR_START = 2220;
+const DURATION = COLOR_START + 1950;
 
 /** 将单次落笔或洇染的时间映射到平滑的局部进度。 */
 function progress(time: number, start: number, length: number) {
@@ -56,8 +57,9 @@ export async function paintMoon(dialog: HTMLDialogElement, src: string) {
   const original = new Image();
   original.src = src.includes('moon-portrait') ? '/intro/portrait.webp' : '/intro/landscape.webp';
   sky.src = src;
+  let strokes: Awaited<ReturnType<typeof nightSketch>>;
   try {
-    await Promise.all([sky.decode(), original.decode()]);
+    [strokes] = await Promise.all([nightSketch(src.includes('moon-portrait')), sky.decode(), original.decode()]);
   } catch {
     dialog.dispatchEvent(new Event('moon-error'));
     return;
@@ -71,7 +73,7 @@ export async function paintMoon(dialog: HTMLDialogElement, src: string) {
     dialog.dispatchEvent(new Event('moon-error'));
     return;
   }
-  const art = plate;
+  const { art, signature } = plate;
   const width = art.width;
   const height = art.height;
   const portrait = height > width;
@@ -88,34 +90,59 @@ export async function paintMoon(dialog: HTMLDialogElement, src: string) {
     return {
       line: new Path2D(d),
       length: guide.getTotalLength(),
-      start: [0, 250, 680, 840][index],
-      duration: [400, 760, 920, 940][index],
-      size: [52, 43, 78, 104][index],
+      start: [0, 250, 680][index],
+      duration: [400, 760, 920][index],
+      size: [52, 43, 78][index],
     };
   });
   dialog.classList.add('drawing');
   const brush = pigment();
-  const start = performance.now();
+  const sketch = canvas.cloneNode() as HTMLCanvasElement;
+  const ink = sketch.getContext('2d');
+  if (!ink) {
+    dialog.dispatchEvent(new Event('moon-error'));
+    return;
+  }
+  let start = performance.now();
 
   /** 在同一画布内先绘制笔触透明度，再将夜稿限制在已落笔区域。 */
   function frame(now: number) {
-    if (!dialog.open || !canvas.isConnected || !ctx) return;
+    if (!dialog.open || !canvas.isConnected || !ctx || !ink) return;
     const time = now - start;
     ctx.clearRect(0, 0, width, height);
     ctx.globalCompositeOperation = 'source-over';
-    for (const stroke of paths) {
-      const amount = progress(time, stroke.start, stroke.duration);
-      if (!amount) continue;
-      ctx.lineWidth = stroke.size;
-      ctx.setLineDash([amount * stroke.length, stroke.length + 1]);
-      ctx.stroke(stroke.line);
+    const wash = time - COLOR_START;
+    // 只缓存已画完的线稿，填色阶段无需逐帧重绘上千条原画路径。
+    if (!canvas.dataset.phase) {
+      for (const stroke of paths) {
+        const amount = progress(time, stroke.start, stroke.duration);
+        if (!amount) continue;
+        ctx.lineWidth = stroke.size;
+        ctx.setLineDash([amount * stroke.length, stroke.length + 1]);
+        ctx.stroke(stroke.line);
+      }
+      ctx.globalCompositeOperation = 'source-in';
+      ctx.drawImage(signature, 0, 0);
+      drawSketch(ctx, strokes, time);
+      if (time >= INK_END) {
+        ink.drawImage(canvas, 0, 0);
+        canvas.dataset.phase = 'ink';
+        // 慢设备上也要实际展示完整线稿，再计时进入铺色。
+        start = now - INK_END;
+      }
+    } else if (wash <= 0) {
+      ctx.drawImage(sketch, 0, 0);
+    } else {
+      if (canvas.dataset.phase !== 'wash') canvas.dataset.phase = 'wash';
+      bleed(ctx, brush, portrait ? 356 : 941, portrait ? 481 : 213, 980 * progress(wash, 0, 1330));
+      bleed(ctx, brush, portrait ? 197 : 308, portrait ? 1490 : 820, 895 * progress(wash, 330, 1370));
+      bleed(ctx, brush, portrait ? 810 : 105, portrait ? 1240 : 50, 660 * progress(wash, 590, 1200));
+      bleed(ctx, brush, width / 2, height / 2, 2120 * progress(wash, 680, 1260));
+      ctx.globalCompositeOperation = 'source-in';
+      ctx.drawImage(art, 0, 0);
+      ctx.globalCompositeOperation = 'destination-over';
+      ctx.drawImage(sketch, 0, 0);
     }
-    bleed(ctx, brush, portrait ? 356 : 941, portrait ? 481 : 213, 980 * progress(time, 700, 1610));
-    bleed(ctx, brush, portrait ? 197 : 308, portrait ? 1490 : 820, 895 * progress(time, 1120, 1590));
-    bleed(ctx, brush, portrait ? 810 : 105, portrait ? 1240 : 50, 660 * progress(time, 1450, 1330));
-    bleed(ctx, brush, width / 2, height / 2, 2120 * progress(time, 1580, 1460));
-    ctx.globalCompositeOperation = 'source-in';
-    ctx.drawImage(art, 0, 0, width, height);
     if (time < DURATION) requestAnimationFrame(frame);
     else dialog.dispatchEvent(new Event('moon-painted'));
   }

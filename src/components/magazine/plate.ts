@@ -41,7 +41,7 @@ export function composeNight(sky: HTMLImageElement, original: HTMLImageElement) 
         pixels[i + 1] = 217;
         pixels[i + 2] = 157;
       } else {
-        pixels[i + 3] = (201 - paper) * 3.6;
+        pixels[i + 3] = (189 - paper) * 3.9;
       }
     }
   }
@@ -51,6 +51,11 @@ export function composeNight(sky: HTMLImageElement, original: HTMLImageElement) 
   mask.rect(ink[0], ink[1], ink[2] - ink[0], ink[3] - ink[1]);
   ctx.globalCompositeOperation = 'destination-in';
   ctx.fill(mask);
+  // 只截取无底色的签名，避免宽笔刷提前擦出夜景。
+  const signature = document.createElement('canvas');
+  signature.width = Math.ceil((plate.width * ink[2]) / width);
+  signature.height = Math.ceil((plate.height * ink[3]) / height);
+  signature.getContext('2d')?.drawImage(plate, 0, 0);
   ctx.globalCompositeOperation = 'destination-over';
   if (height > width) {
     // 竖稿的签名位于正上方，只延展空天，月牙落到签名与发顶之间。
@@ -64,5 +69,5 @@ export function composeNight(sky: HTMLImageElement, original: HTMLImageElement) 
   ctx.restore();
   ctx.clip(new Path2D(body));
   ctx.drawImage(original, 0, 0, width, height);
-  return plate;
+  return { art: plate, signature };
 }
