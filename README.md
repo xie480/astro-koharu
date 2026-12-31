@@ -1,6 +1,6 @@
-# astro-koharu
+<h1 align="center">astro-koharu</h1>
 
-**Language:** **中文** | [English](./docs/README.en.md) | [日本語](./docs/README.ja.md)
+<p align="center"><strong>中文</strong> · <a href="./docs/README.en.md">English</a> · <a href="./docs/README.ja.md">日本語</a></p>
 
 ![astro-koharu 粉蓝配色博客预览](https://r2.cosine.ren/i/2026/01/94383107ba4586f773938ed4dae34ff1.webp)
 
