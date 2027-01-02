@@ -1,19 +1,35 @@
 import projectsData from '@/data/mizuki/projects.json';
 import timelineData from '@/data/mizuki/timeline.json';
 
+export type ProjectCategory =
+  | 'ai-agent-apps'
+  | 'web-apps'
+  | 'desktop-mobile-apps'
+  | 'mini-programs'
+  | 'tools'
+  | 'skills'
+  | 'others';
+
+export type ProjectStatus = 'completed' | 'in-progress' | 'planned' | 'unknown';
+
+export type ProjectDateBasis = 'first-commit' | 'unknown';
+
 export interface ProjectRecord {
   id: string;
   title: string;
   description: string;
   image?: string;
   showImage?: boolean;
-  category: string;
+  category: ProjectCategory;
   techStack: string[];
-  status: string;
+  status: ProjectStatus;
   sourceCode?: string;
   demo?: string;
-  startDate: string;
+  detailsUrl?: string;
+  contributionLabel?: string;
+  startDate?: string;
   endDate?: string;
+  dateBasis?: ProjectDateBasis;
   featured?: boolean;
 }
 
@@ -34,17 +50,31 @@ export interface TimelineRecord {
   color?: string;
 }
 
-export const projectCategoryLabels: Record<string, string> = {
-  web: 'Web 应用',
-  desktop: '桌面应用',
-  mobile: '移动应用',
-  other: '其他项目',
+export const projectCategoryOrder: ProjectCategory[] = [
+  'ai-agent-apps',
+  'web-apps',
+  'desktop-mobile-apps',
+  'mini-programs',
+  'tools',
+  'skills',
+  'others',
+];
+
+export const projectCategoryLabels: Record<ProjectCategory, string> = {
+  'ai-agent-apps': 'AI 与智能体应用',
+  'web-apps': 'Web 应用',
+  'desktop-mobile-apps': '桌面与移动应用',
+  'mini-programs': '小程序',
+  tools: '工具',
+  skills: '智能体技能',
+  others: '其他',
 };
 
-export const projectStatusLabels: Record<string, string> = {
+export const projectStatusLabels: Record<ProjectStatus, string> = {
   completed: '已完成',
   'in-progress': '进行中',
   planned: '计划中',
+  unknown: '状态待核验',
 };
 
 export const timelineTypeLabels: Record<string, string> = {
@@ -54,7 +84,7 @@ export const timelineTypeLabels: Record<string, string> = {
   work: '工作',
 };
 
-export const projects: ProjectRecord[] = [...projectsData].sort((a, b) => b.startDate.localeCompare(a.startDate));
+export const projects: ProjectRecord[] = projectsData as ProjectRecord[];
 export const timeline: TimelineRecord[] = [...timelineData].sort((a, b) => b.startDate.localeCompare(a.startDate));
 
 const dateFormatter = new Intl.DateTimeFormat('zh-CN', {

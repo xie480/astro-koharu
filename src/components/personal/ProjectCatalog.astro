@@ -1,91 +1,259 @@
 ---
-import ResponsiveImage from '@components/common/ResponsiveImage.astro';
-import { displayPersonalDate, type ProjectRecord, projectCategoryLabels, projectStatusLabels } from '@lib/personal';
-import { Icon } from 'astro-icon/components';
+import {
+  createProjectTreeLayout,
+  displayPersonalDate,
+  type ProjectRecord,
+  type ProjectStatus,
+  projectCategoryLabels,
+  projectCategoryOrder,
+  projectStatusLabels,
+  sortProjectRecords,
+} from '@lib/personal';
 import './project-catalog.css';
 
 interface Props {
   projects: ProjectRecord[];
 }
+
 const { projects } = Astro.props;
-const categories = [...new Set(projects.map((project) => project.category))];
-const statuses = [...new Set(projects.map((project) => project.status))];
-const categoryIcons: Record<string, string> = {
-  web: 'ri:global-line',
-  desktop: 'ri:computer-line',
-  mobile: 'ri:smartphone-line',
-  other: 'ri:code-box-line',
-};
-const statusIcons: Record<string, string> = {
-  completed: 'ri:checkbox-circle-line',
-  'in-progress': 'ri:progress-3-line',
-  planned: 'ri:calendar-line',
-};
+const layout = createProjectTreeLayout(projects);
+const categoryGroups = projectCategoryOrder.map((category) => ({
+  category,
+  label: projectCategoryLabels[category],
+  projects: sortProjectRecords(projects.filter((project) => project.category === category)),
+}));
+const statuses = Object.entries(projectStatusLabels) as [ProjectStatus, string][];
+
+/** 为每个项目生成统一的可搜索文本，供画布和总览共用。 */
+function getProjectSearchText(project: ProjectRecord): string {
+  return [
+    project.title,
+    project.description,
+    projectCategoryLabels[project.category],
+    projectStatusLabels[project.status],
+    project.contributionLabel ?? '',
+    ...project.techStack,
+  ].join(' ');
+}
+
+/** 为树节点显示月份和日期，年份由横向时间线标识。 */
+function getTreeDate(project: ProjectRecord): string {
+  return project.startDate?.slice(5).replace('-', '.') ?? '待核验';
+}
+
+/** 为列表和详情显示保留年份的日期及其证据口径。 */
+function getProjectDate(project: ProjectRecord): string {
+  if (!project.startDate) return '日期待核验';
+  const date = displayPersonalDate(project.startDate);
+  return project.dateBasis === 'first-commit' ? `首次可核实提交：${date}` : date;
+}
+
+/** 计算类别标签宽度，避免长中文类别挤压相邻分支。 */
+function getCategoryWidth(label: string): number {
+  return Math.min(144, Math.max(96, Array.from(label).length * 12 + 24));
+}
 ---
 
-<section data-project-catalog aria-label="项目目录">
+<section class="project-catalog" data-project-catalog aria-label="项目生长树与项目总览">
   <div class="project-controls" data-project-controls hidden>
-    <label>项目分类
+    <label>
+      <span>项目分类</span>
       <select name="category" data-project-category>
         <option value="">全部分类</option>
-        {categories.map((category) => <option value={category}>{projectCategoryLabels[category] ?? category}</option>)}
+        {projectCategoryOrder.map((category) => <option value={category}>{projectCategoryLabels[category]}</option>)}
       </select>
     </label>
-    <label>项目状态
+    <label>
+      <span>项目状态</span>
       <select name="status" data-project-status>
         <option value="">全部状态</option>
-        {statuses.map((status) => <option value={status}>{projectStatusLabels[status] ?? status}</option>)}
+        {statuses.map(([status, label]) => <option value={status}>{label}</option>)}
       </select>
+    </label>
+    <label class="project-search">
+      <span>搜索项目</span>
+      <input type="search" name="q" placeholder="名称、描述或技术标签" autocomplete="off" data-project-query />
     </label>
     <p data-project-count role="status" aria-live="polite" aria-atomic="true">显示 {projects.length} / {projects.length} 个项目</p>
   </div>
-  <div class="project-grid" data-project-grid>
-    {projects.map((project) => {
-      const hasImage = Boolean(project.image && project.showImage !== false);
-      return (
-        <article class:list={['project-card', { 'project-card-text': !hasImage }]} data-project-card data-category={project.category} data-status={project.status}>
-          <div class="project-visual">
-            {hasImage && project.image && <div class="project-image">
-              <ResponsiveImage src={project.image} alt={`${project.title} 项目封面`} maxWidth={800} sizes="(max-width: 767px) calc(100vw - 48px), 440px" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
-            </div>}
-            <div class="project-meta">
-              <span class="project-category"><Icon name={categoryIcons[project.category] ?? categoryIcons.other} aria-hidden="true" />{projectCategoryLabels[project.category] ?? project.category}</span>
-              <span class="project-status"><Icon name={statusIcons[project.status] ?? 'ri:circle-line'} aria-hidden="true" />{projectStatusLabels[project.status] ?? project.status}</span>
-            </div>
-          </div>
-          <div class="project-card-content">
-            <div class="project-title-row">
-              <h2>{project.title}</h2>
-              {project.featured && <span class="project-featured"><Icon name="ri:star-fill" aria-hidden="true" />精选</span>}
-            </div>
-            <p class="project-description">{project.description}</p>
-            <ul class="project-tech" aria-label={`${project.title} 技术栈`}>
-              {project.techStack.map((technology) => <li>{technology}</li>)}
+
+  <nav class="project-view-switcher" data-project-view-switcher aria-label="项目浏览方式" hidden>
+    <button type="button" data-project-view="tree" aria-pressed="false">生长树</button>
+    <button type="button" data-project-view="overview" aria-pressed="true">项目总览</button>
+  </nav>
+
+  <div class="project-catalog-layout" data-project-layout data-view="overview">
+    <section class="project-tree-panel" data-project-tree-panel aria-labelledby="project-tree-heading">
+      <header class="project-panel-heading">
+        <h2 id="project-tree-heading">项目生长树</h2>
+        <div class="project-zoom-controls" data-project-zoom-controls aria-label="树画布缩放" hidden>
+          <button type="button" data-project-zoom="out" aria-label="缩小树画布">−</button>
+          <output data-project-zoom-level aria-live="off">100%</output>
+          <button type="button" data-project-zoom="in" aria-label="放大树画布">+</button>
+          <button type="button" data-project-zoom="fit" aria-label="适配树画布">适配</button>
+          <button type="button" data-project-zoom="reset" aria-label="重置树画布">重置</button>
+        </div>
+      </header>
+      <p class="project-date-note">按可核实日期由早到晚生长；“首次可核实提交”来自本地仓库记录，日期待核验的项目列在树底。</p>
+      <p class="project-tree-navigation-hint" data-project-tree-navigation-hint>横向拖动画布浏览全部枝干，点击项目节点查看详情。</p>
+
+      <section class="project-selection" data-project-selection aria-live="polite" aria-atomic="false" aria-label="选中项目详情">
+        <p class="project-selection-guide" data-project-selection-guide>选择一个节点，查看项目介绍、状态和链接。</p>
+        <div class="project-selection-content" data-project-selection-content hidden></div>
+      </section>
+
+      <div class="project-tree-viewport" data-project-tree-viewport tabindex="0" role="region" aria-label="可拖动和缩放的项目生长树画布">
+        <svg
+          class="project-tree-svg"
+          data-project-tree-svg
+          viewBox={`0 0 ${layout.width} ${layout.height}`}
+          width={layout.width}
+          height={layout.height}
+          role="group"
+          aria-labelledby="project-tree-svg-title project-tree-svg-description"
+        >
+          <title id="project-tree-svg-title">Yilena 的项目生长树</title>
+          <desc id="project-tree-svg-description">{projects.length} 个项目按七类分枝，日期从早到晚向下排列。树节点和右侧项目总览可以相互定位。</desc>
+          <g class="project-timeline-guides" aria-hidden="true">
+            {layout.yearMarkers.map(({ year, y }) => (
+              <g data-project-year-marker data-year={year}>
+                <line x1="62" x2={layout.width - 18} y1={y} y2={y} />
+                <text x="14" y={y + 4}>{year}</text>
+              </g>
+            ))}
+            {layout.unknownSeparatorY !== undefined && (
+              <g data-project-unknown-marker>
+                <line x1="62" x2={layout.width - 18} y1={layout.unknownSeparatorY} y2={layout.unknownSeparatorY} />
+                <text x="14" y={layout.unknownSeparatorY + 4}>待核验</text>
+              </g>
+            )}
+          </g>
+
+          <g class="project-tree-root" aria-hidden="true">
+            <rect x={layout.rootX - 60} y={layout.rootY - 17} width="120" height="34" rx="17" />
+            <text x={layout.rootX} y={layout.rootY + 5}>Yilena</text>
+          </g>
+
+          {layout.branches.map((branch) => {
+            const categoryProjects = layout.nodes.filter((node) => node.project.category === branch.category);
+            const labelWidth = getCategoryWidth(branch.label);
+            return (
+              <g class={`project-tree-branch project-category--${branch.category}`} data-project-branch data-category={branch.category}>
+                <path d={`M ${layout.rootX} ${layout.rootY + 18} C ${layout.rootX} ${layout.categoryY - 25} ${branch.x} ${layout.categoryY - 25} ${branch.x} ${layout.categoryY - 14}`} />
+                <line data-branch-spine x1={branch.x} x2={branch.x} y1={layout.categoryY + 14} y2={branch.endY} />
+                <rect x={branch.x - labelWidth / 2} y={layout.categoryY - 13} width={labelWidth} height="26" rx="13" />
+                <text class="project-category-label" x={branch.x} y={layout.categoryY + 4} text-anchor="middle">{branch.label}</text>
+                {categoryProjects.map((node, nodeIndex) => {
+                  const project = node.project;
+                  const labelSide = nodeIndex % 2 === 0 ? 1 : -1;
+                  const textAnchor = labelSide === 1 ? 'start' : 'end';
+                  const textX = node.x + labelSide * 12;
+                  const accessibleDate = getProjectDate(project);
+                  return (
+                    <g
+                      class="project-tree-node"
+                      data-project-tree-node
+                      data-project-id={project.id}
+                      data-category={project.category}
+                      data-status={project.status}
+                      data-search={getProjectSearchText(project)}
+                      data-year={node.year}
+                      data-node-y={node.y}
+                    >
+                      <a
+                        id={`tree-node-${project.id}`}
+                        class="project-tree-link"
+                        href={`#project-${project.id}`}
+                        data-project-link
+                        data-project-tree-link
+                        data-project-id={project.id}
+                        aria-label={`${project.title}，${project.contributionLabel ? `${project.contributionLabel}，` : ''}${projectCategoryLabels[project.category]}，${accessibleDate}，查看项目详情`}
+                        title={project.title}
+                      >
+                        <circle cx={node.x} cy={node.y} r="5" />
+                        <text class="project-tree-node-title" x={textX} y={node.y - 2} text-anchor={textAnchor} aria-hidden="true">{node.label}</text>
+                        <text class="project-tree-node-date" x={textX} y={node.y + 12} text-anchor={textAnchor} aria-hidden="true">{getTreeDate(project)}</text>
+                      </a>
+                    </g>
+                  );
+                })}
+              </g>
+            );
+          })}
+        </svg>
+        <p class="project-empty" data-project-empty hidden>没有符合条件的项目。</p>
+      </div>
+    </section>
+
+    <aside class="project-overview" data-project-overview aria-labelledby="project-overview-heading">
+      <header class="project-panel-heading project-overview-heading">
+        <h2 id="project-overview-heading">项目总览</h2>
+      </header>
+      <div class="project-overview-scroll" data-project-overview-scroll>
+        {categoryGroups.map((group) => (
+          <section class={`project-overview-group project-category--${group.category}`} data-project-category-group data-category={group.category}>
+            <h3>{group.label}</h3>
+            <ul>
+              {group.projects.map((project) => (
+                <li id={`project-${project.id}`} data-project-entry data-project-id={project.id} data-category={project.category} data-status={project.status} data-search={getProjectSearchText(project)}>
+                  <a
+                    class="project-overview-link"
+                    href={`#tree-node-${project.id}`}
+                    data-project-link
+                    data-project-overview-link
+                    data-project-id={project.id}
+                    aria-label={`在生长树中定位 ${project.title}`}
+                  >
+                    <span class="project-overview-dot" aria-hidden="true"></span>
+                    <span class="project-overview-name">
+                      {project.title}
+                      {project.contributionLabel && <small class="project-contribution-label">{project.contributionLabel}</small>}
+                    </span>
+                    <span class="project-overview-date" title={getProjectDate(project)}>{project.startDate ? project.startDate.slice(0, 7).replace('-', '.') : '待核验'}</span>
+                  </a>
+                  <div class="project-overview-details" data-project-source data-project-id={project.id}>
+                    <h4>{project.title}{project.contributionLabel && <span class="project-contribution-label">{project.contributionLabel}</span>}</h4>
+                    <p>{project.description}</p>
+                    {project.techStack.length > 0 && (
+                      <ul class="project-tech-list" aria-label={`${project.title} 技术栈`}>
+                        {project.techStack.map((technology) => <li>{technology}</li>)}
+                      </ul>
+                    )}
+                    <dl class="project-meta-list">
+                      <div><dt>状态</dt><dd>{projectStatusLabels[project.status]}</dd></div>
+                      <div><dt>日期</dt><dd>{getProjectDate(project)}{project.endDate && <> — {displayPersonalDate(project.endDate)}</>}</dd></div>
+                    </dl>
+                    {(project.sourceCode || project.demo || project.detailsUrl) && (
+                      <div class="project-detail-links">
+                        {project.sourceCode && <a href={project.sourceCode} target="_blank" rel="noopener noreferrer">源代码</a>}
+                        {project.demo && <a href={project.demo} target="_blank" rel="noopener noreferrer">在线演示</a>}
+                        {project.detailsUrl && <a href={project.detailsUrl} target="_blank" rel="noopener noreferrer">项目说明</a>}
+                      </div>
+                    )}
+                  </div>
+                </li>
+              ))}
             </ul>
-          </div>
-          <footer class="project-card-footer">
-            <p class="project-dates"><Icon name="ri:calendar-2-line" aria-hidden="true" /><span><time datetime={project.startDate}>{displayPersonalDate(project.startDate)}</time>{project.endDate && <> — <time datetime={project.endDate}>{displayPersonalDate(project.endDate)}</time></>}</span></p>
-            {(project.sourceCode || project.demo) && <div class="project-links">
-              {project.sourceCode && <a href={project.sourceCode} target="_blank" rel="noopener noreferrer" aria-label={`查看 ${project.title} 的源代码（新窗口）`}><Icon name="ri:github-line" aria-hidden="true" />源代码<Icon name="ri:arrow-right-up-line" aria-hidden="true" /></a>}
-              {project.demo && <a href={project.demo} target="_blank" rel="noopener noreferrer" aria-label={`访问 ${project.title} 的演示（新窗口）`}>访问演示<Icon name="ri:arrow-right-up-line" aria-hidden="true" /></a>}
-            </div>}
-          </footer>
-        </article>
-      );
-    })}
+          </section>
+        ))}
+        <p class="project-empty project-overview-empty" data-project-overview-empty hidden>没有符合条件的项目。</p>
+      </div>
+    </aside>
   </div>
-  <p class="project-empty" data-project-empty hidden>这个分类下暂时没有符合条件的项目，试试其他筛选。</p>
 </section>
 
 <script>
-  import { setupProjectCatalog } from './project-catalog';
+  import { setupProjectCatalog } from './project-catalog-client';
 
   let cleanupCatalog: (() => void) | undefined;
+
+  /** 在初次加载和 Astro 页面切换后增强静态项目目录。 */
   function initProjectCatalog() {
     cleanupCatalog?.();
     const root = document.querySelector<HTMLElement>('[data-project-catalog]');
     cleanupCatalog = root ? setupProjectCatalog(root) : undefined;
   }
+
   if (document.readyState !== 'loading') initProjectCatalog();
   else document.addEventListener('DOMContentLoaded', initProjectCatalog, { once: true });
   document.addEventListener('astro:page-load', initProjectCatalog);
