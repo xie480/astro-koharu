@@ -1514,5 +1514,18 @@
     "tags": ["百合", "育儿"],
     "addedAt": "2026-12-17",
     "order": 126
+  },
+  {
+    "id": "novel-055",
+    "title": "괴담에 미소녀 모드를 잘못 깔았다",
+    "category": "小说",
+    "demo": false,
+    "author": "마법소녀G",
+    "description": "一个处处都是怪谈的世界，作者把那种非人感写得很到位！每次怪谈的解决方式也很有意思。",
+    "url": "https://novelpia.com/novel/380286",
+    "rating": 9,
+    "tags": ["怪谈", "怪异", "变身", "现代奇幻", "游戏"],
+    "addedAt": "2027-01-02",
+    "order": 128
   }
 ]
