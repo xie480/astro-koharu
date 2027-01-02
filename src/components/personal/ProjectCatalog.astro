@@ -45,6 +45,7 @@ function getTreeDate(project: ProjectRecord): string {
 function getProjectDate(project: ProjectRecord): string {
   if (!project.startDate) return '日期待核验';
   const date = displayPersonalDate(project.startDate);
+  if (project.dateBasis === 'project-first-commit') return `二开首次可核实提交：${date}`;
   return project.dateBasis === 'first-commit' ? `首次可核实提交：${date}` : date;
 }
 
@@ -94,7 +95,7 @@ function getCategoryWidth(label: string): number {
           <button type="button" data-project-zoom="reset" aria-label="重置树画布">重置</button>
         </div>
       </header>
-      <p class="project-date-note">按可核实日期由早到晚生长；“首次可核实提交”来自本地仓库记录，日期待核验的项目列在树底。</p>
+      <p class="project-date-note">按可核实日期由早到晚生长；首次提交根据本地 Git 记录，二开项目不计入继承历史，日期待核验的项目列在树底。</p>
       <p class="project-tree-navigation-hint" data-project-tree-navigation-hint>横向拖动画布浏览全部枝干，点击项目节点查看详情。</p>
 
       <section class="project-selection" data-project-selection aria-live="polite" aria-atomic="false" aria-label="选中项目详情">
@@ -145,7 +146,8 @@ function getCategoryWidth(label: string): number {
                 <text class="project-category-label" x={branch.x} y={layout.categoryY + 4} text-anchor="middle">{branch.label}</text>
                 {categoryProjects.map((node, nodeIndex) => {
                   const project = node.project;
-                  const labelSide = nodeIndex % 2 === 0 ? 1 : -1;
+                  // Keep both outer branches inside the canvas instead of clipping their labels.
+                  const labelSide = node.x === layout.branches[0].x ? 1 : node.x === layout.branches.at(-1)?.x ? -1 : nodeIndex % 2 === 0 ? 1 : -1;
                   const textAnchor = labelSide === 1 ? 'start' : 'end';
                   const textX = node.x + labelSide * 12;
                   const accessibleDate = getProjectDate(project);
@@ -221,7 +223,7 @@ function getCategoryWidth(label: string): number {
                     )}
                     <dl class="project-meta-list">
                       <div><dt>状态</dt><dd>{projectStatusLabels[project.status]}</dd></div>
-                      <div><dt>日期</dt><dd>{getProjectDate(project)}{project.endDate && <> — {displayPersonalDate(project.endDate)}</>}</dd></div>
+                      <div><dt>日期</dt><dd title={project.dateCommit}>{getProjectDate(project)}{project.endDate && <> — {displayPersonalDate(project.endDate)}</>}</dd></div>
                     </dl>
                     {(project.sourceCode || project.demo || project.detailsUrl) && (
                       <div class="project-detail-links">

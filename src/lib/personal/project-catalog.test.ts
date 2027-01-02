@@ -165,27 +165,27 @@ const profileDescriptions = new Map([
 ]);
 
 const firstCommitDates = new Map([
-  ['HueLoom', '2027-01-02'],
-  ['CommitScape', '2026-12-27'],
-  ['My-Codex-Marketplace', '2027-01-02'],
-  ['Frontend-Component-Research', '2026-12-27'],
-  ['bagu-drill', '2026-12-30'],
-  ['InterviewPilot', '2026-12-30'],
-  ['AlgoDrill', '2026-12-30'],
-  ['EverDate', '2026-12-30'],
-  ['GiftMuse', '2026-12-30'],
-  ['Codex-Memory-Sync', '2026-12-25'],
-  ['Storage-Guardian', '2027-01-02'],
-  ['VitaTrace', '2026-12-30'],
-  ['ScaleAtlas', '2026-12-28'],
-  ['ScaleProof', '2026-12-28'],
-  ['Finora', '2026-12-29'],
-  ['EarnScout', '2026-12-28'],
-  ['MeritLens', '2027-01-01'],
-  ['AgoraMind', '2027-01-01'],
-  ['VoxBridge', '2027-01-01'],
-  ['MangaLetter', '2027-01-02'],
-  ['CreatorPulse', '2027-01-02'],
+  ['HueLoom', ['2026-12-26', 'b3a0bbe9cb7b563d78f2f27aeaed5fa54db61008']],
+  ['CommitScape', ['2026-12-27', '1b2c4c9866325f29a398d49273cb1abc7a98ee96']],
+  ['My-Codex-Marketplace', ['2026-12-27', 'da03bf3e539a2f0398164558ee63c607b484a1c0']],
+  ['Frontend-Component-Research', ['2026-12-15', '57e70d0d55cb2923539b524b0aa21ad207df46f2']],
+  ['bagu-drill', ['2026-12-18', '5c6c7f8663244dca43193380e7775ec75f2c90fb']],
+  ['InterviewPilot', ['2026-12-30', 'df1f3cbdafb9cf81217b661746f13f9a08d747b6']],
+  ['AlgoDrill', ['2026-12-30', '221f2657850dede9b35412bc8f531fecf2bd9dbb']],
+  ['EverDate', ['2026-12-30', '2c75fc0608e35c8fe0c97a88d55577f6b8c107a0']],
+  ['GiftMuse', ['2026-12-30', '9976e5fa6dc035b38e50e128c42f0859313d40cc']],
+  ['Codex-Memory-Sync', ['2026-12-25', '311b8adc6bc12053668846b468dc67f5132bf30c']],
+  ['Storage-Guardian', ['2026-12-26', '2f9e62547a25bd386257621f6913c4e09e3cdbb0']],
+  ['VitaTrace', ['2026-12-27', '044cff1069c4a53be8c7d95fde224e117691c81f']],
+  ['ScaleAtlas', ['2026-12-27', '28008a9235cf5ab785f147d10b8248a614bc3114']],
+  ['ScaleProof', ['2026-12-27', '096b4b83a03d5f724c509f901a05e90d3c660122']],
+  ['Finora', ['2026-12-28', 'a2bdca76fd66c4f67a9380eb86aab25dc22b1ebe']],
+  ['EarnScout', ['2026-12-28', '49ac5d4e4fb0ac9baafd756a87e7f39fff57c77c']],
+  ['MeritLens', ['2026-12-31', '7b2959d3ce178557813cbf5b015ebb4bbb2bbe07']],
+  ['AgoraMind', ['2026-12-31', '10d2a1fa0090657ca2e0b15637e6064198452190']],
+  ['VoxBridge', ['2026-12-31', '54f2020913be4d68bbe69e13beabea31235d2ef2']],
+  ['MangaLetter', ['2027-01-02', 'eaaf16f7f761e96535bbbbf69463c40740697742']],
+  ['CreatorPulse', ['2027-01-02', '293bea22654b290db713050a016715b3d28fbaaa']],
 ]);
 
 /** 核对作品集条目、GitHub 分类和项目链接没有遗漏或重复。 */
@@ -225,10 +225,11 @@ test('projects include all GitHub profile entries and preserve the legacy projec
 /** 核对首次记录日期有本地 Git 证据，并保留没有日期依据的项目为空。 */
 test('first-verifiable commit dates are marked and unverified dates stay unknown', () => {
   assert.equal(firstCommitDates.size, 21);
-  for (const [repository, date] of firstCommitDates) {
+  for (const [repository, [date, commit]] of firstCommitDates) {
     const project = projects.find((entry) => entry.sourceCode === `https://github.com/xie480/${repository}`);
     assert.equal(project?.startDate, date, repository);
-    assert.equal(project?.dateBasis, 'first-commit', repository);
+    assert.equal(project?.dateBasis, repository === 'CommitScape' ? 'project-first-commit' : 'first-commit', repository);
+    assert.equal(project?.dateCommit, commit, repository);
   }
 
   for (const id of [
@@ -240,6 +241,7 @@ test('first-verifiable commit dates are marked and unverified dates stay unknown
     const project = projects.find((entry) => entry.id === id);
     assert.equal(project?.startDate, undefined, id);
     assert.equal(project?.dateBasis, 'unknown', id);
+    assert.equal(project?.dateCommit, undefined, id);
   }
 });
 

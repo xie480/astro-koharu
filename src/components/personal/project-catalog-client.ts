@@ -34,6 +34,7 @@ export function setupProjectCatalog(root: HTMLElement): () => void {
   const layout = requireElement<HTMLElement>('[data-project-layout]');
   const viewSwitcher = requireElement<HTMLElement>('[data-project-view-switcher]');
   const treeViewport = requireElement<HTMLElement>('[data-project-tree-viewport]');
+  const overview = requireElement<HTMLElement>('[data-project-overview]');
   const treeSvg = requireElement<SVGSVGElement>('[data-project-tree-svg]');
   const treeEmpty = requireElement<HTMLElement>('[data-project-empty]');
   const overviewEmpty = requireElement<HTMLElement>('[data-project-overview-empty]');
@@ -42,6 +43,7 @@ export function setupProjectCatalog(root: HTMLElement): () => void {
   const zoomControls = requireElement<HTMLElement>('[data-project-zoom-controls]');
   const zoomLevel = requireElement<HTMLOutputElement>('[data-project-zoom-level]');
   const entries = Array.from(root.querySelectorAll<HTMLElement>('[data-project-entry]'));
+  const entryById = new Map(entries.map((entry) => [entry.dataset.projectId ?? '', entry]));
   const overviewGroups = Array.from(root.querySelectorAll<HTMLElement>('[data-project-category-group]'));
   const nodes = Array.from(root.querySelectorAll<SVGGElement>('[data-project-tree-node]'));
   const links = Array.from(root.querySelectorAll<HTMLAnchorElement>('[data-project-link]'));
@@ -121,6 +123,23 @@ export function setupProjectCatalog(root: HTMLElement): () => void {
     const left = treeViewport.scrollLeft + nodeRect.left - viewportRect.left - (treeViewport.clientWidth - nodeRect.width) / 2;
     const top = treeViewport.scrollTop + nodeRect.top - viewportRect.top - (treeViewport.clientHeight - nodeRect.height) / 2;
     treeViewport.scrollTo({ left, top, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+  }
+
+  /** 仅在目录面板中定位树节点对应的项目条目。 */
+  function centerOverview(id: string) {
+    const entry = entryById.get(id);
+    if (!entry || entry.hidden) return;
+    const behavior = reducedMotion.matches ? 'auto' : 'smooth';
+    if (mobile.matches) {
+      if (layout.dataset.view === 'overview') entry.scrollIntoView({ block: 'center', behavior });
+      return;
+    }
+    const bounds = overview.getBoundingClientRect();
+    const target = entry.getBoundingClientRect();
+    const headingHeight = overview.querySelector<HTMLElement>('.project-overview-heading')?.offsetHeight ?? 0;
+    const availableHeight = overview.clientHeight - headingHeight;
+    const top = overview.scrollTop + target.top - bounds.top - headingHeight - (availableHeight - target.height) / 2;
+    overview.scrollTo({ top, behavior });
   }
 
   /** 设置画布缩放并尽量保持当前视口中心不变。 */
@@ -240,7 +259,10 @@ export function setupProjectCatalog(root: HTMLElement): () => void {
         block: 'start',
       });
     }
-    requestAnimationFrame(() => centerNode(id));
+    requestAnimationFrame(() => {
+      centerNode(id);
+      if (target.hasAttribute('data-project-tree-link')) centerOverview(id);
+    });
   }
 
   /** 处理放大、缩小、适配和画布重置按钮。 */
@@ -268,7 +290,7 @@ export function setupProjectCatalog(root: HTMLElement): () => void {
       scrollTop: treeViewport.scrollTop,
       moved: false,
     };
-    treeViewport.setPointerCapture(event.pointerId);
+    // Capture only after a drag starts; immediate capture retargets a normal node click.
   }
 
   /** 达到拖动阈值后移动画布，并阻止本次手势触发节点链接。 */
@@ -278,6 +300,7 @@ export function setupProjectCatalog(root: HTMLElement): () => void {
     const deltaY = event.clientY - pointerStart.y;
     if (Math.abs(deltaX) + Math.abs(deltaY) > 5) pointerStart.moved = true;
     if (!pointerStart.moved) return;
+    if (!treeViewport.hasPointerCapture(event.pointerId)) treeViewport.setPointerCapture(event.pointerId);
     treeViewport.dataset.dragging = 'true';
     treeViewport.scrollLeft = pointerStart.scrollLeft - deltaX;
     treeViewport.scrollTop = pointerStart.scrollTop - deltaY;
@@ -307,6 +330,9 @@ export function setupProjectCatalog(root: HTMLElement): () => void {
     const target = event.target instanceof Element ? event.target.closest<HTMLButtonElement>('[data-project-view]') : null;
     if (target?.dataset.projectView === 'tree' || target?.dataset.projectView === 'overview') {
       setView(target.dataset.projectView);
+      if (selectedId && target.dataset.projectView === 'overview') {
+        requestAnimationFrame(() => centerOverview(selectedId));
+      }
     }
   }
 
@@ -346,8 +372,8 @@ export function setupProjectCatalog(root: HTMLElement): () => void {
   mobile.addEventListener('change', handleViewportChange, { signal: controller.signal });
   treeViewport.addEventListener('pointerdown', handlePointerDown, { signal: controller.signal });
   treeViewport.addEventListener('pointermove', handlePointerMove, { signal: controller.signal });
-  treeViewport.addEventListener('pointerup', finishPointer, { signal: controller.signal });
-  treeViewport.addEventListener('pointercancel', finishPointer, { signal: controller.signal });
+  window.addEventListener('pointerup', finishPointer, { signal: controller.signal });
+  window.addEventListener('pointercancel', finishPointer, { signal: controller.signal });
 
   return cleanup;
 }

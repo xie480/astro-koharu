@@ -12,7 +12,7 @@ export type ProjectCategory =
 
 export type ProjectStatus = 'completed' | 'in-progress' | 'planned' | 'unknown';
 
-export type ProjectDateBasis = 'first-commit' | 'unknown';
+export type ProjectDateBasis = 'first-commit' | 'project-first-commit' | 'unknown';
 
 export interface ProjectRecord {
   id: string;
@@ -30,6 +30,7 @@ export interface ProjectRecord {
   startDate?: string;
   endDate?: string;
   dateBasis?: ProjectDateBasis;
+  dateCommit?: string;
   featured?: boolean;
 }
 

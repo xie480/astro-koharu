@@ -81,11 +81,41 @@ test('项目生长树桌面、移动端及无脚本浏览器回归', { skip: !or
         );
         assert.equal(await page.locator('.project-selected-content a[href="https://github.com/xie480/HueLoom"]').count(), 1);
 
+        // Real pointer clicks must not be swallowed by drag capture.
+        const differentNode = page.locator('[data-project-tree-link][data-project-id="creator-pulse"]');
+        await page.locator('[data-project-overview]').evaluate((element) => {
+          element.scrollTop = 0;
+        });
+        await differentNode.locator('circle').click();
+        await page.waitForFunction(() => {
+          const selected = document.querySelector('[data-project-entry][data-project-id="creator-pulse"]');
+          const panel = document.querySelector('[data-project-overview]');
+          const row = selected.getBoundingClientRect();
+          const bounds = panel.getBoundingClientRect();
+          return selected.hasAttribute('data-selected') && row.top >= bounds.top && row.bottom <= bounds.bottom;
+        });
+        assert.equal(await differentNode.getAttribute('aria-current'), 'true');
+        await page.locator('[data-project-selection-content]').getByText('CreatorPulse', { exact: true }).waitFor();
+
+        // The last lane's title must remain within the SVG scrollable bounds.
+        assert.equal(
+          await page.locator('[data-project-tree-svg]').evaluate((svg) =>
+            Array.from(svg.querySelectorAll('.project-tree-node-title,.project-tree-node-date')).every((label) => {
+              const bounds = label.getBBox();
+              return bounds.x >= 0 && bounds.x + bounds.width <= svg.viewBox.baseVal.width;
+            }),
+          ),
+          true,
+        );
+
         const treeNode = page.locator('[data-project-tree-link][data-project-id="hue-loom"]');
         await treeNode.focus();
         await page.keyboard.press('Enter');
         assert.equal(await treeNode.evaluate((element) => element.matches(':focus-visible')), true);
 
+        // The shared site header hides on downward scrolling; restore its normal top-of-page state.
+        await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+        await page.getByRole('button', { name: '切换主题' }).scrollIntoViewIfNeeded();
         const catalogColorBefore = await page
           .locator('[data-project-catalog]')
           .evaluate((element) => getComputedStyle(element).color);
@@ -189,6 +219,18 @@ test('项目生长树桌面、移动端及无脚本浏览器回归', { skip: !or
         });
         const panel = await page.locator('[data-project-tree-panel]').boundingBox();
         assert.ok(panel && panel.y >= 0 && panel.y < 200, '从目录定位后树画布应进入可视区');
+
+        // Real touch tap on a node selects it, then returning to overview reveals the same row.
+        const tapped = page.locator('[data-project-tree-link][data-project-id="creator-pulse"]');
+        await tapped.locator('circle').tap();
+        assert.equal(await tapped.getAttribute('aria-current'), 'true');
+        await page.locator('[data-project-selection-content]').getByText('CreatorPulse', { exact: true }).waitFor();
+        await page.locator('[data-project-view="overview"]').click();
+        await page.waitForFunction(() => {
+          const selected = document.querySelector('[data-project-entry][data-project-id="creator-pulse"]');
+          const bounds = selected.getBoundingClientRect();
+          return selected.hasAttribute('data-selected') && bounds.top >= 0 && bounds.bottom <= window.innerHeight;
+        });
       } finally {
         await context.close();
       }
