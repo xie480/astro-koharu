@@ -3,6 +3,7 @@ import type { TimelineType } from '@lib/personal';
 const SVG_NAMESPACE = 'http://www.w3.org/2000/svg';
 const TIMELINE_TYPES: TimelineType[] = ['project', 'work', 'education', 'achievement'];
 const READING_LINE_RATIO = 0.42;
+const SCROLL_END_TOLERANCE_PX = 2;
 const CURVE_CONTROL_DIVISOR = 6;
 
 interface TimelinePoint {
@@ -165,8 +166,17 @@ class TimelineMotion extends HTMLElement {
     }
 
     const timelineTop = timeline.getBoundingClientRect().top;
-    const readingLine = window.innerHeight * READING_LINE_RATIO;
-    const relativeReadingLine = readingLine - timelineTop;
+    const scrollingElement = document.scrollingElement;
+    const atScrollEnd =
+      scrollingElement !== null &&
+      scrollingElement.scrollHeight > scrollingElement.clientHeight &&
+      scrollingElement.scrollHeight - scrollingElement.clientHeight - scrollingElement.scrollTop <= SCROLL_END_TOLERANCE_PX;
+    const defaultReadingLine = window.innerHeight * READING_LINE_RATIO;
+    // At the page end, the last node may be below the normal reading line.
+    const lastPoint = this.points[this.points.length - 1];
+    const defaultRelativeReadingLine = defaultReadingLine - timelineTop;
+    const relativeReadingLine = atScrollEnd ? Math.max(defaultRelativeReadingLine, lastPoint.y) : defaultRelativeReadingLine;
+    const readingLine = relativeReadingLine + timelineTop;
     let currentIndex = 0;
 
     for (let index = 0; index < this.points.length; index += 1) {
