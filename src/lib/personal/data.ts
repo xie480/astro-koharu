@@ -17,11 +17,13 @@ export interface ProjectRecord {
   featured?: boolean;
 }
 
+export type TimelineType = 'project' | 'education' | 'achievement' | 'work';
+
 export interface TimelineRecord {
   id: string;
   title: string;
   description: string;
-  type: string;
+  type: TimelineType;
   startDate: string;
   endDate?: string;
   organization?: string;
@@ -47,15 +49,20 @@ export const projectStatusLabels: Record<string, string> = {
   planned: '计划中',
 };
 
-export const timelineTypeLabels: Record<string, string> = {
+export const timelineTypeLabels: Record<TimelineType, string> = {
   project: '项目',
-  education: '学习与生活',
-  achievement: '里程碑',
+  education: '学习',
+  achievement: '成就',
   work: '工作',
 };
 
 export const projects: ProjectRecord[] = [...projectsData].sort((a, b) => b.startDate.localeCompare(a.startDate));
-export const timeline: TimelineRecord[] = [...timelineData].sort((a, b) => b.startDate.localeCompare(a.startDate));
+// 静态 JSON 导入会把分类字面量拓宽为 string；这里统一声明项目支持的四类。
+const timelineRecords: TimelineRecord[] = timelineData.map((event) => ({
+  ...event,
+  type: event.type as TimelineType,
+}));
+export const timeline: TimelineRecord[] = [...timelineRecords].sort((a, b) => b.startDate.localeCompare(a.startDate));
 
 const dateFormatter = new Intl.DateTimeFormat('zh-CN', {
   year: 'numeric',

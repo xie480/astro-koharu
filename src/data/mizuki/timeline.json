@@ -464,5 +464,39 @@
     "description": "一个 Codex Hook 插件：每轮任务结束后自动审查本轮 Git 变更，并生成 Markdown Review 报告。",
     "type": "project",
     "startDate": "2026-11-30"
+  },
+  {
+    "id": "128",
+    "title": "HueLoom · 个人 AI 绘画创作工作台",
+    "description": "围绕个人 AI 绘画创作工作台，持续整理从灵感到作品的创作流程。",
+    "type": "project",
+    "startDate": "2026-12-30",
+    "links": [{ "name": "HueLoom GitHub", "url": "https://github.com/xie480/HueLoom", "type": "project" }]
+  },
+  {
+    "id": "129",
+    "title": "Finora · 个人财务管理与手机端数据同步",
+    "description": "开发面向个人的财务管理工具，并完善手机端与电脑端之间的数据同步。",
+    "type": "project",
+    "startDate": "2026-12-28",
+    "links": [{ "name": "Finora GitHub", "url": "https://github.com/xie480/Finora", "type": "project" }]
+  },
+  {
+    "id": "130",
+    "title": "个人 Agent 与 Skills 生态",
+    "description": "围绕学习、健康、创作和求职等场景开发个人 Agent 与 Skills，并通过 Marketplace 整理和分发已公开工具。",
+    "type": "project",
+    "startDate": "2026-12-27",
+    "endDate": "2026-12-31",
+    "links": [{ "name": "My Codex Marketplace", "url": "https://github.com/xie480/My-Codex-Marketplace", "type": "project" }]
+  },
+  {
+    "id": "131",
+    "title": "第一段实习结束",
+    "description": "第一段实习圆满结束，收获了很多。很幸运，第一次实习就能进入一家待遇不错的公司，这段经历也让我对真正的软件开发工作有了更多认识。",
+    "type": "work",
+    "startDate": "2026-12-15",
+    "organization": "格物致新",
+    "position": "Agent 实习"
   }
 ]
