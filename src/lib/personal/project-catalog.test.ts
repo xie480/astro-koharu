@@ -165,6 +165,9 @@ const profileDescriptions = new Map([
 ]);
 
 const firstCommitDates = new Map([
+  ['MemGuardian.Next', ['2026-10-03', '3729f385c5ccef5037dacaab008852eb4472f1f9']],
+  ['gz-high-school-admission-simulator', ['2026-12-12', '0d3712731d49f0823b64fffee065d89e158ce5c3']],
+  ['Java-project-InformationManagementSystem', ['2025-02-10', '501460abc0f5c5123a5b935564ff90aca2ba3fca']],
   ['HueLoom', ['2026-12-26', 'b3a0bbe9cb7b563d78f2f27aeaed5fa54db61008']],
   ['CommitScape', ['2026-12-27', '1b2c4c9866325f29a398d49273cb1abc7a98ee96']],
   ['My-Codex-Marketplace', ['2026-12-27', 'da03bf3e539a2f0398164558ee63c607b484a1c0']],
@@ -219,12 +222,12 @@ test('projects include all GitHub profile entries and preserve the legacy projec
   );
   assert.equal(kspark?.contributionLabel, '实习项目');
   assert.equal(projects.find((project) => project.id === '9')?.sourceCode, 'https://github.com/xie480/MemGuardian');
-  assert.equal(projects.filter((project) => project.status === 'unknown').length, 25);
+  assert.equal(projects.filter((project) => project.status === 'completed').length, 37);
 });
 
 /** 核对首次记录日期有本地 Git 证据，并保留没有日期依据的项目为空。 */
 test('first-verifiable commit dates are marked and unverified dates stay unknown', () => {
-  assert.equal(firstCommitDates.size, 21);
+  assert.equal(firstCommitDates.size, 24);
   for (const [repository, [date, commit]] of firstCommitDates) {
     const project = projects.find((entry) => entry.sourceCode === `https://github.com/xie480/${repository}`);
     assert.equal(project?.startDate, date, repository);
@@ -232,17 +235,12 @@ test('first-verifiable commit dates are marked and unverified dates stay unknown
     assert.equal(project?.dateCommit, commit, repository);
   }
 
-  for (const id of [
-    'kspark',
-    'java-project-information-management-system',
-    'gz-high-school-admission-simulator',
-    'memguardian-next',
-  ]) {
-    const project = projects.find((entry) => entry.id === id);
-    assert.equal(project?.startDate, undefined, id);
-    assert.equal(project?.dateBasis, 'unknown', id);
-    assert.equal(project?.dateCommit, undefined, id);
-  }
+  const kspark = projects.find((project) => project.id === 'kspark');
+  assert.equal(kspark?.startDate, '2026-07-29');
+  assert.equal(kspark?.dateBasis, 'internship-start');
+  assert.equal(kspark?.dateTimelineId, '23');
+  assert.equal(kspark?.dateCommit, undefined);
+  assert.ok(projects.every((project) => project.startDate && project.dateBasis !== 'unknown'));
 });
 
 /** 核对旧项目的标识和日期均未因分类归并而改变。 */
@@ -273,9 +271,10 @@ test('project filters combine category, status, and every query term', () => {
   assert.equal(webProjects.length, 5);
   assert.ok(webProjects.every((project) => project.category === 'web-apps'));
 
-  const unknownSkills = filterProjectRecords(projects, { category: 'skills', status: 'unknown' });
-  assert.equal(unknownSkills.length, 19);
-  assert.ok(unknownSkills.every((project) => project.category === 'skills' && project.status === 'unknown'));
+  const completedSkills = filterProjectRecords(projects, { category: 'skills', status: 'completed' });
+  assert.equal(completedSkills.length, 20);
+  assert.ok(completedSkills.every((project) => project.category === 'skills' && project.status === 'completed'));
+  assert.equal(filterProjectRecords(projects, { status: 'unknown' }).length, 0);
 
   const storage = filterProjectRecords(projects, { query: 'Storage USN' });
   assert.deepEqual(
@@ -295,8 +294,8 @@ test('tree layout keeps category branches and chronological node order', () => {
     sorted.map((project) => project.id),
   );
   assert.ok(layout.nodes.every((node, index) => index === 0 || node.y > layout.nodes[index - 1].y));
-  assert.ok(layout.unknownSeparatorY);
-  assert.equal(layout.nodes.at(-1)?.project.startDate, undefined);
+  assert.equal(layout.unknownSeparatorY, undefined);
+  assert.ok(layout.nodes.every((node) => node.project.startDate));
   assert.deepEqual(
     layout.yearMarkers.map((marker) => marker.year),
     ['2025', '2026', '2027'],
@@ -307,6 +306,7 @@ test('tree layout keeps category branches and chronological node order', () => {
     { id: 'unknown', title: 'Unknown', category: 'tools' },
     { id: 'early', title: 'Early', category: 'tools', startDate: '2025-02-01' },
   ] as ProjectRecord[];
+  assert.ok(createProjectTreeLayout(sample).unknownSeparatorY);
   assert.deepEqual(
     sortProjectRecords(sample).map((project) => project.id),
     ['early', 'late', 'unknown'],

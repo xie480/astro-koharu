@@ -103,7 +103,7 @@
     "image": "/img/mizuki/projects/velora.png",
     "category": "ai-agent-apps",
     "techStack": ["React", "TypeScript", "Vite", "React Flow", "Hono", "SQLite", "Drizzle", "USearch HNSW"],
-    "status": "in-progress",
+    "status": "completed",
     "sourceCode": "https://github.com/xie480/Velora",
     "startDate": "2026-10-07"
   },
@@ -147,7 +147,7 @@
     "dateBasis": "first-commit",
     "dateCommit": "b3a0bbe9cb7b563d78f2f27aeaed5fa54db61008",
     "techStack": [],
-    "status": "unknown"
+    "status": "completed"
   },
   {
     "id": "kspark",
@@ -156,9 +156,11 @@
     "category": "ai-agent-apps",
     "demo": "https://staging-youth.gevoo.cn/",
     "contributionLabel": "实习项目",
-    "dateBasis": "unknown",
+    "startDate": "2026-07-29",
+    "dateBasis": "internship-start",
+    "dateTimelineId": "23",
     "techStack": [],
-    "status": "unknown"
+    "status": "completed"
   },
   {
     "id": "java-project-information-management-system",
@@ -166,9 +168,11 @@
     "description": "一个基于 Java 的综合信息管理项目，包含学员、班级、教职工与部门管理，并实现权限控制、分页查询、数据统计和操作日志。",
     "category": "web-apps",
     "sourceCode": "https://github.com/xie480/Java-project-InformationManagementSystem",
-    "dateBasis": "unknown",
+    "startDate": "2025-02-10",
+    "dateBasis": "first-commit",
+    "dateCommit": "501460abc0f5c5123a5b935564ff90aca2ba3fca",
     "techStack": [],
-    "status": "unknown"
+    "status": "completed"
   },
   {
     "id": "gz-high-school-admission-simulator",
@@ -176,9 +180,11 @@
     "description": "模拟广州中考公办高中录取流程的单机课堂项目，展示考生、学校、志愿及录取结果。",
     "category": "web-apps",
     "sourceCode": "https://github.com/xie480/gz-high-school-admission-simulator",
-    "dateBasis": "unknown",
+    "startDate": "2026-12-12",
+    "dateBasis": "first-commit",
+    "dateCommit": "0d3712731d49f0823b64fffee065d89e158ce5c3",
     "techStack": [],
-    "status": "unknown"
+    "status": "completed"
   },
   {
     "id": "memguardian-next",
@@ -186,9 +192,11 @@
     "description": "Windows 内存诊断与自适应回收工具，综合分析可用内存、系统 Commit 和分页活动，提供 WPF 可视化工作台与受控的 Working Set 回收。",
     "category": "tools",
     "sourceCode": "https://github.com/xie480/MemGuardian.Next",
-    "dateBasis": "unknown",
+    "startDate": "2026-10-03",
+    "dateBasis": "first-commit",
+    "dateCommit": "3729f385c5ccef5037dacaab008852eb4472f1f9",
     "techStack": [],
-    "status": "unknown"
+    "status": "completed"
   },
   {
     "id": "commitscape",
@@ -200,7 +208,7 @@
     "dateBasis": "project-first-commit",
     "dateCommit": "1b2c4c9866325f29a398d49273cb1abc7a98ee96",
     "techStack": [],
-    "status": "unknown"
+    "status": "completed"
   },
   {
     "id": "my-codex-marketplace",
@@ -212,7 +220,7 @@
     "dateBasis": "first-commit",
     "dateCommit": "da03bf3e539a2f0398164558ee63c607b484a1c0",
     "techStack": [],
-    "status": "unknown"
+    "status": "completed"
   },
   {
     "id": "frontend-component-research",
@@ -224,7 +232,7 @@
     "dateBasis": "first-commit",
     "dateCommit": "57e70d0d55cb2923539b524b0aa21ad207df46f2",
     "techStack": [],
-    "status": "unknown"
+    "status": "completed"
   },
   {
     "id": "bagu-drill",
@@ -236,7 +244,7 @@
     "dateBasis": "first-commit",
     "dateCommit": "5c6c7f8663244dca43193380e7775ec75f2c90fb",
     "techStack": [],
-    "status": "unknown"
+    "status": "completed"
   },
   {
     "id": "interview-pilot",
@@ -248,7 +256,7 @@
     "dateBasis": "first-commit",
     "dateCommit": "df1f3cbdafb9cf81217b661746f13f9a08d747b6",
     "techStack": [],
-    "status": "unknown"
+    "status": "completed"
   },
   {
     "id": "algo-drill",
@@ -260,7 +268,7 @@
     "dateBasis": "first-commit",
     "dateCommit": "221f2657850dede9b35412bc8f531fecf2bd9dbb",
     "techStack": [],
-    "status": "unknown"
+    "status": "completed"
   },
   {
     "id": "everdate",
@@ -272,7 +280,7 @@
     "dateBasis": "first-commit",
     "dateCommit": "2c75fc0608e35c8fe0c97a88d55577f6b8c107a0",
     "techStack": [],
-    "status": "unknown"
+    "status": "completed"
   },
   {
     "id": "giftmuse",
@@ -284,7 +292,7 @@
     "dateBasis": "first-commit",
     "dateCommit": "9976e5fa6dc035b38e50e128c42f0859313d40cc",
     "techStack": [],
-    "status": "unknown"
+    "status": "completed"
   },
   {
     "id": "codex-memory-sync",
@@ -296,7 +304,7 @@
     "dateBasis": "first-commit",
     "dateCommit": "311b8adc6bc12053668846b468dc67f5132bf30c",
     "techStack": [],
-    "status": "unknown"
+    "status": "completed"
   },
   {
     "id": "storage-guardian",
@@ -308,7 +316,7 @@
     "dateBasis": "first-commit",
     "dateCommit": "2f9e62547a25bd386257621f6913c4e09e3cdbb0",
     "techStack": [],
-    "status": "unknown"
+    "status": "completed"
   },
   {
     "id": "vitatrace",
@@ -320,7 +328,7 @@
     "dateBasis": "first-commit",
     "dateCommit": "044cff1069c4a53be8c7d95fde224e117691c81f",
     "techStack": [],
-    "status": "unknown"
+    "status": "completed"
   },
   {
     "id": "scale-atlas",
@@ -332,7 +340,7 @@
     "dateBasis": "first-commit",
     "dateCommit": "28008a9235cf5ab785f147d10b8248a614bc3114",
     "techStack": [],
-    "status": "unknown"
+    "status": "completed"
   },
   {
     "id": "scale-proof",
@@ -344,7 +352,7 @@
     "dateBasis": "first-commit",
     "dateCommit": "096b4b83a03d5f724c509f901a05e90d3c660122",
     "techStack": [],
-    "status": "unknown"
+    "status": "completed"
   },
   {
     "id": "finora",
@@ -356,7 +364,7 @@
     "dateBasis": "first-commit",
     "dateCommit": "a2bdca76fd66c4f67a9380eb86aab25dc22b1ebe",
     "techStack": [],
-    "status": "unknown"
+    "status": "completed"
   },
   {
     "id": "earnscout",
@@ -368,7 +376,7 @@
     "dateBasis": "first-commit",
     "dateCommit": "49ac5d4e4fb0ac9baafd756a87e7f39fff57c77c",
     "techStack": [],
-    "status": "unknown"
+    "status": "completed"
   },
   {
     "id": "meritlens",
@@ -380,7 +388,7 @@
     "dateBasis": "first-commit",
     "dateCommit": "7b2959d3ce178557813cbf5b015ebb4bbb2bbe07",
     "techStack": [],
-    "status": "unknown"
+    "status": "completed"
   },
   {
     "id": "agoramind",
@@ -392,7 +400,7 @@
     "dateBasis": "first-commit",
     "dateCommit": "10d2a1fa0090657ca2e0b15637e6064198452190",
     "techStack": [],
-    "status": "unknown"
+    "status": "completed"
   },
   {
     "id": "voxbridge",
@@ -404,7 +412,7 @@
     "dateBasis": "first-commit",
     "dateCommit": "54f2020913be4d68bbe69e13beabea31235d2ef2",
     "techStack": [],
-    "status": "unknown"
+    "status": "completed"
   },
   {
     "id": "mangaletter",
@@ -416,7 +424,7 @@
     "dateBasis": "first-commit",
     "dateCommit": "eaaf16f7f761e96535bbbbf69463c40740697742",
     "techStack": [],
-    "status": "unknown"
+    "status": "completed"
   },
   {
     "id": "creator-pulse",
@@ -428,6 +436,6 @@
     "dateBasis": "first-commit",
     "dateCommit": "293bea22654b290db713050a016715b3d28fbaaa",
     "techStack": [],
-    "status": "unknown"
+    "status": "completed"
   }
 ]

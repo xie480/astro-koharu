@@ -33,11 +33,14 @@ test('项目生长树桌面、移动端及无脚本浏览器回归', { skip: !or
         assert.ok(treePanel && overviewPanel && treePanel.x + treePanel.width <= overviewPanel.x);
 
         await page.locator('[data-project-category]').selectOption('skills');
-        await page.locator('[data-project-status]').selectOption('unknown');
+        await page.locator('[data-project-status]').selectOption('completed');
         assert.equal(new URL(page.url()).searchParams.get('category'), 'skills');
-        assert.equal(new URL(page.url()).searchParams.get('status'), 'unknown');
-        assert.equal(await page.locator('[data-project-entry]:visible').count(), 19);
-        assert.equal(await page.locator('[data-project-tree-node]:not([hidden])').count(), 19);
+        assert.equal(new URL(page.url()).searchParams.get('status'), 'completed');
+        assert.equal(await page.locator('[data-project-entry]:visible').count(), 20);
+        assert.equal(await page.locator('[data-project-tree-node]:not([hidden])').count(), 20);
+        assert.equal(await page.locator('[data-project-entry][data-status="completed"]').count(), 37);
+        assert.equal(await page.locator('[data-project-status] option[value="unknown"]').count(), 0);
+        assert.equal(await page.locator('[data-project-unknown-marker]').count(), 0);
         await page.locator('[data-project-query]').fill('zzx-no-hit');
         assert.equal(await page.locator('[data-project-entry]:visible').count(), 0);
         assert.equal(await page.locator('[data-project-category-group]:visible').count(), 0);
