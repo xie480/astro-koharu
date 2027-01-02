@@ -64,6 +64,7 @@ export function setupProjectCatalog(root: HTMLElement): () => void {
   const baseSize = treeSvg.viewBox.baseVal;
   let selectedId = '';
   let scale = 1;
+  let initialFitApplied = false;
   let pointerStart: PointerStart | undefined;
   let suppressNextClick = false;
   let disposed = false;
@@ -73,6 +74,12 @@ export function setupProjectCatalog(root: HTMLElement): () => void {
     layout.dataset.view = view;
     for (const button of viewButtons) {
       button.setAttribute('aria-pressed', String(button.dataset.projectView === view));
+    }
+    // 移动端初始隐藏树，首次切换到树视图后才能取得有效宽度。
+    // 只自动适配一次，后续切换面板不覆盖手动缩放和拖动。
+    if (view === 'tree' && !initialFitApplied && treeViewport.clientWidth > 0) {
+      fitTree();
+      initialFitApplied = true;
     }
   }
 

@@ -51,21 +51,31 @@ test('项目生长树桌面、移动端及无脚本浏览器回归', { skip: !or
         await page.locator('[data-project-query]').fill('');
 
         const viewport = page.locator('[data-project-tree-viewport]');
+        const defaultZoom = await page.locator('[data-project-zoom-level]').innerText();
+        const initialFit = await viewport.evaluate((element) => {
+          const svg = element.querySelector('svg');
+          return `${Math.round(Math.min(1, Math.max(0.34, element.clientWidth / svg.viewBox.baseVal.width)) * 100)}%`;
+        });
+        assert.equal(defaultZoom, initialFit, '桌面首次显示必须等价于适配按钮');
+        assert.notEqual(defaultZoom, '100%');
         await viewport.scrollIntoViewIfNeeded();
         const viewportBox = await viewport.boundingBox();
         assert.ok(viewportBox);
         const beforePan = await viewport.evaluate((element) => [element.scrollLeft, element.scrollTop]);
         await page.mouse.move(viewportBox.x + 220, viewportBox.y + 180);
         await page.mouse.down();
-        await page.mouse.move(viewportBox.x + 160, viewportBox.y + 225, { steps: 5 });
+        await page.mouse.move(viewportBox.x + 160, viewportBox.y + 135, { steps: 5 });
         await page.mouse.up();
         const afterPan = await viewport.evaluate((element) => [element.scrollLeft, element.scrollTop]);
         assert.notDeepEqual(afterPan, beforePan, '拖动画布应改变内部滚动位置');
 
         await page.locator('[data-project-zoom="in"]').click();
-        assert.equal(await page.locator('[data-project-zoom-level]').innerText(), '115%');
+        assert.equal(
+          await page.locator('[data-project-zoom-level]').innerText(),
+          `${Math.min(160, Number.parseInt(defaultZoom, 10) + 15)}%`,
+        );
         await page.locator('[data-project-zoom="fit"]').click();
-        assert.notEqual(await page.locator('[data-project-zoom-level]').innerText(), '115%');
+        assert.equal(await page.locator('[data-project-zoom-level]').innerText(), defaultZoom);
         await page.locator('[data-project-zoom="reset"]').click();
         assert.equal(await page.locator('[data-project-zoom-level]').innerText(), '100%');
 
@@ -180,6 +190,12 @@ test('项目生长树桌面、移动端及无脚本浏览器回归', { skip: !or
         );
 
         const viewport = page.locator('[data-project-tree-viewport]');
+        assert.equal(await page.locator('[data-project-zoom-level]').textContent(), '90%', '手机首次切换树视图自动适配');
+        await page.locator('[data-project-zoom="in"]').click();
+        assert.equal(await page.locator('[data-project-zoom-level]').textContent(), '105%');
+        await page.locator('[data-project-view="overview"]').click();
+        await page.locator('[data-project-view="tree"]').click();
+        assert.equal(await page.locator('[data-project-zoom-level]').textContent(), '105%', '切换视图不得覆盖手动缩放');
         await page.locator('[data-project-zoom="fit"]').click();
         assert.equal(await page.locator('[data-project-zoom-level]').textContent(), '90%');
         assert.equal(await page.locator('[data-project-tree-navigation-hint]').isVisible(), true);
@@ -225,6 +241,19 @@ test('项目生长树桌面、移动端及无脚本浏览器回归', { skip: !or
 
         // Real touch tap on a node selects it, then returning to overview reveals the same row.
         const tapped = page.locator('[data-project-tree-link][data-project-id="creator-pulse"]');
+        // Wait for the preceding smooth centering to finish, then bring the target into view.
+        // Otherwise a synthetic touch can land on a moving node rather than the intended circle.
+        await viewport.evaluate(async (element) => {
+          let last = '';
+          let stableFrames = 0;
+          const deadline = performance.now() + 2500;
+          while (stableFrames < 8 && performance.now() < deadline) {
+            await new Promise((resolve) => requestAnimationFrame(resolve));
+            const position = `${element.scrollLeft}:${element.scrollTop}:${window.scrollY}`;
+            stableFrames = position === last ? stableFrames + 1 : 0;
+            last = position;
+          }
+        });
         await tapped.locator('circle').tap();
         assert.equal(await tapped.getAttribute('aria-current'), 'true');
         await page.locator('[data-project-selection-content]').getByText('CreatorPulse', { exact: true }).waitFor();
