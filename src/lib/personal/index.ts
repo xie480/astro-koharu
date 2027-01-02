@@ -1,4 +1,4 @@
-export type { ProjectCategory, ProjectDateBasis, ProjectRecord, ProjectStatus, TimelineRecord } from './data';
+export type { ProjectCategory, ProjectDateBasis, ProjectRecord, ProjectStatus, TimelineRecord, TimelineType } from './data';
 export {
   displayPersonalDate,
   groupTimelineByYear,
